@@ -77,18 +77,25 @@ namespace PlantsPlus.Core
             return result;
         }
 
-        internal static void Apply(Assembly assembly)
+        internal static void Apply(Assembly assembly, bool afterPlantRegistration = false)
         {
             List<PatchPlan> plans = ReadPlan(assembly);
             var harmony = new HarmonyLib.Harmony("PvZFusionPlus.MetadataPatches");
+            int applied = 0;
             foreach (PatchPlan plan in plans)
             {
+                // Register native parent components before adding their new
+                // feature hooks. Keep all established patches in their old phase.
+                if (Plants.V14FourPlantRules.DeferUntilRegistered(plan.Source) != afterPlantRegistration)
+                    continue;
                 Plugin.Logger.LogInfo("[Patch Init] " + plan.Source + " -> " +
                     plan.Target.DeclaringType!.FullName + "." + plan.Target.Name);
                 harmony.Patch(plan.Target, prefix: plan.Prefix, postfix: plan.Postfix,
                     finalizer: plan.Finalizer);
+                applied++;
             }
-            Plugin.Logger.LogInfo("[Patch Init] Installed " + plans.Count + " patch groups.");
+            Plugin.Logger.LogInfo("[Patch Init] Installed " + applied + " patch groups " +
+                (afterPlantRegistration ? "after plant registration." : "before plant registration."));
         }
     }
 }

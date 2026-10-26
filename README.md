@@ -1,4 +1,4 @@
-# PvZ Fusion+ 1.3.0
+# PvZ Fusion+ 1.4.0
 
 [Français](README_FR.md)
 
@@ -14,13 +14,15 @@ Requires PvZ Fusion **4.0.5.2**, MelonLoader **0.7.3**, and [CustomizeLib.MelonL
 2. Install the CustomizeLib version linked above, keeping only one copy.
 3. Remove old PlantsPlus.dll / PvZFusionPlus.dll copies from Mods.
 4. Download the mod ZIP from [Releases](https://github.com/Hubtech280/PlantsPlus/releases). Extract its Mods folder beside the game executable, or copy Mods/PvZFusionPlus.dll into the game's Mods folder.
-5. Start the game. The log should say **PvZ Fusion+ 1.3.0 loaded!**
+5. Start the game. The log should say **PvZ Fusion+ 1.4.0 loaded!**
 
 The source-code ZIP is not the installable mod. The game, loader and CustomizeLib are not bundled.
 
 ## What's included
 
-- 42 custom plant Almanac entries, including Bamboom and Solstice-shroom.
+- Crazy Dave’s Twiddydinkies: coin purchases unlock Frost Pea and Magma Pea fusion recipes.
+- 16 new plants, Football-nut Zombillager, and dedicated Adventure plant rewards.
+- 58 custom plant Almanac entries, including Bamboom and Solstice-shroom.
 - Night Roof Adventure content and Normal, Hard and Endless Survival entries.
 - Boreal Plants category and persistent Almanac favorites. Grey heart: not favorited; red heart: favorited.
 - English, French and Chinese mod text. With the optional translation mod, Fusion+ follows its selected language; without it, Fusion+ uses Chinese.

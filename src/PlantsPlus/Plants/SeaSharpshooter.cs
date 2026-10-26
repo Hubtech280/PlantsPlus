@@ -432,7 +432,9 @@ namespace PlantsPlus.Plants
                 __result.from = __instance;
                 __result.fromType =
                     (PlantType)SeaSharpshooter.SeaSharpshooterID;
-                __result.Damage = damage;
+                // Staged damage deliberately replaces the native attackDamage
+                // result, so apply the occupant-only pot bonus to this raw stage.
+                __result.Damage = SprucePotBonus.DirectDamage(__instance, damage);
                 SeaSharpshooterBootstrap.ApplyProjectileSkin(__result);
 
                 if (!firstShotLogged)

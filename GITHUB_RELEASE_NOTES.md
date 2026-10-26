@@ -1,35 +1,97 @@
-# PvZ Fusion+ 1.3.0
+# PvZ Fusion+ 1.4.0
 
-## Français
+PvZ Fusion 4.0.5.2
 
-PvZ Fusion+ passe à la **4.0.5.2** ! Au programme : 42 fiches de plantes personnalisées, du contenu Toit nocturne, les favoris de l'almanach et les textes FR/EN/ZH.
+**1. New features**
+Crazy Dave’s Twiddydinkies opens its doors! Buy fusion recipes with coins: Frost Pea costs 8,000 and Magma Pea costs 7,000. Purchase each recipe before making its fusion.
+Adventure plant unlocks now have a dedicated screen with an animated plant, its name and a short description. Continue to resume your adventure.
 
-- Bamboom : Bam'bou + Cerise Explosive ; se soigne avec les explosions proches de Cerise Explosive et explose à sa mort.
-- Champi-solstice : Champi-bond + Tournesol ; 25 soleils par zombie repoussé.
-- Champi-bond et ses fusions peuvent se poser sans pot sur les deux toits.
-- Survies Toit nocturne normale, difficile et infinie ; catégorie Plantes boréales ; favoris conservés entre les sessions.
-- Correctifs de Champi-secousse et des fusions sur les toits confirmés en jeu par l'auteur.
-- Sans mod de traduction, les textes du mod sont en chinois. Avec lui, ils suivent la langue choisie.
+**2. New plants**
 
-**Installation :** PvZ Fusion 4.0.5.2 + MelonLoader 0.7.3 + [CustomizeLib.MelonLoader 4.0.5.2-ml.5](https://github.com/Hubtech280/CustomizeLib.Melonloader/releases/tag/v4.0.5.2-ml.5). Ferme le jeu, retire les anciennes DLL du mod, puis extrais le dossier Mods du ZIP à côté de l'exécutable. Garde ton fichier de favoris. Les dépendances ne sont pas incluses.
+**Base**
+Stormion — Electronion upgrade card
 
-**Problème connu :** des erreurs ArgumentOutOfRangeException dans les chemins de dégâts/perte d'armure des zombies (AnimLoseActive, FirstArmorFall) ont été signalées. Aucun effet visible n'a été rapporté pendant ce test, mais leur cause et leur impact restent à déterminer. Elles ne sont pas considérées comme corrigées.
+**Cross**
+Mini Garlic = Puff-shroom + Garlic
+Spruce Pot = Spruce Sharpshooter + Flower Pot
+Lureweed = Magnet-shroom + Spikeweed
+Repeatato Mine = Peatato Mine + Peashooter
+Bolt-shroom = Electronion + Lob-shroom
+Rain-shroom = Aloe Aqua + Lob-shroom
+Bamblocky = Puff-shroom + Bamblock
 
-Les grands reworks de l'Aventure prévus pour la suite ne font pas partie de cette version.
+**Extra**
+Speediest-shroom = Speedy-shroom + Peashooter
 
-## English
+**Super**
+Flurry-shroom = Speedy-shroom + Ice-shroom
+Frost Pea = Ice-shroom + Snow Pea
+Magma Pea = Jalapeno + Blaze Pea
 
-PvZ Fusion+ now targets **4.0.5.2**, with 42 custom plant Almanac entries, Night Roof content, persistent favorites and FR/EN/ZH mod text.
+**Odyssey**
+Flashpoint-shroom = Flurry-shroom + Spicicle
+Big Crunchweed = Big Crunch Squash + Spikeweed
 
-- Bamboom: Bamblock + Cherry Bomb; heals from nearby Cherry Bomb explosions and explodes when defeated.
-- Solstice-shroom: Bounce-shroom + Sunflower; 25 Sun per zombie bounced.
-- Bounce-shroom and its fusions can be planted without pots on both roof scenes.
-- Night Roof Normal, Hard and Endless Survival; Boreal Plants category; persistent favorites.
-- Bumping-shroom and roof fusion fixes confirmed in-game by the author.
-- Mod text uses Chinese without the translation mod, or follows its selected language when installed.
+**Ultimizers**
+Tachyon Collider = Photon Splitter + Thornminator
+Shrapnel-shroom = SP Gatling Icicle-shroom + Axion Orbiter
 
-**Install:** PvZ Fusion 4.0.5.2 + MelonLoader 0.7.3 + [CustomizeLib.MelonLoader 4.0.5.2-ml.5](https://github.com/Hubtech280/CustomizeLib.Melonloader/releases/tag/v4.0.5.2-ml.5). Close the game, remove older mod DLLs, then extract the ZIP's Mods folder beside the executable. Keep your favorites file. Dependencies are not bundled.
+**3. New zombie**
+Football-nut Zombillager empowers allied Football-nut zombies and specializes in attacking Marigold fusions.
 
-**Known issue:** ArgumentOutOfRangeException messages have been reported in zombie damage/armor-loss paths (AnimLoseActive, FirstArmorFall). No visible effect was reported during that test, but the cause and impact remain undetermined. Those errors are not claimed fixed.
+**4. Gameplay changes**
+Sunny-shroom stores sun and releases part of its reserve periodically; frightening it releases the remainder.
+Ice Pot replenishes Aloe-family ice ammunition every 5 seconds.
+Iron Squash stuns zombies in a 3×3 area for 3 seconds on impact.
+A pot carrying a living, uncrushable plant is protected from crushing.
+Snow plants resist blizzards.
 
-The larger planned Adventure reworks are not included.
+---
+
+# PvZ Fusion+ 1.4.0
+
+PvZ Fusion 4.0.5.2
+
+**1. Nouveautés**
+Crazy Dave’s Twiddydinkies ouvre ses portes ! Achetez les recettes de fusion avec vos pièces : 8 000 pour Frost Pea et 7 000 pour Magma Pea. Chaque recette doit être achetée avant de réaliser sa fusion.
+Les déblocages de plantes en aventure disposent d’un écran dédié : plante animée, nom et courte description. Continue permet de poursuivre l’aventure.
+
+**2. Nouvelles plantes**
+
+**Base**
+Stormion — carte d’amélioration à poser sur Électronion
+
+**Croisées**
+Mini-ail = Petit Champi + Ail
+Pot d’Épicéa = Épicéa Tireur d’Élite + Pot de Fleurs
+Herbe-leurre = Champi-aimant + Herbe épineuse
+Mine Répétato = Mine Patapois + Pisto-pois
+Champi-volt = Électronion + Champi-lob
+Champi-pluie = Aloe Aqua + Champi-lob
+Bamblocky = Petit Champi + Bam’bou
+
+**Extra**
+Champi-vélocissime = Champi-véloce + Pisto-pois
+
+**Super**
+Champi-rafale = Champi-véloce + Champi-glace
+Frost Pea = Champi-glace + Pois Glacé
+Magma Pea = Jalapeño + Pois Brûlant
+
+**Odyssée**
+Champi-point éclair = Champi-rafale + Piment stalactite
+Herbe du Grand Écrasement = Grand Écrasement + Herbe épineuse
+
+**Ultimizers**
+Collisionneur de Tachyons = Séparateur de Photons + Épi-nator
+Champi-shrapnel = Champi-stalactite Gatling SP + Orbiteur d’Axions
+
+**3. Nouveau zombie**
+Le Zombillageois Football-noix renforce les Football-noix alliés et se spécialise dans l’attaque des fusions de Souci.
+
+**4. Changements de gameplay**
+Champi-soleil peureux stocke du soleil et libère périodiquement une partie de sa réserve ; lui faire peur libère le reste.
+Le Pot glacé recharge les munitions glacées de la famille Aloe toutes les 5 secondes.
+La Courge de fer étourdit les zombies pendant 3 secondes dans une zone de 3×3 à l’impact.
+Un pot portant une plante vivante impossible à écraser est protégé contre l’écrasement.
+Les plantes de neige résistent aux blizzards.

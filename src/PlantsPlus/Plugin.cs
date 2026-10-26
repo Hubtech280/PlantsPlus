@@ -22,6 +22,7 @@ namespace PlantsPlus
                     ClassInjector.RegisterTypeInIl2Cpp(type);
             MetadataPatchBootstrap.Apply(typeof(Plugin).Assembly);
             OnStart();
+            MetadataPatchBootstrap.Apply(typeof(Plugin).Assembly, afterPlantRegistration: true);
             CorePlugin.OnGameInitAction.Add(new System.Action(OnGameInit));
         }
 
@@ -29,13 +30,13 @@ namespace PlantsPlus
         {
             Logger = base.Logger;
 
-            Logger.LogInfo("PvZ Fusion+ 1.3.0 loaded!");
+            Logger.LogInfo("PvZ Fusion+ 1.4.0 loaded!");
             Logger.LogInfo(
                 "PvZ Fusion+ assembly path: " +
                 typeof(Plugin).Assembly.Location
             );
             Logger.LogInfo(
-                "PvZ Fusion+ build marker: 1.3.0-release-roof-observed-ingredients"
+                "PvZ Fusion+ build marker: 1.4.0-release"
             );
 
             NightRoofCards.OnStart();
@@ -103,6 +104,16 @@ namespace PlantsPlus
             BorealOrchidBootstrap.OnStart();
             NightRoofNewFusions.OnStart();
             V13DoublePotsBootstrap.OnStart();
+            TachyonColliderBootstrap.OnStart();
+            PairPlantsBootstrap.OnStart();
+            SpeedyVariants.OnStart();
+            ShrapnelBootstrap.OnStart();
+            V14FourPlants.OnStart();
+            TrioPlants.OnStart();
+            RainShroomBootstrap.OnStart();
+            FinalPeas.OnStart();
+            Core.Shop.RecipeShop.RegisterLocks();
+            Zombies.FootballZombillagerBootstrap.OnStart();
         }
 
         public override void OnGameInit()
@@ -143,6 +154,17 @@ namespace PlantsPlus
             BorealOrchidBootstrap.OnGameInit();
             NightRoofNewFusions.OnGameInit();
             V13DoublePotsBootstrap.OnGameInit();
+            TachyonColliderBootstrap.OnGameInit();
+            CustomSpecialLayers.OnGameInit();
+            PairPlantsBootstrap.OnGameInit();
+            SpeedyVariants.OnGameInit();
+            ShrapnelBootstrap.OnGameInit();
+            V14FourPlants.OnGameInit();
+            TrioPlants.OnGameInit();
+            RainShroomBootstrap.OnGameInit();
+            FinalPeas.OnGameInit();
+            Zombies.FootballZombillagerBootstrap.OnGameInit();
+            NativeFusionReworks.RefreshStats();
             ExcavatorObsidianSpikeSkinBootstrap.OnGameInit();
 
             // CustomizeLib 3.8 currently leaves the separate lore field out
@@ -154,6 +176,10 @@ namespace PlantsPlus
 
         private static void RegisterIl2CppTypes()
         {
+            if (!ClassInjector.IsTypeRegisteredInIl2Cpp<RepeatatoMine>())
+                ClassInjector.RegisterTypeInIl2Cpp<RepeatatoMine>();
+            if (!ClassInjector.IsTypeRegisteredInIl2Cpp<SprucePot>())
+                ClassInjector.RegisterTypeInIl2Cpp<SprucePot>();
             if (!ClassInjector.IsTypeRegisteredInIl2Cpp<BorealOrchid>())
                 ClassInjector.RegisterTypeInIl2Cpp<BorealOrchid>();
             if (!ClassInjector.IsTypeRegisteredInIl2Cpp<NightRoofMoon>())

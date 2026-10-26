@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
@@ -11,6 +11,48 @@ namespace PlantsPlus.Core
 
         private static readonly Dictionary<string, Copy> Entries = new()
         {
+            ["Rain-shroom"] = new("Champi-pluie", "Champi-pluie lance des gouttes d'eau et dépense des charges de glace pour projeter des glaçons plus puissants.",
+                "S'empile jusqu'à trois sur une case. Immunisé au gel et à la glaciation.|Gagne 1 charge avec une boule de neige, 1 avec un trident de neige et 15 avec Champi-glace. Pot Glacé donne une charge toutes les 5 s à chaque Champi-pluie planté dedans.|Avec une charge, remplace une goutte par un glaçon et consomme exactement une charge : dégâts du projectile doublés, refroidissement profond et 40 points de cryogénie.|Le refroidissement profond ralentit aussi les Légionnaires du givre ; les Zombonis sont immunisés. Inflige quatre fois plus de dégâts aux zombies gelés.",
+                "Il a pris son parapluie. La météo venait de l'intérieur de son panier.", "Champi-lob + Aloe Aqua"),
+            ["Big Crunchweed"] = new("Herbe du Grand Écrasement", "Repousse les zombies avec des attaques de contact explosives et peut libérer un mini Grand Écrasement.",
+                "À chaque attaque qui touche, 35 % de chances de libérer le bébé sauteur : six sauts vers l'avant, explosions à l'atterrissage et douze fragments cosmiques au dernier saut.|Le bébé inflige un huitième des dégâts du Grand Écrasement. Autres statistiques de l'Herbe-écraseuse.",
+                "Elle appelle cela une petite expérience de jardinage. Le jardin a demandé un deuxième avis.", "Grand Écrasement + Herbe épineuse"),
+            ["Lureweed"] = new("Herbe-leurre", "L'Herbe-leurre blesse les zombies qui marchent dessus et double ses dégâts de contact contre ceux qui portent du métal.",
+                "Inflige 40 dégâts de contact au lieu de 20 tant que la cible porte un casque, un bouclier ou un outil métallique reconnu, encore équipé et intact.|Le bonus cesse si l'équipement est détruit ou retiré. N'arrache, ne vole et ne stocke aucun équipement.",
+                "Sa pancarte indique STATIONNEMENT GRATUIT, pas PERÇAGE GRATUIT. Les seaux demandent réparation.", "Herbe épineuse + Champi-aimant"),
+            ["Bolt-shroom"] = new("Champi-volt", "Champi-volt lance des spores électriques qui peuvent transmettre un éclair à un deuxième zombie.",
+                "S'empile jusqu'à trois sur une case. Lance ses tirs en cloche sur les zombies de sa ligne.|Chaque impact a 20 % de chances d'électrocuter l'autre zombie hostile le plus proche, à moins de 1,6 unité de la victime.|L'éclair inflige les mêmes dégâts que le projectile et ne peut pas en déclencher un autre.",
+                "On lui a conseillé de garder les pieds sur terre. Il a acheté un panier et complètement mal compris la consigne.", "Électronion + Champi-lob"),
+            ["Mini Garlic"] = new("Mini-ail", "Mini-ail fait changer de ligne aux zombies qui le mordent et perd au maximum 10 PV par morsure.",
+                "S'empile jusqu'à trois sur une case.|Les zombies qui le mordent changent de ligne. Chaque morsure retire au maximum 10 PV ; ce plafond ne couvre pas toutes les formes de dégâts.|Plante basse : évite les projectiles tirés en ligne droite.",
+                "Mini-ail a préparé une pancarte : PAR ICI. Personne ne peut la lire à travers ses larmes.","Petit Champi + Ail"),
+            ["Bamblocky"] = new("Bamblocky", "Bamblocky arrête les zombies en échangeant ses propres PV contre des dégâts de contact.",
+                "S'empile jusqu'à trois sur une case. Immunisé à l'écrasement.|Au contact, élimine un zombie dont les PV ne dépassent pas les siens et perd autant de PV que cette victime en possédait.|Si le zombie a plus de PV, inflige des dégâts égaux à ses propres PV restants et se détruit.|Les autres plantes ne peuvent pas absorber les dégâts à sa place.",
+                "Bamblocky n'est pas petit. Il garde simplement le reste de sa taille pour les urgences.","Petit Champi + Bam'bou"),
+            ["Flashpoint-shroom"] = new("Champi-point éclair", "Champi-point éclair tire les projectiles de la Mitrailleuse Apocalypois et ajoute une spore glacée avec 20 % de chances à chaque tir.",
+                "Dès qu'il prend peur, s'autodétruit, gèle les zombies hostiles à l'écran pendant 4 s et brûle sa ligne comme un Piment.|Dans les 5 x 5 cases autour de lui, Champi-rafale, Champi-véloce et Champi-vélocissime gagnent 25 % de dégâts et de cadence.|Les auras ne se cumulent pas ; le bonus disparaît hors de portée. Autres statistiques identiques à Champi-rafale.",
+                "Champi-point éclair garde un extincteur et une couverture près de lui. Aucun des deux n'est pour lui.","Champi-rafale + Piment stalactite"),
+            ["Stormion"] = new("Stormion", "Stormion frappe jusqu'à trois zombies proches avec des éclairs qui peuvent rebondir vers d'autres cibles.",
+                "Carte d'amélioration à planter sur Électronion, jamais sur une case vide. Disponible dans la colonne des améliorations du Toit nocturne.|Choisit les trois zombies hostiles les plus proches dans un carré de 5 x 5 centré sur lui.|Chaque branche rebondit deux fois au maximum vers la cible hostile pas encore touchée la plus proche, à moins de 1,6 unité du dernier impact. Chaque rebond inflige la moitié des dégâts initiaux : 100, 50, 50 sans bonus.|Chaque zombie ne reçoit qu'un impact par salve, toutes branches confondues : neuf cibles maximum.",
+                "Stormion a vérifié la météo. Trois risques d'orage, tous en même temps.","Carte d'amélioration sur Électronion"),
+            ["Shrapnel-shroom"] = new("Champi-shrapnel", "Champi-shrapnel s'empile jusqu'à trois sur une case comme Petit Champi et lance des éclats toxiques perforants. Son tir spécial peut transformer une victime empoisonnée en nuage toxique ou en trou noir.",
+                "Ultimizer : fusion de Champi-stalactite Gatling SP et d'Orbiteur d'Axions. Coût, recharge, robustesse, dégâts de base et cadence identiques au premier.|Conserve trois tirs ordinaires puis un tir spécial, la perforation et le modificateur de division des projectiles. Le poison remplace la glace : chaque impact non mortel empoisonne pendant 10 s et ajoute 5 points de poison.|Les cibles déjà empoisonnées subissent le bonus de dégâts du SP. Le tir spécial conserve ses dégâts de base x12 et inflige x48 sur une cible déjà empoisonnée.|Si le tir spécial tue directement un zombie déjà empoisonné avant l'impact : 75 % de chances de créer un nuage toxique du jeu, 25 % de créer le trou noir d'Orbiteur d'Axions à la place. Jamais les deux.|Aucun déclenchement sur un tir ordinaire, une victime sans poison préalable, une cible survivante ou des dégâts de poison ultérieurs.",
+                "Champi-shrapnel colle une tête de mort sur chaque caisse, puis une deuxième pour être clair. Orbiteur d'Axions a demandé un manuel de sécurité. Il a reçu une troisième tête de mort.", "Champi-stalactite Gatling SP + Orbiteur d'Axions"),
+            ["Flurry-shroom"] = new("Champi-rafale", "Champi-rafale accélère comme Champi-véloce, tire des pois gelés et gèle les zombies proches lorsqu'il prend peur.",
+                "Conserve l'accélération, la peur et le rétablissement natifs de Champi-véloce.|Tire les projectiles du Pois Geleur avec leur ralentissement habituel.|À chaque passage en état de peur, gèle les zombies hostiles dans les 5 x 5 cases centrées sur lui pendant 4 s. Une seule impulsion par épisode de peur.|Statistiques de carte identiques à Champi-véloce. Fusionner celui-ci avec Champi-glace, ou Champi-peureux glacé avec Pisto-pois.",
+                "Champi-rafale avait promis une petite brise. Le bulletin météo est maintenant sous la neige, et il préfère ne pas sortir pour le vérifier.", "Pisto-pois + Champi-peureux + Champi-glace"),
+            ["Speediest-shroom"] = new("Champi-vélocissime", "Champi-vélocissime tire deux fois : le premier tir apporte la moitié du bonus de vitesse habituel, le second l'apporte entièrement.",
+                "Deux tirs espacés de 0,15 s. Premier gain de vitesse natif x0,5, deuxième gain x1, sans dépasser la limite d'origine.|Conserve la peur, le rétablissement et les statistiques de carte de Champi-véloce.|Prendre peur annule le second tir en attente.",
+                "Champi-vélocissime est arrivé en avance à sa fête surprise. Deux fois. Ses amis cherchent encore quelle arrivée célébrer.", "Champi-véloce + Pisto-pois"),
+            ["Repeatato Mine"] = new("Mine Répétato", "Mine Répétato reprend les capacités de la Mine Patapois et tire deux fois de suite.",
+                "Deux tirs espacés de 0,15 s par attaque, avec les dégâts de la Mine Patapois.|Conserve la maturation, l'accélération à l'approche des zombies et l'explosion de la plante d'origine.|Les statistiques de carte restent celles de la Mine Patapois.",
+                "Mine Répétato vérifie toujours tout deux fois : les zombies, la mèche et la signature au bas de ses lettres. Son fournisseur de stylos est ravi.", "Pisto-pois + Mine Patapois"),
+            ["Spruce Pot"] = new("Pot d'Épicéa", "Pot d'Épicéa accueille une plante et renforce les fusions de l'Épicéa Tireur d'Élite plantées dedans.",
+                "Permet de planter sur une case de toit.|La plante à l'intérieur gagne 25 % de dégâts et de cadence si elle appartient à la famille des fusions de l'Épicéa Tireur d'Élite. La Baliste d'Épicéa est exclue.|Aucun bonus aux voisines ou aux autres familles. Les bonus ne se cumulent pas.|Le bonus cesse si la plante quitte le pot ou si le pot meurt, sans changement permanent des statistiques.",
+                "Pot d'Épicéa a réglé chaque grain de terre à l'angle parfait. Son locataire a demandé un coussin. Il lui a proposé une aiguille de pin parfaitement calibrée.", "Épicéa Tireur d'Élite + Pot de Fleurs"),
+            ["Tachyon Collider"] = new("Collisionneur de Tachyons", "Collisionneur de Tachyons tire dans les deux sens. Avec une fusion de Planterne, le rayon de Séparateur de Photons remplace ses projectiles et refroidit les zombies.",
+                "Ultimizer : un rang au-dessus des Odyssées fortes. Coûte 1 000 soleils.|Tire une aiguille d'Épi-nator devant et deux successivement derrière toutes les 1,5 s : 300 dégâts chacune et effets habituels des aiguilles. Les tirs arrière rebondissent au bord de l'écran et reviennent, comme ceux de Pisto-double.|Une fusion de Planterne sur la même ligne active un laser glacé sur l'ennemi le plus proche : 600 dégâts/s et refroidissement, sans rayon de liaison.|Toutes les 200 éliminations personnelles, déclenche un ultime de 6 s. Le compteur violet conserve le surplus ; deux ultimes ne peuvent pas se chevaucher.|Sans fusion de Planterne : deux aiguilles devant et quatre derrière toutes les 0,3 s. Avec une fusion : deux rayons traversants à 1 500 dégâts/s chacun, avec refroidissement.|Poser une fusion de Planterne pendant les salves ultimes transforme uniquement son côté en rayon. L'autre continue à tirer. Le chrono ne repart pas à zéro ; l'ultime suivant réévalue la ligne.",
+                "Collisionneur de Tachyons assure que ses expériences sont parfaitement sûres. Il a même les papiers pour le prouver, signés demain après-midi. L'inspectrice aimerait comprendre pourquoi sa signature figure déjà dessus.", "Séparateur de Photons + Épi-nator"),
             ["Solstice-shroom"] = new("Champi-solstice", "Champi-solstice projette les zombies et donne 25 soleils pour chacun d'eux.",
                 "Repousse les zombies terrestres proches de sa ligne d'une case et demie, puis se repose 5 s.|Fait tomber un soleil de 25 par zombie réellement repoussé. Trois zombies rapportent donc 75 soleils.|Ne produit pas de soleil passivement. Ne peut pas être emporté par un Zombie à l'élastique.",
                 "Champi-solstice a tout prévu pour le jour le plus long de l'année : petit-déjeuner au jardin, baignade, pique-nique, puis promenade avant le coucher du soleil. Chaque année, il en reste au petit-déjeuner. Il aime beaucoup le petit-déjeuner.", "Champi-bond + Tournesol"),
@@ -158,6 +200,8 @@ namespace PlantsPlus.Core
                 info.Append("<color=#4A2900>Condition : ").Append(usage switch
                 {
                     "Odyssey Mode" => "Mode Odyssée",
+                    "Odyssey Mode | Strong Odyssey" => "Mode Odyssée | Odyssée forte",
+                      "Odyssey Mode | Ultimizer" => "Mode Odyssée | Ultimizer",
                     "Odyssey Mode | Epic Odyssey" => "Mode Odyssée | Odyssée épique",
                     "Harvest Mode" => "Mode Récolte",
                     "Advanced Alt" => "Alternative avancée",
@@ -185,6 +229,11 @@ namespace PlantsPlus.Core
             if (copy.Conversion.Length > 0)
                 cost.Append("\nConversion : <color=#8B0000>")
                     .Append(copy.Conversion).Append("</color>");
+            if (englishName == "Stormion")
+            {
+                cost.Clear();
+                cost.Append("Coût : <color=#8B0000>225 soleils</color>\nRecharge : <color=#8B0000>7,5 s</color>\nAmélioration : <color=#8B0000>À planter sur Électronion</color>");
+            }
             entry = new AlmanacEntry(copy.Name, info.ToString()
                 .Replace("Super Épicéas", "Épicéas Tireurs d'Exception")
                 .Replace("Super Épicéa", "Épicéa Tireur d'Exception"),

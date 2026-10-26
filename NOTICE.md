@@ -1,4 +1,4 @@
-# Notice — PvZ Fusion+ 1.3.0
+# Notice — PvZ Fusion+ 1.4.0
 
 Fan-made content mod for Plants vs. Zombies Fusion 4.0.5.2, MelonLoader 0.7.3 and CustomizeLib.MelonLoader 4.0.5.2-ml.5.
 

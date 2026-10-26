@@ -934,7 +934,8 @@ namespace PlantsPlus.Core
         internal static void ApplyNativeShooterControllerWithLocalClips(
             GameObject instance,
             string plantName,
-            PlantType nativePlantType
+            PlantType nativePlantType,
+            bool fearDetonator = false
         )
         {
             if (instance == null ||
@@ -966,6 +967,7 @@ namespace PlantsPlus.Core
             AnimationClip? localIdle = null;
             AnimationClip? localShoot = null;
             AnimationClip? localElectric = null;
+            AnimationClip? localScared = null;
 
             foreach (KeyValuePair<string, AnimationClip> pair in localClips)
             {
@@ -976,6 +978,8 @@ namespace PlantsPlus.Core
                     localShoot = pair.Value;
                 else if (key.Contains("electric"))
                     localElectric = pair.Value;
+                else if (key.Contains("scared"))
+                    localScared = pair.Value;
             }
 
             AnimatorOverrideController replacement =
@@ -989,7 +993,9 @@ namespace PlantsPlus.Core
                     continue;
 
                 string name = NormalizeAnimationName(clip.name);
-                if (name.Contains("idle") && localIdle != null)
+                if (fearDetonator && name.Contains("scared") && localScared != null)
+                    replacement[clip.name] = localScared;
+                else if (name.Contains("idle") && localIdle != null)
                     replacement[clip.name] = localIdle;
                 else if (name.Contains("shoot") && localShoot != null)
                     replacement[clip.name] = localShoot;
@@ -1012,6 +1018,55 @@ namespace PlantsPlus.Core
                 " | Electric = " +
                 (localElectric != null ? localElectric.name : "unused")
             );
+        }
+
+        internal static bool ApplyNativeFearControllerWithLocalClips(GameObject instance,string plantName)
+        {
+            var prefabs=GameAPP.resourcesManager?.plantPrefabs;
+            if (prefabs == null || !prefabs.ContainsKey(PlantType.PeaScaredy) ||
+                !localAnimationClips.TryGetValue(plantName,out var local)) return false;
+            var native=prefabs[PlantType.PeaScaredy]?.GetComponentInChildren<Animator>(true)?.runtimeAnimatorController;
+            var animator=instance.GetComponentInChildren<Animator>(true);
+            if (native == null || animator == null) return false;
+            string label=plantName+" [native fear states]";
+            if (animator.runtimeAnimatorController != null && animator.runtimeAnimatorController.name == label) return true;
+            var replacement=CreateNativeOverrideController(native);
+            var mapped=new HashSet<string>();
+            foreach (var clip in native.animationClips)
+            {
+                if (clip == null) continue;
+                string key=SpeedyVariantMath.FearClipKey(clip.name);
+                foreach (var pair in local)
+                    if (SpeedyVariantMath.FearClipKey(pair.Key)==key)
+                    { replacement[clip.name]=pair.Value; mapped.Add(key); break; }
+            }
+            if (mapped.Count != 5)
+            {
+                Plugin.Logger.LogError("["+plantName+"] Native fear controller incomplete | mapped="+string.Join(",",mapped));
+                return false;
+            }
+            replacement.name=label;
+            animator.runtimeAnimatorController=replacement;
+            Plugin.Logger.LogInfo("["+plantName+"] Native fear controller active | all five authored clips mapped exactly");
+            return true;
+        }
+
+        internal static void ApplyNativeContactControllerWithLocalClips(GameObject instance,string label)
+        {
+            if(!localAnimationClips.TryGetValue(label,out var clips))return;
+            var prefabs=GameAPP.resourcesManager?.plantPrefabs;
+            if(prefabs==null||!prefabs.ContainsKey(PlantType.Caltrop))return;
+            var native=prefabs[PlantType.Caltrop].GetComponentInChildren<Animator>(true)?.runtimeAnimatorController;
+            var animator=instance.GetComponentInChildren<Animator>(true);
+            if(native==null||animator==null)return;
+            if(animator.runtimeAnimatorController!=null&&animator.runtimeAnimatorController.name=="PlantsPlus contact "+label)return;
+            var replacement=CreateNativeOverrideController(native);
+            foreach(var clip in native.animationClips){
+                string key=clip.name.ToLowerInvariant().Contains("attack")?"attack":"idle";
+                if(clips.TryGetValue(key,out var local))replacement[clip.name]=local;
+            }
+            replacement.name="PlantsPlus contact "+label;
+            animator.runtimeAnimatorController=replacement;
         }
 
         private static AnimatorOverrideController

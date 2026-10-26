@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net6.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/PlantsPlus/Plants/RainVisualRules.cs" Link="Rain.cs" />
+    <Compile Include="../../src/PlantsPlus/Zombies/FootballZombillagerRules.cs" Link="Zombie.cs" />
+    <Compile Include="../../src/PlantsPlus/Plants/PairPlantLogic.cs" Link="Family.cs" />
+  </ItemGroup>
+</Project>

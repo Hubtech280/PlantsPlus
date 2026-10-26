@@ -1,4 +1,4 @@
-# PvZ Fusion+ 1.3.0
+# PvZ Fusion+ 1.4.0
 
 [English](README.md)
 
@@ -14,13 +14,15 @@ Il te faut PvZ Fusion **4.0.5.2**, MelonLoader **0.7.3** et [CustomizeLib.MelonL
 2. Installe la version de CustomizeLib indiquée ci-dessus, sans garder d'ancienne copie à côté.
 3. Retire les anciens PlantsPlus.dll / PvZFusionPlus.dll du dossier Mods.
 4. Télécharge le ZIP du mod dans [Releases](https://github.com/Hubtech280/PlantsPlus/releases). Extrais son dossier Mods à côté de l'exécutable, ou copie Mods/PvZFusionPlus.dll dans le dossier Mods du jeu.
-5. Relance le jeu. Le log doit afficher **PvZ Fusion+ 1.3.0 loaded!**
+5. Relance le jeu. Le log doit afficher **PvZ Fusion+ 1.4.0 loaded!**
 
 Le ZIP du code source n'est pas le mod à installer. Le jeu, MelonLoader et CustomizeLib ne sont pas inclus.
 
 ## Dans cette version
 
-- 42 fiches de plantes personnalisées, dont Bamboom et Champi-solstice.
+- Crazy Dave’s Twiddydinkies : recettes de Frost Pea et Magma Pea à acheter avec des pièces.
+- 16 nouvelles plantes, le Zombillageois Football-noix et un écran dédié aux récompenses de plantes en aventure.
+- 58 fiches de plantes personnalisées, dont Bamboom et Champi-solstice.
 - Du contenu Aventure au Toit nocturne et ses Survies normale, difficile et infinie.
 - Une catégorie Plantes boréales et des favoris dans l'almanach : cœur gris si la plante n'est pas en favoris, rouge si elle y est.
 - Des textes en français, anglais et chinois. Avec le mod de traduction facultatif, Fusion+ suit la langue choisie ; sans lui, le chinois est utilisé.

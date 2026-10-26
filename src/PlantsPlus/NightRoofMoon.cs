@@ -31,7 +31,7 @@ namespace PlantsPlus.Core
         private Board? board;
         private AudioSource? musicSource;
         private AudioSource? moonSource;
-        private SpriteRenderer? moonVisual;
+        private NightRoofMoonLight? moonLight;
         private UnityWebRequest? audioRequest;
         private int loadingTrack = -1;
         private float elapsed;
@@ -187,12 +187,13 @@ namespace PlantsPlus.Core
             {
                 bloodMoon = true;
                 ShowMoon();
-                TintMoon(Color.red);
                 Plugin.Logger.LogInfo(
                     "[Night Roof Moon] Blood Moon began at the final flag."
                 );
             }
 
+            moonLight ??= new NightRoofMoonLight(board);
+            moonLight.SetState(elapsed, bloodMoon);
             UpdateMusic();
         }
 
@@ -357,91 +358,11 @@ namespace PlantsPlus.Core
         private void ShowMoon()
         {
             moonVisible = true;
-            if (moonVisual == null)
-                CreateMoonVisual();
-            if (moonVisual != null)
-            {
-                moonVisual.gameObject.SetActive(true);
-                TintMoon(bloodMoon ? Color.red : Color.white);
-            }
         }
 
         private void HideMoon()
         {
             moonVisible = false;
-            if (moonVisual != null)
-                moonVisual.gameObject.SetActive(false);
-        }
-
-        private void TintMoon(Color color)
-        {
-            if (moonVisual != null)
-                moonVisual.color = color;
-        }
-
-        private void CreateMoonVisual()
-        {
-            Sprite? sprite = FindNativeMoonSprite();
-            Camera? camera = Camera.main;
-            if (sprite == null || camera == null)
-            {
-                Plugin.Logger.LogWarning(
-                    "[Night Roof Moon] Native Moon sprite or camera " +
-                    "unavailable; gameplay effects remain active."
-                );
-                return;
-            }
-
-            GameObject icon = new GameObject("PlantsPlus_NightRoof_Moon");
-            icon.transform.SetParent(transform, false);
-            Vector3 point = camera.ViewportToWorldPoint(new Vector3(
-                0.88f,
-                0.84f,
-                -camera.transform.position.z
-            ));
-            point.z = 0f;
-            icon.transform.position = point;
-            moonVisual = icon.AddComponent<SpriteRenderer>();
-            moonVisual.sprite = sprite;
-            moonVisual.sortingOrder = 2500;
-            Plugin.Logger.LogInfo(
-                "[Night Roof Moon] Native sprite = " + sprite.name
-            );
-            float largest = Mathf.Max(
-                sprite.bounds.size.x,
-                sprite.bounds.size.y
-            );
-            if (largest > 0f)
-                icon.transform.localScale = Vector3.one * (1.5f / largest);
-        }
-
-        private static Sprite? FindNativeMoonSprite()
-        {
-            Sprite[] sprites = Resources.FindObjectsOfTypeAll<Sprite>();
-            for (int index = 0; index < sprites.Length; index++)
-            {
-                Sprite sprite = sprites[index];
-                if (sprite != null && sprite.name.Equals(
-                    "Moon",
-                    StringComparison.OrdinalIgnoreCase
-                ))
-                    return sprite;
-            }
-
-            for (int index = 0; index < sprites.Length; index++)
-            {
-                Sprite sprite = sprites[index];
-                if (sprite == null)
-                    continue;
-                string name = sprite.name;
-                if (name.IndexOf("moon", StringComparison.OrdinalIgnoreCase)
-                        >= 0 ||
-                    name.IndexOf("luna", StringComparison.OrdinalIgnoreCase)
-                        >= 0 ||
-                    name.Contains("月亮"))
-                    return sprite;
-            }
-            return null;
         }
 
         private void UpdateMusic()
@@ -576,6 +497,8 @@ namespace PlantsPlus.Core
 
         public void OnDestroy()
         {
+            moonLight?.Dispose();
+            moonLight = null;
             audioRequest?.Dispose();
             audioRequest = null;
             musicSource?.Stop();

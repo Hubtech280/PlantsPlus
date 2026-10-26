@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Text;
 
 namespace PlantsPlus.Core
@@ -94,6 +94,14 @@ namespace PlantsPlus.Core
                     .Append(Red(conversion));
             }
 
+            if (name == "Stormion")
+            {
+                cost.Clear();
+                cost.Append("Cost: ").Append(Red("225 Sun"))
+                    .Append("\nRecharge: ").Append(Red("7.5s"))
+                    .Append("\nUpgrade: ").Append(Red("Plant on Electronion"));
+            }
+
             AlmanacEntry english = new AlmanacEntry(
                 name,
                 info.ToString().TrimEnd(),
@@ -133,6 +141,138 @@ namespace PlantsPlus.Core
                 _ => variants.English
             };
         }
+
+        public static readonly AlmanacEntry FlurryShroom = Plant(
+            "Flurry-shroom", "Flurry-shroom accelerates like Speedy-shroom and fires Snow Pea projectiles. Entering fear freezes nearby zombies.",
+            "Flurry-shroom promised a gentle breeze. The forecast is now buried under the snow, and he would rather not go outside to check it.",
+            "Peashooter + Scaredy-shroom + Ice-shroom", special: new[] {
+                "Retains Speedy-shroom's native acceleration, fear and recovery.",
+                "Fires native Snow Pea projectiles with their usual chilling effect.",
+                "Entering fear freezes hostile zombies in the centered 5 x 5 area for 4s. One pulse per fear episode, rearmed after recovery.",
+                "Card statistics match Speedy-shroom. Fuse Speedy-shroom with Ice-shroom, or Ice Scaredy-shroom with Peashooter." });
+        public static readonly AlmanacEntry SpeediestShroom = Plant(
+            "Speediest-shroom", "Speediest-shroom fires two successive shots. The first gains half Speedy-shroom's normal speed boost; the second gains the full boost.",
+            "Speediest-shroom arrived early for his own surprise party. Twice. His friends are still deciding which arrival to celebrate.",
+            "Speedy-shroom + Peashooter", special: new[] {
+                "Two shots 0.15s apart. First-shot native speed gain x0.5; second-shot native speed gain x1, retaining the native cap.",
+                "Preserves native fear, recovery and card statistics. Becoming scared cancels a pending second shot." });
+
+        public static readonly AlmanacEntry RepeatatoMine = Plant(
+            "Repeatato Mine",
+            "Repeatato Mine inherits Peatato Mine's explosive temper, but fires two successive shots.",
+            "Repeatato Mine always checks everything twice. He counts the zombies twice, checks the fuse twice, and signs every letter twice. His pen supplier is delighted.",
+            "Peashooter + Peatato Mine",
+            special: new[] {
+                "Fires two shots 0.15s apart per attack. Each shot retains Peatato Mine's damage.",
+                "Retains native arming, faster attacks as zombies approach, and the native death explosion.",
+                "Card statistics match Peatato Mine; only the attack gains a second shot."
+            });
+
+        public static readonly AlmanacEntry SprucePot = Plant(
+            "Spruce Pot", "Spruce Pot supports a plant and improves the firepower of a Spruce Sharpshooter fusion planted inside it.",
+            "Spruce Pot has adjusted every grain of soil to the perfect angle. His occupant asked for a cushion. He offered a precisely calibrated pine needle instead.", "Spruce Sharpshooter + Flower Pot",
+            special: new[] {
+                "Allows a plant to grow on a roof tile.",
+                "Its occupant gains 25% damage and 25% attack speed if it belongs to the Spruce Sharpshooter fusion family. Spruce Ballista is excluded.",
+                "No bonus to neighbouring plants or unrelated occupants. Multiple bonuses do not stack.",
+                "The bonus ends when the occupant leaves or the pot dies; it does not permanently change the plant's statistics."
+            });
+
+        public static readonly AlmanacEntry BigCrunchweed = Plant(
+            "Big Crunchweed", "Big Crunchweed repels nearby zombies with explosive contact attacks and can release a miniature Big Crunch Squash.",
+            "Big Crunchweed calls it a small gardening experiment. The garden has requested a second opinion.", "Big Crunch Squash + Spikeweed", usage:"Odyssey Mode | Strong Odyssey",
+            special:new[]{"Contact attacks damage and knock back zombies, with an explosion at impact.","Each attack that hits a zombie has a 35% chance to release a native miniature Big Crunch Squash: six forward hops, explosions on landing and twelve cosmic fragments on the final landing.","Miniature damage is one eighth of Big Crunch Squash's damage. Other card statistics match Squashweed."});
+        public static readonly AlmanacEntry Lureweed = Plant(
+            "Lureweed", "Lureweed hurts zombies that step on it, dealing twice as much contact damage to those carrying metal equipment.",
+            "Lureweed insists the sign says FREE PARKING, not FREE PIERCING. The buckets disagree.", "Spikeweed + Magnet-shroom",
+            stats: new[] { "Damage", "20/1s" },
+            special: new[] {
+                "Deals 40 contact damage instead of 20 while the target has a recognised metal helmet, shield or tool that is still equipped and intact.",
+                "The bonus ends when the equipment breaks or is removed. Does not pull off, steal or store equipment."
+            });
+
+        public static readonly AlmanacEntry RainShroom = Plant(
+            "Rain-shroom", "Rain-shroom lobs water drops and spends ice charges to throw stronger ice cubes.",
+            "Rain-shroom packed an umbrella. The forecast came from inside his basket.", "Lob-shroom + Aloe Aqua",
+            stats: new[] { "Damage", "20/3s" },
+            special: new[] {
+                "Stacks up to three on one tile. Immune to freeze and glaciation.",
+                "Gains 1 ice charge from a snowball, 1 from a snow trident and 15 from Ice-shroom. Ice Pot supplies one charge every 5s to each Rain-shroom planted in it.",
+                "With a charge, replaces a water drop with an ice cube and spends exactly one charge: double projectile damage, Deep Chill and 40 Cryo points.",
+                "Deep Chill slows zombies and also affects Frost Legionnaires; Zombonis are immune. Deals four times damage to frozen zombies."
+            });
+
+        public static readonly AlmanacEntry BoltShroom = Plant(
+            "Bolt-shroom", "Bolt-shroom lobs electric spores that can arc to a second zombie.",
+            "Bolt-shroom was told to stay grounded. He bought a basket and immediately misunderstood the assignment.", "Electronion + Lob-shroom",
+            stats: new[] { "Damage", "20/1.5s" },
+            special: new[] {
+                "Stacks up to three on one tile. Lobs its shots at zombies in its lane.",
+                "Each projectile hit has a 20% chance to electrocute the nearest other hostile zombie within 1.6 units of the victim.",
+                "The extra hit deals the projectile's damage. It cannot trigger another arc."
+            });
+
+        public static readonly AlmanacEntry MiniGarlic = Plant(
+            "Mini Garlic", "Mini Garlic sends biting zombies into another lane while losing at most 10 HP per bite.",
+            "Mini Garlic bought a large sign saying THIS WAY. Nobody can read it through their tears.", "Puff-shroom + Garlic",
+            stats: new[] { "Toughness", "150" },
+            special: new[] {
+                "Stacks up to three on one tile.",
+                "Zombies that bite it change lanes. Each bite removes at most 10 HP; this is not protection against every form of damage.",
+                "Short plant: evades straight-firing projectiles."
+            });
+
+        public static readonly AlmanacEntry Bamblocky = Plant(
+            "Bamblocky", "Bamblocky stops incoming zombies by trading its own HP for contact damage.",
+            "Bamblocky insists he is not short. He is simply storing the rest of his height for emergencies.", "Puff-shroom + Bamblock",
+            stats: new[] { "Toughness", "750" },
+            special: new[] {
+                "Stacks up to three on one tile. Immune to crushing.",
+                "On contact, defeats a zombie whose HP does not exceed its own, losing HP equal to that zombie's HP.",
+                "Against a zombie with more HP, deals damage equal to its remaining HP and destroys itself.",
+                "Other plants cannot absorb damage for it."
+            });
+
+        public static readonly AlmanacEntry FlashpointShroom = Plant(
+            "Flashpoint-shroom", "Flashpoint-shroom fires Apeacalypse Minigun's projectiles, with a 20% chance per shot of an additional ice spore.",
+            "Flashpoint-shroom keeps a fire extinguisher and a blanket nearby. Neither is for him.", "Flurry-shroom + Spicicle",usage:"Odyssey Mode | Strong Odyssey",
+            special:new[]{"On becoming scared, self-destructs, freezes hostile zombies on screen for 4 seconds and burns its lane with a Jalapeno effect.","Flurry-, Speedy- and Speediest-shroom in the surrounding 5 x 5 gain 25% damage and firing speed. Multiple auras do not stack; leaving range removes the bonus.","Unspecified card statistics match Flurry-shroom."});
+        public static readonly AlmanacEntry Stormion = Plant(
+            "Stormion", "Stormion strikes up to three nearby zombies with lightning that can jump to further targets.",
+            "Stormion checked the forecast. Three chances of lightning, all at once.", "Upgrade card on Electronion",
+            stats: new[] { "Damage", "100/1.5s", "Range", "5 x 5" },
+            special: new[] {
+                "Upgrade card: plant on Electronion, never on an empty tile. Available in the Night Roof upgrade column.",
+                "Chooses the three nearest hostile zombies within a centered 5 x 5 square.",
+                "Each branch can jump twice, choosing the nearest unused hostile within 1.6 units of the previous target. Each jump deals half the initial hit's damage: 100, 50, 50 without bonuses.",
+                "A zombie is hit at most once per volley, across all branches: nine targets maximum."
+            });
+
+        public static readonly AlmanacEntry ShrapnelShroom = Plant(
+            "Shrapnel-shroom", "Shrapnel-shroom fires piercing poison shards and stacks up to three on one tile like Puff-shroom. Its special shot can turn a poisoned victim into a toxic cloud or a black hole.",
+            "Shrapnel-shroom labels every crate with a skull, then a second skull for clarity. Axion Orbiter asked for a safety manual. He sent a third skull.",
+            "SP Gatling Icicle-shroom + Axion Orbiter", usage: "Odyssey Mode | Ultimizer",
+            special: new[] {
+                "Card cost, recharge, Toughness, base damage and attack interval match SP Gatling Icicle-shroom.",
+                "Retains the three normal shots and fourth special shot, native penetration and Odyssey splitting modifier. Poison replaces Chill and Cryo points: each surviving hit applies Toxic Effect for 10s and 5 Poison points.",
+                "Poisoned targets receive the SP damage bonus instead of frozen targets. Special shots retain their native 12x base damage and deal 48x base damage against already poisoned targets.",
+                "Only a direct special-shot kill of an already poisoned zombie triggers a field: 75% a native Poison Cloud, 25% Axion Orbiter's native black hole instead. Never both.",
+                "No field on normal-shot kills, unpoisoned victims, surviving targets or later poison damage."
+            });
+
+        public static readonly AlmanacEntry TachyonCollider = Plant(
+            "Tachyon Collider", "Tachyon Collider fires Doom-Hypno Spikes in both directions and channels icy lasers through Plantern fusions.",
+            "Tachyon Collider insists his experiments are perfectly safe. He has the paperwork to prove it, signed tomorrow afternoon. The safety inspector would like to know why her signature is already on it.",
+            "Photon Splitter + Thornminator", usage: "Odyssey Mode | Ultimizer",
+            stats: new[] { "Toughness", "6000", "Damage", "300/1.5s", "Recharge", "60s" },
+            special: new[] {
+                "Ultimizer: a tier above Strong Odyssey. Costs 1000 Sun.",
+                "Normal volley: one Thornminator spike forward, two successive spikes backward. Rear spikes bounce at the screen edge and return, like Split-pea. Retains the native spike effects.",
+                "A Plantern fusion anywhere in the same lane replaces normal spikes with Photon Splitter's attack laser: 600 DPS against the nearest enemy, with Chill. No connecting beam.",
+                "Every 200 personal kills triggers a 6s ultimate. Extra kills are carried over; ultimates cannot overlap.",
+                "Without a Plantern fusion: two spikes forward and four backward every 0.3s. With one: two lane-piercing rays, each dealing 1500 DPS and applying Chill.",
+                "During a projectile ultimate, placing a Plantern fusion converts only its side to a ray. The other side keeps firing. The remaining duration is unchanged; the next ultimate checks the lane again."
+            });
 
         public static readonly AlmanacEntry Ceasarweed = Plant(
             "Ceasarweed", "Ceasarweed throws more salads when projectiles miss.",

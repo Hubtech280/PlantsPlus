@@ -31,7 +31,8 @@ internal static class Program
             ["SauerkrautPult"] = "Lance-choucroute",
             ["BumpingShroom"] = "Champi-secousse",
             ["IcebergShroom"] = "Champi-iceberg",
-            ["SparkShroom"] = "Champi-éclaire"
+            ["SparkShroom"] = "Champi-éclaire",
+            ["RainShroom"] = "Champi-pluie"
         };
         foreach (var field in typeof(AlmanacContent).GetFields(BindingFlags.Public | BindingFlags.Static))
         {
@@ -65,11 +66,11 @@ internal static class Program
                 if (opens != closes) throw new Exception(field.Name + ": unbalanced colours");
             }
         }
-        if (count != 42) throw new Exception("Expected 42 entries, got " + count);
+        if (count != 56) throw new Exception("Expected 56 entries, got " + count);
         foreach (string fieldName in approvedNames.Keys)
             if (typeof(AlmanacContent).GetField(fieldName) == null)
                 throw new Exception("Unknown approved-name field: " + fieldName);
-        Console.WriteLine("PASS: 42 entries x 3 languages; checked fields, language leaks, colour tags, flavor text safety ceiling and " + approvedNames.Count + " expected names.");
+        Console.WriteLine("PASS: 56 entries x 3 languages; checked fields, language leaks, colour tags, flavor text safety ceiling and " + approvedNames.Count + " expected names.");
         return 0;
     }
 }

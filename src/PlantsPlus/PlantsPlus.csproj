@@ -13,9 +13,9 @@
     <DebugSymbols>false</DebugSymbols>
     <DebugType>None</DebugType>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
-    <Version>1.3.0</Version>
-    <AssemblyVersion>1.3.0.6</AssemblyVersion>
-    <FileVersion>1.3.0.6</FileVersion>
+    <Version>1.4.0</Version>
+    <AssemblyVersion>1.4.0.0</AssemblyVersion>
+    <FileVersion>1.4.0.0</FileVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>../build/</OutputPath>
@@ -31,7 +31,26 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Reference Include="Il2CppCore" HintPath="$(Il2CppRefs)/Il2CppCore.dll" Private="false" />
+    <EmbeddedResource Include="Resources/AssetBundles/frost_pea" LogicalName="PlantsPlus.Resources.AssetBundles.frost_pea" />
+    <EmbeddedResource Include="Resources/AssetBundles/frost_pea_bullet" LogicalName="PlantsPlus.Resources.AssetBundles.frost_pea_bullet" />
+    <EmbeddedResource Include="Resources/AssetBundles/magma_pea" LogicalName="PlantsPlus.Resources.AssetBundles.magma_pea" />
+    <EmbeddedResource Include="Resources/AssetBundles/magma_pea_bullet" LogicalName="PlantsPlus.Resources.AssetBundles.magma_pea_bullet" />
+    <EmbeddedResource Include="Resources/AssetBundles/dave_shop_menu" LogicalName="PlantsPlus.Resources.AssetBundles.dave_shop_menu" />
+    <EmbeddedResource Include="Resources/AssetBundles/mini_garlic" LogicalName="PlantsPlus.Resources.AssetBundles.mini_garlic" />
+    <EmbeddedResource Include="Resources/AssetBundles/bamblocky" LogicalName="PlantsPlus.Resources.AssetBundles.bamblocky" />
+    <EmbeddedResource Include="Resources/AssetBundles/flashpoint_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.flashpoint_shroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/stormion" LogicalName="PlantsPlus.Resources.AssetBundles.stormion" />
+    <EmbeddedResource Include="Resources/AssetBundles/shrapnel_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.shrapnel_shroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/shrapnel_shroom_bullet" LogicalName="PlantsPlus.Resources.AssetBundles.shrapnel_shroom_bullet" />
+    <EmbeddedResource Include="Resources/AssetBundles/flurry_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.flurry_shroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/speediest_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.speediest_shroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/repeatato_mine" LogicalName="PlantsPlus.Resources.AssetBundles.repeatato_mine" />
+    <EmbeddedResource Include="Resources/AssetBundles/spruce_pot" LogicalName="PlantsPlus.Resources.AssetBundles.spruce_pot" />
+    <EmbeddedResource Include="Resources/AssetBundles/tachyon_collider" LogicalName="PlantsPlus.Resources.AssetBundles.tachyon_collider" />
     <EmbeddedResource Include="Resources/UI/favorite_selected.png" LogicalName="PlantsPlus.Resources.UI.favorite_selected.png" />
+    <EmbeddedResource Include="Resources/UI/shop_zipper.png" LogicalName="PlantsPlus.Resources.UI.shop_zipper.png" />
+    <EmbeddedResource Include="Resources/UI/award_screen_back.png" LogicalName="PlantsPlus.Resources.UI.award_screen_back.png" />
     <EmbeddedResource Include="Resources/UI/favorite_unselected.png" LogicalName="PlantsPlus.Resources.UI.favorite_unselected.png" />
     <EmbeddedResource Include="Resources/AssetBundles/solstice_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.solstice_shroom" />
     <EmbeddedResource Include="Resources/AssetBundles/bamboom" LogicalName="PlantsPlus.Resources.AssetBundles.bamboom" />
@@ -46,6 +65,7 @@
     <EmbeddedResource Include="Resources/AssetBundles/bullet_cherrycabbage" LogicalName="PlantsPlus.Resources.AssetBundles.bullet_cherrycabbage" />
     <EmbeddedResource Include="Resources/AssetBundles/lob_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.lob_shroom" />
     <EmbeddedResource Include="Resources/AssetBundles/nightroofmap" LogicalName="PlantsPlus.Resources.AssetBundles.nightroofmap" />
+    <Compile Remove="Shop/ShopArtwork.cs" />
     <Compile Remove="Plants/MagnetOPea.cs" Condition="'$(EnableMagnetOPea)' != 'true'" />
 
     <EmbeddedResource Include="Resources/AssetBundles/bambnut"
@@ -111,6 +131,12 @@
                       LogicalName="PlantsPlus.Resources.AssetBundles.sakurasharpshooter" />
     <EmbeddedResource Include="Resources/AssetBundles/bullet_sakurasharpshooter"
                       LogicalName="PlantsPlus.Resources.AssetBundles.bullet_sakurasharpshooter" />
+    <EmbeddedResource Include="Resources/AssetBundles/football_zombillager" LogicalName="PlantsPlus.Resources.AssetBundles.football_zombillager" />
+    <EmbeddedResource Include="Resources/AssetBundles/rain_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.rain_shroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/big_crunchweed" LogicalName="PlantsPlus.Resources.AssetBundles.big_crunchweed" />
+    <EmbeddedResource Include="Resources/AssetBundles/lureweed" LogicalName="PlantsPlus.Resources.AssetBundles.lureweed" />
+    <EmbeddedResource Include="Resources/AssetBundles/bolt_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.bolt_shroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/bolt_bullet" LogicalName="PlantsPlus.Resources.AssetBundles.bolt_bullet" />
     <EmbeddedResource Include="Resources/AssetBundles/boreal_orchid"
                       LogicalName="PlantsPlus.Resources.AssetBundles.boreal_orchid" />
     <EmbeddedResource Include="Resources/AssetBundles/bounce_shroom"
@@ -171,9 +197,11 @@
     <Reference Include="UnityEngine.AudioModule" HintPath="$(Il2CppRefs)/UnityEngine.AudioModule.dll" Private="false" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(Il2CppRefs)/UnityEngine.CoreModule.dll" Private="false" />
     <Reference Include="UnityEngine.ImageConversionModule" HintPath="$(Il2CppRefs)/UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="UnityEngine.PhysicsModule" HintPath="$(Il2CppRefs)/UnityEngine.PhysicsModule.dll" Private="false" />
     <Reference Include="UnityEngine.Physics2DModule" HintPath="$(Il2CppRefs)/UnityEngine.Physics2DModule.dll" Private="false" />
     <Reference Include="UnityEngine.ParticleSystemModule" HintPath="$(Il2CppRefs)/UnityEngine.ParticleSystemModule.dll" Private="false" />
     <Reference Include="UnityEngine.UIModule" HintPath="$(Il2CppRefs)/UnityEngine.UIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(Il2CppRefs)/UnityEngine.TextRenderingModule.dll" Private="false" />
     <Reference Include="UnityEngine.UnityWebRequestModule" HintPath="$(Il2CppRefs)/UnityEngine.UnityWebRequestModule.dll" Private="false" />
     <Reference Include="UnityEngine.UnityWebRequestAudioModule" HintPath="$(Il2CppRefs)/UnityEngine.UnityWebRequestAudioModule.dll" Private="false" />
     <Reference Include="Unity.TextMeshPro" HintPath="$(Il2CppRefs)/Unity.TextMeshPro.dll" Private="false" />

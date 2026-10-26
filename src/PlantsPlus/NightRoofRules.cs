@@ -236,25 +236,38 @@ namespace PlantsPlus.Core
             ref bool __result
         )
         {
-            if (!__result)
+            Enforce(theBoxColumn, theBoxRow, theSeedType, ref __result);
+        }
+
+        // Shared with CanPlace: newer native placement paths need not pass
+        // through CreatePlant.CheckBox. This must remain a veto, not an allow.
+        internal static void Enforce(int column, int row, PlantType seed, ref bool allowed)
+        {
+            if (!allowed)
                 return;
 
             Board? board = Board.Instance;
-            if (!NightRoofMoon.IsOurLevel(board) ||
-                board!.gridSystem == null ||
-                NightRoofBounceSupport.IsFamily((int)theSeedType) ||
-                TypeMgr.IsPot(theSeedType) ||
-                theSeedType == (PlantType)Plants.SawMyPot.ID ||
-                theSeedType == (PlantType)Plants.VortexPot.ID)
+            if (!NightRoofSupportedFusion.IsRoof(board))
                 return;
 
-            int fusionResult;
-            if (NightRoofSupportedFusion.Parent(theBoxColumn, theBoxRow, theSeedType, out fusionResult) != null)
-                return;
+            bool family = NightRoofBounceSupport.IsFamily((int)seed);
+            bool pot = TypeMgr.IsPot(seed) || seed == (PlantType)Plants.SawMyPot.ID ||
+                seed == (PlantType)Plants.VortexPot.ID;
+            bool fusion = !family && !pot &&
+                NightRoofSupportedFusion.Parent(column, row, seed, out _) != null;
+            var grid = board!.gridSystem?.GetGrid(column, row);
+            allowed = RoofPotPolicy.Filter(allowed, (int)board.sceneType, family,
+                pot, fusion, grid != null && grid.potNum > 0);
+        }
+    }
 
-            var grid = board.gridSystem.GetGrid(theBoxColumn, theBoxRow);
-            if (grid == null || grid.potNum <= 0)
-                __result = false;
+    [HarmonyPatch(typeof(PlaceManager), nameof(PlaceManager.CanPlace))]
+    internal static class NightRoofPotCanPlace
+    {
+        [HarmonyPostfix, HarmonyPriority(Priority.Last)]
+        private static void Postfix(int __0, int __1, PlantType __2, ref bool __result)
+        {
+            NightRoofPotRule.Enforce(__0, __1, __2, ref __result);
         }
     }
 

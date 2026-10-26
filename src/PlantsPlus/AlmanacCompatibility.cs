@@ -39,6 +39,20 @@ namespace PlantsPlus.Core
 
         private static readonly PlantType[] PlantsPlusTypes =
         {
+            (PlantType)PlantsPlus.Plants.BigCrunchweed.ID,
+            (PlantType)PlantsPlus.Plants.Lureweed.ID,
+            (PlantType)PlantsPlus.Plants.BoltShroom.ID,
+            (PlantType)PlantsPlus.Plants.RainShroom.ID,
+            (PlantType)PlantsPlus.Plants.MiniGarlic.ID,
+            (PlantType)PlantsPlus.Plants.Bamblocky.ID,
+            (PlantType)PlantsPlus.Plants.FlashpointShroom.ID,
+            (PlantType)PlantsPlus.Plants.Stormion.ID,
+            (PlantType)PlantsPlus.Plants.ShrapnelShroom.ID,
+            (PlantType)PlantsPlus.Plants.FlurryShroom.ID,
+            (PlantType)PlantsPlus.Plants.SpeediestShroom.ID,
+            (PlantType)PlantsPlus.Plants.RepeatatoMine.ID,
+            (PlantType)PlantsPlus.Plants.SprucePot.ID,
+            (PlantType)PlantsPlus.Plants.TachyonCollider.ID,
             (PlantType)PlantsPlus.Plants.Ceasarweed.CeasarweedID,
             (PlantType)PlantsPlus.Plants.SolarFirnace.SolarFirnaceID,
             (PlantType)PlantsPlus.Plants.LotusPumpkin.LotusPumpkinID,
@@ -87,6 +101,20 @@ namespace PlantsPlus.Core
 
         private static readonly AlmanacEntry[] PlantsPlusEntries =
         {
+            AlmanacContent.BigCrunchweed,
+            AlmanacContent.Lureweed,
+            AlmanacContent.BoltShroom,
+            AlmanacContent.RainShroom,
+            AlmanacContent.MiniGarlic,
+            AlmanacContent.Bamblocky,
+            AlmanacContent.FlashpointShroom,
+            AlmanacContent.Stormion,
+            AlmanacContent.ShrapnelShroom,
+            AlmanacContent.FlurryShroom,
+            AlmanacContent.SpeediestShroom,
+            AlmanacContent.RepeatatoMine,
+            AlmanacContent.SprucePot,
+            AlmanacContent.TachyonCollider,
             AlmanacContent.Ceasarweed,
             AlmanacContent.SolarFirnace,
             AlmanacContent.LotusPumpkin,
@@ -141,6 +169,17 @@ namespace PlantsPlus.Core
                     return;
 
                 int refreshed = 0;
+                foreach(int id in new[]{FinalPeas.Frost,FinalPeas.Magma})
+                {
+                    var type=(PlantType)id;
+                    if(!CustomCore.PlantsAlmanac.ContainsKey(type)||!AlmanacDataLoader.plantDatas.ContainsKey(type))continue;
+                    var target=AlmanacDataLoader.plantDatas[type];if(target==null)continue;
+                    var source=CustomCore.PlantsAlmanac[type];
+                    var entry=FinalPeaAlmanac.Create(id,LocalizationBridge.Current);
+                    source.name=entry.Name;source.info=entry.Info;source.introduce=entry.Introduce;source.cost=entry.Cost;
+                    target.name=entry.Name+" ";target.info=entry.Info;target.introduce=entry.Introduce;target.cost=entry.Cost;target.seedType=id;
+                    CustomCore.PlantsAlmanac[type]=source;refreshed++;
+                }
 
                 for (int index = 0; index < PlantsPlusTypes.Length; index++)
                 {

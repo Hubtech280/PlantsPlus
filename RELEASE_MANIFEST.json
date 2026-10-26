@@ -1,12 +1,10 @@
 {
-  "release": "PvZ Fusion+ 1.3.0",
-  "melonloader_build_string": "1.3.0",
-  "target_game": "Plants vs. Zombies Fusion 4.0.5.2",
-  "target_loader": "MelonLoader 0.7.3",
-  "customize_lib": "CustomizeLib.MelonLoader 4.0.5.2-ml.5",
-  "binary_size": null,
-  "binary_sha256": null,
-  "source_status": "Release based on author-tested alpha.46; no additional gameplay changes.",
-  "binary_status": "Run BUILD_RELEASE.bat with the game directory to generate the archive and manifest with exact hashes.",
+  "release": "PvZ Fusion+ 1.4.0",
+  "target_game": "PvZ Fusion 4.0.5.2",
+  "loader": "MelonLoader 0.7.3",
+  "customize_lib": "4.0.5.2-ml.5",
+  "binary": "Mods/PvZFusionPlus.dll",
+  "binary_size": 173423616,
+  "binary_sha256": "372b0cf7b4e6bb46f6c837bdac0a19001e06be8f05a104903e1aae0b1c969bf8",
   "known_issue": "Zombie damage/armor-loss ArgumentOutOfRangeException reports remain unresolved."
 }

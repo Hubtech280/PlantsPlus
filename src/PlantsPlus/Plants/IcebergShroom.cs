@@ -196,7 +196,7 @@ namespace PlantsPlus.Plants
                 // IceShroom.Explode has already dealt its hard-coded 20.
                 // Complete the custom plant's actual runtime total to 40;
                 // changing PlantData alone cannot affect that native method.
-                int missingDamage = Mathf.Max(
+                int missingDamage = Math.Max(
                     0,
                     Damage - NativeExplosionDamage
                 );
@@ -205,13 +205,7 @@ namespace PlantsPlus.Plants
                 {
                     try
                     {
-                        ((Entity)zombie).TakeDamage(
-                            missingDamage,
-                            plant.ToIDamageMaker(),
-                            DamageType.IceAll,
-                            (PlantType)IcebergShroomID,
-                            false
-                        );
+                        NativeIcebergDamage.Apply(zombie,plant,missingDamage);
                         damageCompleted++;
                     }
                     catch (Exception exception)
@@ -223,6 +217,7 @@ namespace PlantsPlus.Plants
                     }
                 }
 
+                if (!zombie.Alive) continue;
                 // The vanilla Ice-shroom explosion has already run. Calling
                 // SetFreeze again with 8 seconds extends normal freezes to
                 // exactly twice the native four-second duration.

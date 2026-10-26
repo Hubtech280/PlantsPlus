@@ -192,6 +192,7 @@ namespace PlantsPlus.Core
                 UpdateLogoImage(menu.transform.Find(LogoObjectName).GetComponent<RawImage>());
 
             EnsureChangelogButton(menu);
+            Shop.DaveShopMenu.Ensure(menu);
         }
 
         internal static void AnimateLogo(MainMenu menu)

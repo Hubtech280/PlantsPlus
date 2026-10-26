@@ -17,6 +17,7 @@ namespace PlantsPlus.Core
 
         private static bool registered;
         private static Sprite? cardSprite;
+        private static Sprite? stormionUpgradeSprite;
         private static Texture2D? cardTexture;
         private static Transform? normalCardContainer;
         private static CardUI? normalCardInstance;
@@ -26,6 +27,7 @@ namespace PlantsPlus.Core
         private static SeedLibrary? configuredSandboxLibrary;
         private static Transform? sandboxLobContainer;
         private static Transform? sandboxElectronionContainer;
+        private static Transform? sandboxStormionContainer;
         private static IZBottomMenu? configuredIZMenu;
         private static bool sandboxMenuMissingLogged;
         private static bool sandboxPageMissingLogged;
@@ -325,6 +327,21 @@ namespace PlantsPlus.Core
 
         internal static void ApplyCardSkin(CardUI card)
         {
+            if(card!=null && (int)card.thePlantType==Plants.Stormion.ID)
+            {
+                if(card.isExtra)
+                {
+                    card.disabled=true;card.isAvailable=false;
+                    foreach(var graphic in card.GetComponentsInChildren<Graphic>(true))
+                    {graphic.enabled=false;graphic.raycastTarget=false;}
+                    foreach(var collider in card.GetComponentsInChildren<Collider2D>(true))collider.enabled=false;
+                    card.gameObject.SetActive(false);
+                    return;
+                }
+                if(!IsSandboxContext() && stormionUpgradeSprite!=null)
+                {var image=card.GetComponent<Image>();if(image!=null)image.sprite=stormionUpgradeSprite;}
+                return;
+            }
             // Every playable Electronion card uses the Night Roof
             // background. The sandbox is the sole exception: both its
             // zero-cost LibraryCard and the selected card-bank copy keep the
@@ -334,7 +351,8 @@ namespace PlantsPlus.Core
                     card.thePlantType != PlantType.ElectricOnion &&
                     (int)card.thePlantType != Plants.LobShroom.ID &&
                     (int)card.thePlantType != Plants.BounceShroom.ID &&
-                    (int)card.thePlantType != Plants.BorealOrchid.BorealOrchidID
+                    (int)card.thePlantType != Plants.BorealOrchid.BorealOrchidID &&
+                    (int)card.thePlantType != Plants.Stormion.ID
                 ) ||
                 IsSandboxContext())
             {
@@ -527,7 +545,7 @@ namespace PlantsPlus.Core
                 sandboxLobContainer != null &&
                 sandboxElectronionContainer != null)
             {
-                return true;
+                return EnsureSandboxStormion();
             }
 
             try
@@ -606,6 +624,7 @@ namespace PlantsPlus.Core
                                     candidate,
                                     (PlantType)Plants.BounceShroom.ID
                                 ) &&
+                                !ContainsPlant(candidate,(PlantType)Plants.Stormion.ID) &&
                                 !ContainsPlant(
                                     candidate,
                                     (PlantType)Plants.BorealOrchid.BorealOrchidID
@@ -710,6 +729,8 @@ namespace PlantsPlus.Core
                 CreateIZSandboxCard(clone, clone.transform.parent,
                     (PlantType)Plants.BorealOrchid.BorealOrchidID,
                     lobClone.transform.GetSiblingIndex(), "BorealOrchid");
+                sandboxStormionContainer=null;
+                if(!EnsureSandboxStormion())return false;
 
                 Plugin.Logger.LogInfo(
                     "[Sandbox] Night Roof inserted after Roof" +
@@ -741,7 +762,7 @@ namespace PlantsPlus.Core
                 sandboxLobContainer != null &&
                 sandboxElectronionContainer != null)
             {
-                return true;
+                return EnsureSandboxStormion();
             }
 
             try
@@ -893,6 +914,7 @@ namespace PlantsPlus.Core
                                     Plants.LobShroom.ID &&
                                 (int)candidateCard.thePlantType !=
                                     Plants.BounceShroom.ID &&
+                                (int)candidateCard.thePlantType != Plants.Stormion.ID &&
                                 (int)candidateCard.thePlantType !=
                                     Plants.BorealOrchid.BorealOrchidID
                             ))
@@ -963,6 +985,8 @@ namespace PlantsPlus.Core
                 CreateIZSandboxCard(clone, clone.transform.parent,
                     (PlantType)Plants.BounceShroom.ID,
                     clone.transform.GetSiblingIndex() + 1, "BounceShroom");
+                sandboxStormionContainer=null;
+                if(!EnsureSandboxStormion())return false;
                 sandboxPageMissingLogged = false;
 
                 Plugin.Logger.LogInfo(
@@ -1238,6 +1262,85 @@ namespace PlantsPlus.Core
             EnsureSandboxElectronion(menu);
         }
 
+        private static void PlaceCardBefore(Transform card, Transform next)
+        {
+            int index = Plants.V14FourPlantRules.BeforeSiblingIndex(card.GetSiblingIndex(),
+                next.GetSiblingIndex(), card.parent == next.parent);
+            card.SetParent(next.parent, false);
+            card.SetSiblingIndex(index);
+        }
+
+        private static void PlaceCardAfter(Transform card,Transform previous)
+        {
+            int index=Plants.V14FourPlantRules.AfterSiblingIndex(card.GetSiblingIndex(),previous.GetSiblingIndex(),card.parent==previous.parent);
+            card.SetParent(previous.parent,false);card.SetSiblingIndex(index);
+        }
+
+        private static void PlaceStormionInUpgradeColumn(Transform card,Transform electronion,Transform? nativeUpgrade)
+        {
+            var page=electronion.parent;if(page==null)return;
+            if(nativeUpgrade==null)
+                for(int i=0;i<page.childCount;i++)
+                {
+                    var candidate=page.GetChild(i);
+                    var almanac=candidate.GetComponent<AlmanacCardUI>();
+                    if(ContainsPlant(candidate,PlantType.TallNut) || (almanac!=null && almanac.PlantType==PlantType.TallNut))
+                    {nativeUpgrade=candidate;break;}
+                }
+            if(nativeUpgrade!=null)
+            {
+                var nativeSeed=nativeUpgrade.GetComponentInChildren<CardUI>(true);
+                var nativeBackground=nativeSeed!=null?nativeSeed.GetComponent<Image>():null;
+                if(nativeBackground!=null && !IsSandboxContext())
+                {
+                    stormionUpgradeSprite=nativeBackground.sprite;
+                    foreach(var seed in card.GetComponentsInChildren<CardUI>(true))ApplyCardSkin(seed);
+                }
+                var nativeAlmanac=nativeUpgrade.GetComponent<AlmanacCardUI>();
+                var ours=card.GetComponent<AlmanacCardUI>();
+                if(nativeAlmanac!=null && ours!=null && nativeAlmanac.background!=null && ours.background!=null)
+                    ours.background.sprite=nativeAlmanac.background.sprite;
+            }
+            var grid=page.GetComponent<GridLayoutGroup>();
+            int columns=grid!=null && grid.constraint==GridLayoutGroup.Constraint.FixedColumnCount?grid.constraintCount:9;
+            // The native Adventure grid is nine columns: column eight is
+            // Tall-nut/Gloom/Spikerock/Cattail/Cob Cannon. Keep the Night
+            // Roof upgrade there, not immediately beside its ingredient.
+            int reference=nativeUpgrade!=null?nativeUpgrade.GetSiblingIndex():7;
+            if(card.parent==page && card.GetSiblingIndex()==Plants.V14FourPlantRules.UpgradeSlot(electronion.GetSiblingIndex(),columns,reference))return;
+            card.SetParent(page,false);card.SetAsLastSibling();
+            int slot=Plants.V14FourPlantRules.UpgradeSlot(electronion.GetSiblingIndex(),columns,reference);
+            if(slot<0)return;
+            while(page.childCount-1<slot)
+            {
+                var gap=new GameObject("PlantsPlus_UpgradeGap_"+page.childCount);
+                gap.AddComponent<RectTransform>().SetParent(page,false);
+                gap.AddComponent<LayoutElement>();
+                card.SetAsLastSibling();
+            }
+            card.SetSiblingIndex(slot);
+        }
+
+        private static bool EnsureSandboxStormion()
+        {
+            if(sandboxElectronionContainer==null)return false;
+            if(sandboxStormionContainer!=null && sandboxStormionContainer.parent==sandboxElectronionContainer.parent)
+            {
+                PlaceStormionInUpgradeColumn(sandboxStormionContainer,sandboxElectronionContainer,null);
+                return true;
+            }
+            if(sandboxStormionContainer==null || sandboxStormionContainer.parent!=sandboxElectronionContainer.parent)
+            {
+                var clone=CreateIZSandboxCard(sandboxElectronionContainer.gameObject,sandboxElectronionContainer.parent,
+                    (PlantType)Plants.Stormion.ID,sandboxElectronionContainer.GetSiblingIndex()+1,"Stormion");
+                if(clone==null)return false;
+                sandboxStormionContainer=clone.transform;
+            }
+            PlaceStormionInUpgradeColumn(sandboxStormionContainer,sandboxElectronionContainer,null);
+            if(sandboxElectronionContainer.parent is RectTransform rect)LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
+            return true;
+        }
+
         internal static void RepairCardsAfterCustomizeLibCreation()
         {
             SeedLibrary library = SeedLibrary.Instance;
@@ -1307,6 +1410,13 @@ namespace PlantsPlus.Core
                     FindDirectCardContainer(normalCards, borealType);
                 Transform? bounceContainer =
                     FindDirectCardContainer(normalCards, bounceType);
+                var currentStormion = FindDirectCardContainer(normalCards, (PlantType)Plants.Stormion.ID);
+                if (currentStormion != null && electronionContainer != null)
+                {
+                    NormalizeNormalCardContainer(currentStormion,(PlantType)Plants.Stormion.ID,false);
+                    // Final positioning happens only after pagination. Placing
+                    // this early leaves synthetic gaps behind when Snow moves.
+                }
 
                 // If both complete pairs are already in their final native
                 // page/order, this event has nothing left to do.
@@ -1351,6 +1461,20 @@ namespace PlantsPlus.Core
                 }
 
                 limitedLevelConfiguredLibrary = null;
+
+                // These are our own temporary layout placeholders, not cards.
+                // Early Stormion placement used to leave them between chapters.
+                for(int p=0;p<normalCards.childCount;p++)
+                {
+                    var page=normalCards.GetChild(p);
+                    for(int c=page.childCount-1;c>=0;c--)
+                    {
+                        var gap=page.GetChild(c);
+                        if(!gap.name.StartsWith("PlantsPlus_UpgradeGap_",StringComparison.Ordinal))continue;
+                        gap.gameObject.SetActive(false);gap.SetParent(null,false);
+                        UnityEngine.Object.Destroy(gap.gameObject);
+                    }
+                }
 
                 // Important release fix: Lob-shroom and Electronion are
                 // repaired independently. The old loop waited for BOTH and
@@ -1495,7 +1619,17 @@ namespace PlantsPlus.Core
                 if (lobContainer != null) lobContainer.SetAsLastSibling();
                 if (electronionContainer != null)
                     electronionContainer.SetAsLastSibling();
+                Transform? stormionContainer = FindDirectCardContainer(normalCards, (PlantType)Plants.Stormion.ID);
+                if (stormionContainer != null)
+                {
+                    NormalizeNormalCardContainer(stormionContainer,(PlantType)Plants.Stormion.ID,false);
+                    stormionContainer.SetParent(firstPage, false);
+                    stormionContainer.SetAsLastSibling();
+                }
                 if (bounceContainer != null) bounceContainer.SetAsLastSibling();
+                if(stormionContainer!=null && electronionContainer!=null)
+                    PlaceStormionInUpgradeColumn(stormionContainer,electronionContainer,null);
+                MatchNativeCardRects(firstPage);
                 if (firstPageRect != null)
                 {
                     LayoutRebuilder.ForceRebuildLayoutImmediate(
@@ -2107,6 +2241,12 @@ namespace PlantsPlus.Core
                 expectedType
             );
 
+            if(!NightRoofCardPolicy.AllowCarbon((int)expectedType))
+            {
+                carbonCopy.gameObject.SetActive(false);
+                carbonCopy.enabled=false;
+            }
+
             // CustomizeLib keeps child 0 as a visible source/template packet
             // after cloning the real base and Carbon Copy CardUIs. Once the
             // container is moved into a paginated native grid, that source is
@@ -2230,7 +2370,9 @@ namespace PlantsPlus.Core
         {
             card.thePlantType = plantType;
             card.theSeedType = (int)plantType;
-            card.theSeedCost = cost;
+            int surcharge=ModdedMushroomPricing.Tax(card);
+            card.theSeedCost = NightRoofCardPolicy.Cost(cost/(isExtra?2:1),isExtra,surcharge);
+            card.nightAddCost=surcharge>0;
             card.fullCD =
                 PlantDataManager.PlantData_Default[
                     plantType
@@ -2242,13 +2384,41 @@ namespace PlantsPlus.Core
             // Do not inherit the unavailable state of the cloned packet.
             if (SeedLibrary.Instance != null && !IsLimitedChallengeSelection(SeedLibrary.Instance))
             {
-                card.isAvailable = true;
-                card.disabled = false;
+                bool available=!NightRoofAvailability.IsStarter(plantType) || NightRoofAvailability.ProgressUnlocked;
+                card.isAvailable = available;
+                card.disabled = !available;
                 if (card.transform.childCount > 3)
-                    card.transform.GetChild(3).gameObject.SetActive(false);
+                    card.transform.GetChild(3).gameObject.SetActive(!available);
             }
 
             ApplyCardSkin(card);
+        }
+
+        private static void MatchNativeCardRects(Transform page)
+        {
+            var grid=page.GetComponent<GridLayoutGroup>();
+            if(grid!=null)
+            {grid.constraint=GridLayoutGroup.Constraint.FixedColumnCount;grid.constraintCount=9;grid.childAlignment=TextAnchor.UpperLeft;}
+            RectTransform? containerTemplate=null;RectTransform? cardTemplate=null;
+            foreach(var card in page.GetComponentsInChildren<CardUI>(true))
+                if(card.thePlantType==PlantType.Peashooter && !card.isExtra)
+                {containerTemplate=card.transform.parent as RectTransform;cardTemplate=card.transform as RectTransform;break;}
+            if(containerTemplate==null || cardTemplate==null)return;
+            for(int i=0;i<page.childCount;i++)
+            {
+                var container=page.GetChild(i) as RectTransform;
+                if(container==null)continue;
+                foreach(var card in container.GetComponentsInChildren<CardUI>(true))
+                {
+                    if(NightRoofCardPolicy.Column((int)card.thePlantType)<0)continue;
+                    container.anchorMin=containerTemplate.anchorMin;container.anchorMax=containerTemplate.anchorMax;
+                    container.pivot=containerTemplate.pivot;container.localScale=containerTemplate.localScale;
+                    var rect=card.transform as RectTransform;if(rect==null)continue;
+                    rect.anchorMin=cardTemplate.anchorMin;rect.anchorMax=cardTemplate.anchorMax;
+                    rect.pivot=cardTemplate.pivot;rect.sizeDelta=cardTemplate.sizeDelta;
+                    rect.anchoredPosition=cardTemplate.anchoredPosition;rect.localScale=cardTemplate.localScale;
+                }
+            }
         }
 
         private static int HideElectronionFromUniqueSelection(
@@ -2419,7 +2589,8 @@ namespace PlantsPlus.Core
             int targetSiblingIndex =
                 frozenGiftbox.transform.parent == targetParent
                     ? frozenGiftbox.transform.GetSiblingIndex() + 1
-                    : targetParent.childCount - 1;
+                    : Math.Min(lobShroom.transform.GetSiblingIndex(),Math.Min(electronion.transform.GetSiblingIndex(),
+                        borealOrchid!=null?borealOrchid.transform.GetSiblingIndex():int.MaxValue));
             if (borealOrchid != null)
                 borealOrchid.transform.SetSiblingIndex(targetSiblingIndex);
             lobShroom.transform.SetSiblingIndex(
@@ -2431,6 +2602,19 @@ namespace PlantsPlus.Core
                 bounceShroom.transform.SetSiblingIndex(
                     targetSiblingIndex + (borealOrchid != null ? 3 : 2));
                 NormalizeAlmanacCard(bounceShroom, frozenGiftbox);
+            }
+            AlmanacCardUI? stormion = null;
+            foreach (var candidate in menu.cards)
+                if (candidate != null && (int)candidate.PlantType == Plants.Stormion.ID)
+                {
+                    stormion ??= candidate;
+                    if (IsDescendantOf(candidate.transform, targetParent)) { stormion = candidate; break; }
+                }
+            if (stormion != null)
+            {
+                stormion.transform.SetParent(targetParent, false);
+                NormalizeAlmanacCard(stormion, frozenGiftbox);
+                PlaceStormionInUpgradeColumn(stormion.transform,electronion.transform,null);
             }
             if (borealOrchid != null)
                 NormalizeAlmanacCard(borealOrchid, frozenGiftbox);
@@ -2539,7 +2723,7 @@ namespace PlantsPlus.Core
 
             Plugin.Logger.LogInfo(
                 "[Night Roof] Almanac placement repaired" +
-                " | Order = Frozen Giftbox, Boreal Orchid, Lob-shroom, Electronion, Bounce-shroom" +
+                " | Night Roof = Boreal Orchid, Lob-shroom, Electronion, Bounce-shroom; Stormion in native upgrade column" +
                 " | Unlock = " +
                 PlantDataManager.CheckIfPlantUnlock(PlantType.ElectricOnion) +
                 " | Active = " +
@@ -2942,6 +3126,7 @@ namespace PlantsPlus.Core
         )
         {
             if (thePlantType == PlantType.ElectricOnion ||
+                (int)thePlantType == Plants.Stormion.ID ||
                 (int)thePlantType == Plants.LobShroom.ID ||
                 (int)thePlantType == Plants.BounceShroom.ID ||
                 (int)thePlantType == Plants.BorealOrchid.BorealOrchidID ||
@@ -2969,10 +3154,11 @@ namespace PlantsPlus.Core
         )
         {
             if (thePlantType == PlantType.ElectricOnion ||
+                (int)thePlantType == Plants.Stormion.ID ||
                 (int)thePlantType == Plants.LobShroom.ID ||
                 (int)thePlantType == Plants.BounceShroom.ID ||
                 (int)thePlantType == Plants.BorealOrchid.BorealOrchidID)
-                __result = true;
+                __result = NightRoofAvailability.ProgressUnlocked;
         }
 
         [HarmonyPostfix]
