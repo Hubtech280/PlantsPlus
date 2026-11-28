@@ -1,10 +1,9 @@
 {
-  "release": "PvZ Fusion+ 1.4.0",
-  "target_game": "PvZ Fusion 4.0.5.2",
+  "release": "PvZ Fusion+ 1.5.0",
+  "target_game": "PvZ Fusion 4.1",
   "loader": "MelonLoader 0.7.3",
-  "customize_lib": "4.0.5.2-ml.5",
+  "customize_lib": "4.1.0-ml.1",
   "binary": "Mods/PvZFusionPlus.dll",
-  "binary_size": 173423616,
-  "binary_sha256": "372b0cf7b4e6bb46f6c837bdac0a19001e06be8f05a104903e1aae0b1c969bf8",
-  "known_issue": "Zombie damage/armor-loss ArgumentOutOfRangeException reports remain unresolved."
+  "binary_size": 206129664,
+  "binary_sha256": "62f3a964df1da0fe34227673fd58195ac8226e9427354754388f5a330d451ba6"
 }

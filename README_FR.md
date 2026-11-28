@@ -1,20 +1,20 @@
-# PvZ Fusion+ 1.4.0
+# PvZ Fusion+ 1.5.0
 
 [English](README.md)
 
-De nouvelles plantes, des fusions et du contenu Toit nocturne pour **Plants vs. Zombies Fusion 4.0.5.2**.
+De nouvelles plantes, des fusions et du contenu Toit nocturne pour **Plants vs. Zombies Fusion 4.1**.
 
 ![PvZ Fusion+](src/PlantsPlus/Resources/Branding/logo.png)
 
 ## Installation
 
-Il te faut PvZ Fusion **4.0.5.2**, MelonLoader **0.7.3** et [CustomizeLib.MelonLoader **4.0.5.2-ml.5**](https://github.com/Hubtech280/CustomizeLib.Melonloader/releases/tag/v4.0.5.2-ml.5).
+Il te faut PvZ Fusion **4.1**, MelonLoader **0.7.3** et [CustomizeLib.MelonLoader **4.1.0-ml.1**](https://github.com/Hubtech280/CustomizeLib.Melonloader/releases/tag/v4.1.0-ml.1).
 
 1. Ferme le jeu. Installe MelonLoader et lance une première fois le jeu si ce n'est pas déjà fait.
 2. Installe la version de CustomizeLib indiquée ci-dessus, sans garder d'ancienne copie à côté.
 3. Retire les anciens PlantsPlus.dll / PvZFusionPlus.dll du dossier Mods.
 4. Télécharge le ZIP du mod dans [Releases](https://github.com/Hubtech280/PlantsPlus/releases). Extrais son dossier Mods à côté de l'exécutable, ou copie Mods/PvZFusionPlus.dll dans le dossier Mods du jeu.
-5. Relance le jeu. Le log doit afficher **PvZ Fusion+ 1.4.0 loaded!**
+5. Relance le jeu. Le log doit afficher **PvZ Fusion+ 1.5.0 loaded!**
 
 Le ZIP du code source n'est pas le mod à installer. Le jeu, MelonLoader et CustomizeLib ne sont pas inclus.
 

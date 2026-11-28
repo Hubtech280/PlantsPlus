@@ -1,97 +1,47 @@
-# PvZ Fusion+ 1.4.0
+# PvZ Fusion+ 1.5.0
 
-PvZ Fusion 4.0.5.2
+For **PvZ Fusion 4.1**. This release does not support Fusion 4.2.
 
-**1. New features**
-Crazy Dave’s Twiddydinkies opens its doors! Buy fusion recipes with coins: Frost Pea costs 8,000 and Magma Pea costs 7,000. Purchase each recipe before making its fusion.
-Adventure plant unlocks now have a dedicated screen with an animated plant, its name and a short description. Continue to resume your adventure.
+## 1. New features
 
-**2. New plants**
+Connect Chrono Fruits to fire more stars. Click one and choose a tile to summon a Shadow Fruit for 10 seconds, even on an occupied tile.
 
-**Base**
-Stormion — Electronion upgrade card
+## 2. New plants
 
-**Cross**
-Mini Garlic = Puff-shroom + Garlic
-Spruce Pot = Spruce Sharpshooter + Flower Pot
-Lureweed = Magnet-shroom + Spikeweed
-Repeatato Mine = Peatato Mine + Peashooter
-Bolt-shroom = Electronion + Lob-shroom
-Rain-shroom = Aloe Aqua + Lob-shroom
-Bamblocky = Puff-shroom + Bamblock
+- **Fusions:** Turnabout-shroom, Chrono Fruit, Shadow Fruit, Enhance-shroom, Hypno Cannon, Entrance-nut, Grave Casher, Charm-pult, Sunset Orchid, Pay-me-not, Sunny Block, Sunny Lithops, Pumblock, and Sunbuster.
+- **Odyssey:** Harvester-shroom.
+- **Ultimizer:** Tectonic-nut.
 
-**Extra**
-Speediest-shroom = Speedy-shroom + Peashooter
+## 3. Gameplay changes
 
-**Super**
-Flurry-shroom = Speedy-shroom + Ice-shroom
-Frost Pea = Ice-shroom + Snow Pea
-Magma Pea = Jalapeno + Blaze Pea
+Fuse Golden Hypno-shroom with Enhance-shroom to make Empress-shroom. Give her 5,000 coins and she’ll summon a random hypnotized Purgatory zombie. Give Enchantress-shroom a Marigold to turn her back into Empress-shroom.
 
-**Odyssey**
-Flashpoint-shroom = Flurry-shroom + Spicicle
-Big Crunchweed = Big Crunch Squash + Spikeweed
+## Installation
 
-**Ultimizers**
-Tachyon Collider = Photon Splitter + Thornminator
-Shrapnel-shroom = SP Gatling Icicle-shroom + Axion Orbiter
+Install **MelonLoader 0.7.3** and **[CustomizeLib.MelonLoader 4.1.0-ml.1](https://github.com/Hubtech280/CustomizeLib.Melonloader/releases/tag/v4.1.0-ml.1)**. Close the game, then extract the ZIP’s `Mods` folder into your PvZ Fusion 4.1 folder.
 
-**3. New zombie**
-Football-nut Zombillager empowers allied Football-nut zombies and specializes in attacking Marigold fusions.
-
-**4. Gameplay changes**
-Sunny-shroom stores sun and releases part of its reserve periodically; frightening it releases the remainder.
-Ice Pot replenishes Aloe-family ice ammunition every 5 seconds.
-Iron Squash stuns zombies in a 3×3 area for 3 seconds on impact.
-A pot carrying a living, uncrushable plant is protected from crushing.
-Snow plants resist blizzards.
+The in-game changelog is available in English, French, and Chinese.
 
 ---
 
-# PvZ Fusion+ 1.4.0
+## Français
 
-PvZ Fusion 4.0.5.2
+Pour **PvZ Fusion 4.1**. La version 4.2 n’est pas prise en charge par ce paquet.
 
-**1. Nouveautés**
-Crazy Dave’s Twiddydinkies ouvre ses portes ! Achetez les recettes de fusion avec vos pièces : 8 000 pour Frost Pea et 7 000 pour Magma Pea. Chaque recette doit être achetée avant de réaliser sa fusion.
-Les déblocages de plantes en aventure disposent d’un écran dédié : plante animée, nom et courte description. Continue permet de poursuivre l’aventure.
+## 1. Nouveautés
 
-**2. Nouvelles plantes**
+Reliez vos Chrono-fruits pour tirer plus d’étoiles. Vous pouvez aussi invoquer un Fruit-ombre pendant 10 secondes sur la case de votre choix, même si elle est déjà occupée.
 
-**Base**
-Stormion — carte d’amélioration à poser sur Électronion
+## 2. Nouvelles plantes
 
-**Croisées**
-Mini-ail = Petit Champi + Ail
-Pot d’Épicéa = Épicéa Tireur d’Élite + Pot de Fleurs
-Herbe-leurre = Champi-aimant + Herbe épineuse
-Mine Répétato = Mine Patapois + Pisto-pois
-Champi-volt = Électronion + Champi-lob
-Champi-pluie = Aloe Aqua + Champi-lob
-Bamblocky = Petit Champi + Bam’bou
+- **Fusions :** Turnabout-shroom, Chrono Fruit et Shadow Fruit, Enhance-shroom, Hypno Cannon, Entrance-nut, Grave Casher, Charm-pult, Sunset Orchid, Pay-me-not, Sunny Block, Sunny Lithops, Pumblock et Sunbuster.
+- **Odyssée :** Harvester-shroom.
+- **Ultimizer :** Tectonic-nut.
 
-**Extra**
-Champi-vélocissime = Champi-véloce + Pisto-pois
+## 3. Changements de gameplay
 
-**Super**
-Champi-rafale = Champi-véloce + Champi-glace
-Frost Pea = Champi-glace + Pois Glacé
-Magma Pea = Jalapeño + Pois Brûlant
+L’Impératrice peut désormais invoquer un zombie du Purgatoire hypnotisé contre 5 000 pièces. Donnez un Souci à l’Enchanteresse pour la retransformer en Impératrice.
 
-**Odyssée**
-Champi-point éclair = Champi-rafale + Piment stalactite
-Herbe du Grand Écrasement = Grand Écrasement + Herbe épineuse
+## Installation
 
-**Ultimizers**
-Collisionneur de Tachyons = Séparateur de Photons + Épi-nator
-Champi-shrapnel = Champi-stalactite Gatling SP + Orbiteur d’Axions
-
-**3. Nouveau zombie**
-Le Zombillageois Football-noix renforce les Football-noix alliés et se spécialise dans l’attaque des fusions de Souci.
-
-**4. Changements de gameplay**
-Champi-soleil peureux stocke du soleil et libère périodiquement une partie de sa réserve ; lui faire peur libère le reste.
-Le Pot glacé recharge les munitions glacées de la famille Aloe toutes les 5 secondes.
-La Courge de fer étourdit les zombies pendant 3 secondes dans une zone de 3×3 à l’impact.
-Un pot portant une plante vivante impossible à écraser est protégé contre l’écrasement.
-Les plantes de neige résistent aux blizzards.
+Installez **MelonLoader 0.7.3** et **[CustomizeLib.MelonLoader 4.1.0-ml.1](https://github.com/Hubtech280/CustomizeLib.Melonloader/releases/tag/v4.1.0-ml.1)**. Fermez le jeu, puis extrayez le dossier `Mods` du ZIP à la racine de PvZ Fusion 4.1.
