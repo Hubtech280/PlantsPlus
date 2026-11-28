@@ -5,6 +5,15 @@ namespace PlantsPlus.Plants
     internal static class V14FourPlantRules
     {
         internal static bool DeferUntilRegistered(string source)=>
+            source.StartsWith("PlantsPlus.Core.EntranceGrave+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Core.CharmSunset+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Core.PayMeNot+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Core.SunnyBlock+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Core.LithopsHarvester+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Core.PumblockSunbuster+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Core.TectonicNut+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Core.HypnoCannonBootstrap+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Core.RoyalHypno+",StringComparison.Ordinal) ||
             source.StartsWith("PlantsPlus.Core.V14FourPlants+",StringComparison.Ordinal) ||
             source.StartsWith("PlantsPlus.Core.FlashpointRuntime+",StringComparison.Ordinal) ||
             source.StartsWith("PlantsPlus.Core.FlashpointAura+",StringComparison.Ordinal) ||

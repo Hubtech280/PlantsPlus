@@ -4,6 +4,7 @@ using System.Reflection;
 using CustomizeLib.MelonLoader;
 using HarmonyLib;
 using Il2Cpp;
+using Il2CppInterop.Runtime;
 using UnityEngine;
 using PlantsPlus.Plants;
 
@@ -21,19 +22,19 @@ namespace PlantsPlus.Core
         internal static void OnStart()
         {
             if(registered)return;
-            Register<Garlic,MiniGarlic>(MiniGarlic.ID,"mini_garlic","Garlic",PlantType.SmallPuff,(int)PlantType.Garlic,150);
-            Register<Bamboo,Bamblocky>(Bamblocky.ID,"bamblocky","Bamboo",PlantType.SmallPuff,(int)PlantType.Bamboo,750);
-            Register<PeaScaredy,FlashpointShroom>(FlashpointShroom.ID,"flashpoint_shroom","PeaScaredy",(PlantType)FlurryShroom.ID,(int)PlantType.ObsidianJalapeno,300);
+            Register<MiniGarlic>(MiniGarlic.ID,"mini_garlic","Garlic","Garlic",PlantType.SmallPuff,(int)PlantType.Garlic,150);
+            Register<Bamblocky>(Bamblocky.ID,"bamblocky","Bamboo","Bamboo",PlantType.SmallPuff,(int)PlantType.Bamboo,750);
+            Register<FlashpointShroom>(FlashpointShroom.ID,"flashpoint_shroom","PeaScaredy","PeaScaredy",(PlantType)FlurryShroom.ID,(int)PlantType.ObsidianJalapeno,300);
             // A Stormion seed upgrades Electronion. The card itself is the
             // second ingredient; it is not a fusion with another board plant.
-            Register<Prismflower,Stormion>(Stormion.ID,"stormion","ElectricOnion",PlantType.ElectricOnion,Stormion.ID,300);
+            Register<Stormion>(Stormion.ID,"stormion","ElectricOnion","Prismflower",PlantType.ElectricOnion,Stormion.ID,300);
             foreach(int id in new[]{MiniGarlic.ID,Bamblocky.ID})
                 ShrapnelRules.EnsurePuff(CustomCore.TypeMgrExtra.IsPuff,(PlantType)id);
             CustomCore.RegisterCustomNormalCard((PlantType)Stormion.ID,0);
             registered=true;
         }
-        private static void Register<TBase,TBehaviour>(int id,string resource,string asset,PlantType a,int b,int health)
-            where TBase:Plant where TBehaviour:MonoBehaviour
+        private static void Register<TBehaviour>(int id,string resource,string asset,string nativeClass,PlantType a,int b,int health)
+            where TBehaviour:MonoBehaviour
         {
             if(Enum.IsDefined(typeof(PlantType),id) || CustomCore.CustomPlants.ContainsKey((PlantType)id))
                 throw new InvalidOperationException("Four plants ID collision: "+id);
@@ -41,7 +42,7 @@ namespace PlantsPlus.Core
             var prefab=bundle?.GetAsset<GameObject>(asset+"Prefab");var preview=bundle?.GetAsset<GameObject>(asset+"Preview");
             if(bundle==null || prefab==null || preview==null)throw new InvalidOperationException(Label(id)+" assets missing");
             V11PlantsBootstrap.IsolateAnimationClips(bundle,prefab,Label(id),id==FlashpointShroom.ID?new[]{"fp_idle","fp_shoot","fp_scared"}:id==Stormion.ID?new[]{"idle","shoot","electric"}:new[]{"idle"});
-            CustomCore.RegisterCustomPlant<TBase,TBehaviour>(id,prefab,preview,new List<(int,int)>{((int)a,b),(b,(int)a)},1.5f,0f,20,health,7.5f,100);
+            NativePlantRegistration.Register(id,prefab,preview,new List<(int,int)>{((int)a,b),(b,(int)a)},1.5f,0f,20,health,7.5f,100,nativeClass,Il2CppType.Of<TBehaviour>());
             AlmanacEntry entry=id switch {MiniGarlic.ID=>AlmanacContent.MiniGarlic,Bamblocky.ID=>AlmanacContent.Bamblocky,FlashpointShroom.ID=>AlmanacContent.FlashpointShroom,_=>AlmanacContent.Stormion};
             CustomCore.AddPlantAlmanacStrings((PlantType)id,entry.Name,entry.Info,entry.Introduce,100);
             Plugin.Logger.LogInfo("[Four plants] Registered "+Label(id)+" | ID="+id);

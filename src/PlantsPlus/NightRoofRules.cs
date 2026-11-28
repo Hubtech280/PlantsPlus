@@ -14,6 +14,7 @@ namespace PlantsPlus.Core
         internal static int Result(int a, int b)
         {
             int other = a == Plants.BounceShroom.ID ? b : b == Plants.BounceShroom.ID ? a : -1;
+            if (other == (int)PlantType.HypnoShroom) return Plants.TurnaboutShroom.ID;
             if (other == (int)PlantType.SunFlower) return Plants.SolsticeShroom.ID;
             if (other == (int)PlantType.ElectricOnion) return Plants.SparkShroom.ID;
             if (other == Plants.BorealOrchid.BorealOrchidID) return Plants.PulseShroom.ID;
@@ -161,7 +162,7 @@ namespace PlantsPlus.Core
     {
         internal static bool IsFamily(int id) => id == Plants.BounceShroom.ID ||
             id == Plants.BumpingShroom.ID || id == Plants.SparkShroom.ID ||
-            id == Plants.PulseShroom.ID || id == Plants.SolsticeShroom.ID;
+            id == Plants.PulseShroom.ID || id == Plants.SolsticeShroom.ID || id == Plants.TurnaboutShroom.ID;
 
         [HarmonyPrefix]
         private static bool Prefix(Board __0, BoardGrid __1, PlantType __2, ref bool __result)

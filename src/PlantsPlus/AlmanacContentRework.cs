@@ -827,6 +827,112 @@ namespace PlantsPlus.Core
                 "Explodes for 1800 damage when defeated. Shovelling or fusing him does not trigger the blast."
             });
 
+        public static readonly AlmanacEntry EnhanceShroom = Plant(
+            "Enhance-shroom", "Enhance-shroom restores and protects the zombie that bites him, turning it into an ally.",
+            "Enhance-shroom always offers visitors a second chance. He also offers a full medical check-up. Most visitors did not know either was included with lunch.",
+            "Hypno-shroom + Hypno-shroom", stats: new[] { "Toughness", "300", "Damage Reduction", "50%" },
+            special: new[] {
+                "The first successful bite hypnotizes the biter, fully heals its body and surviving armor, and grants 50% damage reduction while hypnotized. Native hypnosis immunities still apply.",
+                "Becomes a normal Hypno-shroom after the bite. The protection does not stack; fixed damage bypasses it.",
+                "Golden Hypno-shroom + Enhance-shroom creates Empress-shroom."
+            });
+
+        public static readonly AlmanacEntry TectonicNut = Plant(
+            "Tectonic-nut", "Attracts and launches nearby plant projectiles like Gravi-nut.",
+            "The Zomboni sent Tectonic-nut a bill for four tires. He sent back two and asked for the other two in writing.", "Gravi-nut + Obsidian Spike-nut", usage: "Odyssey Mode | Ultimizer",
+            stats: new[]{"Toughness","20000","Damage","1800"},
+            special: new[]{"Stores up to 40 projectiles. Resists crushing and punctures vehicle tires on contact.",
+                "Deals 100 damage to zombies that bite it. Deals 50% more damage to armored zombies and vehicles."});
+        public static readonly AlmanacEntry Pumblock = Plant(
+            "Pumblock", "A protective shell that rams zombies like a Bamblock.",
+            "Pumblock thought babysitting meant sitting on the baby. He’s since been asked to sit around it instead.", "Pumpkin + Bamblock",
+            stats: new[]{"Toughness","4000"},special: new[]{"Plants can grow inside it. Crushing does not destroy it.",
+                "On contact, trades HP for damage like Bamblock."});
+        public static readonly AlmanacEntry Sunbuster = Plant(
+            "Sunbuster", "Produces sun like a Sunflower on clear tiles.",
+            "Sunbuster still volunteers at the zombie rehab center. They’ve asked him to bring flowers this time, not to eat the headstones.", "Sunflower + Grave Buster",
+            special: new[]{"When planted on a grave, eats it and drops a big sun worth 50 when finished."});
+        public static readonly AlmanacEntry SunnyLithops = Plant(
+            "Sunny Lithops", "Raises spikes under zombies and produces sun like a Sunflower.",
+            "It looks like a pebble until it starts making sunshine.", "Sunflower + Lithops",
+            stats: new[]{"Damage","20/1s"},
+            special: new[]{"Each attack drops a small sun worth 15."});
+        public static readonly AlmanacEntry HarvesterShroom = Plant(
+            "Harvester-shroom", "Collects nearby dropped sun in a 5×5 area.",
+            "Harvester-shroom doesn’t charge for deposits. He does insist that you stop calling him a piggy bank.", "Loan-shroom + Sunrise-shroom",
+            special: new[]{"Pay 1000 coins to get all stored sun back with 25% extra.",
+                "A withdrawal can drop a Silver Sun-Coin (15%) or a Gold Sun-Coin (5%).",
+                "Collecting a Silver Sun-Coin awards a silver coin and drops 15 sun. Gold awards a gold coin and drops 50 sun."});
+        public static readonly AlmanacEntry SunnyBlock = Plant(
+            "Sunny Block", "Blocks zombies and produces sun like a Sunflower.",
+            "Even under pressure, it looks on the bright side.", "Bamblock + Sunflower",
+            special: new[]{"Drops 15 sun whenever it takes damage and 50 sun when destroyed."});
+        public static readonly AlmanacEntry PayMeNot = Plant(
+            "Pay-me-not", "Drops one silver coin every four attacks.",
+            "It always gets paid for its work.", "Marigold + Saw-me-not",
+            stats: new[]{"Damage","8/0.02s"},
+            special: new[]{"Each zombie it defeats has a 15% chance to drop a gold coin and a 0.5% chance to drop a diamond."});
+        public static readonly AlmanacEntry CharmPult = Plant(
+            "Charm-pult", "Lobs cabbages with a 50% chance to hypnotize the zombie they hit.",
+            "Her cabbages have a way of winning people over.", "Hypno-shroom + Cabbage-pult",
+            stats: new[]{"Damage","40","Toughness","300"},
+            special: new[]{"When bitten, hypnotizes the attacker and reverts to Cabbage-pult."});
+        public static readonly AlmanacEntry SunsetOrchid = Plant(
+            "Sunset Orchid", "Produces sun like a Sunflower.",
+            "She saves the warmest light for the end of the day.", "Sunflower + Boreal Orchid",
+            stats: new[]{"Toughness","300","Wave Interval","35s"},
+            special: new[]{"Her wave makes Sunflower fusions in her lane produce 25% more sun for 10 seconds."});
+
+        public static readonly AlmanacEntry EntranceNut = Plant(
+            "Entrance-nut", "Blocks zombies and summons hypnotized Mystery-box Zombies every 30 seconds.",
+            "Entrance-nut works the door. His guest list changes every time the lights change color.",
+            "Hypno-shroom + Tall-nut", stats: new[] {"Toughness", "8000"}, special: new[] {
+                "Each bite has a 4% chance to hypnotize the attacker.",
+                "Trippy-shroom spores heal 100 HP. Collecting all seven colors fully heals him and summons a random hypnotized Tall-nut Zombie. Purgatory and Odyssey variants are excluded."
+            });
+
+        public static readonly AlmanacEntry GraveCasher = Plant(
+            "Grave Casher", "Eats a gravestone and earns 3000 coins when he finishes.",
+            "Other plants leave flowers on graves. Grave Casher prefers to leave a receipt.",
+            "Marigold + Grave Buster");
+
+        public static readonly AlmanacEntry HypnoCannon = Plant(
+            "Hypno Cannon", "Fires explosive cobs that turn zombies into allies.",
+            "Hypno Cannon insists his invitations are perfectly ordinary. Cob Cannon would like to know why the guests always arrive from the other side of the lawn.",
+            "Hypno-shroom + Cob Cannon", stats: new[] { "Damage", "1800", "Toughness", "300", "Reloading Time", "36s" }, special: new[] {
+                "At impact, hypnotizes 75% of zombies in a 3 x 3 area before the explosion. Converted zombies are spared; the remaining enemies take damage.",
+                "When bitten, hypnotizes the attacker and becomes a normal Cob Cannon."
+            });
+
+        public static readonly AlmanacEntry ChronoFruit = Plant(
+            "Chrono Fruit", "Chrono Fruit fires Chronoshifting stars in five directions and projects a temporary Shadow Fruit wherever you aim.",
+            "Chrono Fruit insists he is never late. If you see him elsewhere, that is his assistant. If you see two assistants, please stop asking what time it is.",
+            "Lure Star + Chrono Device (plant or zombie-dropped item)", stats: new[] { "Damage", "40", "Toughness", "300" }, special: new[] {
+                "Joins the magnetic network. Each other connected Chrono Fruit adds one star per direction, up to 5 total; Starry Pumpkin raises this limit to 9.",
+                "Click him, then any board tile, even an occupied one, to place a Shadow Fruit for 10 seconds. Recharges in 10 seconds after placement; cancelling does not consume the ability.",
+                "Shadow Fruit is a separate plant with its own card, preview and Almanac entry, on an overlay layer. It mirrors the host's volleys without adding magnetic connections. Both forms apply Chronoshift; magnetic stars deal double damage to metal.",
+                "Head ornament regrows during recharge. Light slashes appear while another Chrono Fruit shares the network."
+            });
+
+        public static readonly AlmanacEntry ShadowFruit = Plant(
+            "Shadow Fruit", "Shadow Fruit is Chrono Fruit's temporary counterpart, firing matching Chronoshifting stars from its own position.",
+            "Shadow Fruit likes having his own name, his own portrait and his own place in the Almanac. He only wishes the appointment lasted longer than ten seconds.",
+            "Created by Chrono Fruit", stats: new[] { "Damage", "40", "Toughness", "300" }, special: new[] {
+                "A separate plant that lasts 10 seconds. Can appear on an occupied tile without replacing its plants.",
+                "Matches the host's star count and current damage in five directions. Applies Chronoshift; magnetic stars deal double damage to metal.",
+                "Does not create more clones or increase magnetic network counts. Without a host, fires one star per direction."
+            });
+
+        public static readonly AlmanacEntry TurnaboutShroom = Plant(
+            "Turnabout-shroom", "Turnabout-shroom bounces enemies and hypnotized zombies forward, with a 25% chance to hypnotize each enemy successfully bounced.",
+            "Turnabout-shroom used to argue with visitors about which way to go. Now he lets them try the spring. They usually see his point on the way down.",
+            "Hypno-shroom + Bounce-shroom", stats: new[] { "Toughness", "300" },
+            special: new[] {
+                "Bounces nearby ground zombies on his row 1.5 tiles to the right, including hypnotized allies. Rests for 5 seconds afterward.",
+                "Rolls 25% hypnosis once per enemy successfully launched. Native hypnosis immunities still apply.",
+                "Friendly zombies advance faster during the leap; no permanent speed bonus. Cannot be stolen by Bungee Zombies."
+            });
+
         public static readonly AlmanacEntry SolsticeShroom = Plant(
             "Solstice-shroom", "Solstice-shroom bounces zombies and drops 25 Sun for each one launched.",
             "Solstice-shroom has a long list of things to do on the longest day of the year. Breakfast in the garden, a swim, a picnic, then a walk before sunset. Every year he gets as far as breakfast. He's very fond of breakfast.",

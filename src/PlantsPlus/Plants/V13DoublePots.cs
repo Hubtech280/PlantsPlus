@@ -893,7 +893,8 @@ namespace PlantsPlus.Core
                 typeof(Vector2),
                 typeof(bool),
                 typeof(bool),
-                typeof(Plant)
+                typeof(Plant),
+                typeof(TravelRoguePlantData)
             }
         )]
         private static class CreatePlant_SetPlant_SawDiscovery_Patch

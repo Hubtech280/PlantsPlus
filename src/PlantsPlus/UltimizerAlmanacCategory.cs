@@ -10,8 +10,8 @@ namespace PlantsPlus.Core
 {
     internal static class UltimizerTier
     {
-        internal static readonly int[] IDs = {Plants.TachyonCollider.ID,Plants.ShrapnelShroom.ID};
-        internal static bool Contains(int id) => id == Plants.TachyonCollider.ID || id == Plants.ShrapnelShroom.ID;
+        internal static readonly int[] IDs = {Plants.TachyonCollider.ID,Plants.ShrapnelShroom.ID,TectonicNut.ID};
+        internal static bool Contains(int id) => Array.IndexOf(IDs,id)>=0;
     }
 
     [HarmonyPatch(typeof(AlmanacPlantMenu), "Awake")]

@@ -60,7 +60,8 @@ namespace PlantsPlus.Core
         {
             if ((int)__instance.thePlantType != Plants.BounceShroom.ID &&
                 (int)__instance.thePlantType != Plants.PulseShroom.ID &&
-                (int)__instance.thePlantType != Plants.SolsticeShroom.ID)
+                (int)__instance.thePlantType != Plants.SolsticeShroom.ID &&
+                (int)__instance.thePlantType != Plants.TurnaboutShroom.ID)
                 return true;
             __instance.GetComponent<Plants.BounceShroom>()?.AnimAttack();
             return false;
@@ -73,7 +74,8 @@ namespace PlantsPlus.Core
         private static bool Prefix(Caltrop __instance) =>
             (int)__instance.thePlantType != Plants.BounceShroom.ID &&
             (int)__instance.thePlantType != Plants.PulseShroom.ID &&
-            (int)__instance.thePlantType != Plants.SolsticeShroom.ID;
+            (int)__instance.thePlantType != Plants.SolsticeShroom.ID &&
+            (int)__instance.thePlantType != Plants.TurnaboutShroom.ID;
     }
     [HarmonyPatch(typeof(BungiZombie), nameof(BungiZombie.Stealable))]
     internal static class BounceShroomBungeePatch
@@ -84,7 +86,8 @@ namespace PlantsPlus.Core
             if (plant == null ||
                 ((int)plant.thePlantType != Plants.BounceShroom.ID &&
                  (int)plant.thePlantType != Plants.PulseShroom.ID &&
-                 (int)plant.thePlantType != Plants.SolsticeShroom.ID))
+                 (int)plant.thePlantType != Plants.SolsticeShroom.ID &&
+                 (int)plant.thePlantType != Plants.TurnaboutShroom.ID))
                 return true;
             __result = false; return false;
         }
@@ -96,7 +99,8 @@ namespace PlantsPlus.Core
         private static bool Prefix(Caltrop __instance) =>
             (int)__instance.thePlantType != Plants.BounceShroom.ID &&
             (int)__instance.thePlantType != Plants.PulseShroom.ID &&
-            (int)__instance.thePlantType != Plants.SolsticeShroom.ID;
+            (int)__instance.thePlantType != Plants.SolsticeShroom.ID &&
+            (int)__instance.thePlantType != Plants.TurnaboutShroom.ID;
     }
 }
 
@@ -141,7 +145,8 @@ namespace PlantsPlus.Plants
                 plant != null &&
                 (int)plant.thePlantType == PulseShroom.ID
                     ? "Pulse-shroom" : plant != null && (int)plant.thePlantType == SolsticeShroom.ID
-                        ? "Solstice-shroom" : "Bounce-shroom");
+                        ? "Solstice-shroom" : plant != null && (int)plant.thePlantType == TurnaboutShroom.ID
+                            ? "Turnabout-shroom" : "Bounce-shroom");
             Play("idle");
             CheckFusion();
         }
@@ -149,7 +154,7 @@ namespace PlantsPlus.Plants
         public void Update()
         {
             if (plant == null || plant.dying || !plant.Active || Board.Instance == null) return;
-            if ((int)plant.thePlantType == SolsticeShroom.ID && !SuperaquaShroom.IsLiveBoardPlant(plant)) return;
+            if (((int)plant.thePlantType == SolsticeShroom.ID || (int)plant.thePlantType == TurnaboutShroom.ID) && !SuperaquaShroom.IsLiveBoardPlant(plant)) return;
             CheckFusion();
             timer -= Time.deltaTime;
             if (phase == 1 && timer <= 0) { AnimAttack(); return; }
@@ -169,7 +174,7 @@ namespace PlantsPlus.Plants
             }
             if (phase == 4 && timer <= 0) { phase = 0; Play("idle"); }
             if (phase != 0) return;
-            var zombies = Lawnf.GetAllZombies(false);
+            var zombies = Core.TurnaboutRuntime.Candidates((int)plant.thePlantType == TurnaboutShroom.ID);
             foreach (Zombie zombie in zombies)
                 if (InRange(zombie)) { phase = 1; timer = 0.75f; Play("attack"); break; }
             if (phase == 0 && animator != null)
@@ -194,7 +199,7 @@ namespace PlantsPlus.Plants
                 plant.thePlantRow
             );
         }
-        private bool InRange(Zombie zombie) => plant != null && zombie != null && zombie.Alive && !zombie.isMindControlled && zombie.theZombieRow == plant.thePlantRow && Mathf.Abs(zombie.transform.position.x - transform.position.x) < 0.55f && zombie.theZombieType != ZombieType.BalloonZombie && zombie.theZombieType != ZombieType.BungiZombie;
+        private bool InRange(Zombie zombie) => plant != null && zombie != null && zombie.Alive && TurnaboutRules.CanBounce((int)plant.thePlantType == TurnaboutShroom.ID,zombie.isMindControlled) && zombie.theZombieRow == plant.thePlantRow && Mathf.Abs(zombie.transform.position.x - transform.position.x) < 0.55f && zombie.theZombieType != ZombieType.BalloonZombie && zombie.theZombieType != ZombieType.BungiZombie;
 
         public void LateUpdate()
         {
@@ -268,10 +273,14 @@ namespace PlantsPlus.Plants
             if (phase != 1 || plant == null) return;
             phase = 2; timer = RestAnimationSeconds;
             int launched = 0;
-            foreach (Zombie zombie in Lawnf.GetAllZombies(false))
+            foreach (Zombie zombie in Core.TurnaboutRuntime.Candidates((int)plant.thePlantType == TurnaboutShroom.ID))
                 if (InRange(zombie))
                 {
-                    if (LaunchArc(zombie)) launched++;
+                    if (LaunchArc(zombie))
+                    {
+                        launched++;
+                        Core.TurnaboutRuntime.OnBounce(plant,zombie);
+                    }
                 }
             if (launched > 0 && (int)plant.thePlantType == PulseShroom.ID)
                 GetComponent<PulseShroom>()?.OnBounce();

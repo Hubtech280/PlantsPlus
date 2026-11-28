@@ -54,7 +54,7 @@ namespace PlantsPlus.Core
             RebuildAloeFamily();
             Observe("stats","Stats applied | Tundraweed="+(data?.cost.ToString()??"missing"));
         }
-        private static bool Reworked(PlantType type) => type==PlantType.ScaredSun || type==PlantType.IronSquash ||
+        private static bool Reworked(PlantType type) => (int)type is RoyalHypno.Empress or RoyalHypno.Enchantress || type==PlantType.ScaredSun || type==PlantType.IronSquash ||
             type==PlantType.IcePot || type==PlantType.TumbleSnow || (TypeData.PotPlants?.Contains(type)??false) ||
             (TypeData.SnowPlants?.Contains(type)??false);
         private static PlantInfo? TranslatedInfo(PlantType type)
@@ -83,6 +83,7 @@ namespace PlantsPlus.Core
             string info=RewriteInfo(type,translated?.info??native.info??"");
             string lore=translated?.introduce??native.introduce;
             string cost=translated?.cost??native.cost??"";
+            cost=RoyalHypnoAlmanac.Cost((int)type,(int)LocalizationBridge.Current,cost);
             if(type==PlantType.TumbleSnow)
                 cost=Regex.Replace(cost,@"(<color=#8B0000>)25(</color>)","${1}50${2}",RegexOptions.IgnoreCase);
             string visible=Regex.Replace(info+"\n\n"+lore+"\n\n"+cost+"\n\n",@"</?size(?:=[^>]*)?>","");
@@ -105,8 +106,22 @@ namespace PlantsPlus.Core
         {
             [HarmonyPostfix,HarmonyPriority(Priority.Last)] private static void Postfix(AlmanacPlantWindow __instance) => ProjectAlmanac(__instance);
         }
+        // Native card selection calls InitWindow -> SetPlant -> UpdateText.
+        // Finish after the entire selection, including the translator's final
+        // UpdateText postfix, rather than relying on nested postfix ordering.
+        [HarmonyPatch(typeof(AlmanacPlantWindow),"InitWindow")]
+        private static class VisibleRoyalAlmanacOpening
+        {
+            [HarmonyPostfix,HarmonyPriority(Priority.Last)] private static void Postfix(AlmanacPlantWindow __instance)
+            {
+                if((int)__instance.currentPlantType is RoyalHypno.Empress or RoyalHypno.Enchantress)
+                    ProjectAlmanac(__instance);
+            }
+        }
         private static string RewriteInfo(PlantType type,string original)
         {
+            if((int)type is RoyalHypno.Empress or RoyalHypno.Enchantress)
+                return RoyalHypnoAlmanac.Info((int)type,original,(int)LocalizationBridge.Current);
             string? replacement=type switch
                 {
                     PlantType.ScaredSun => LocalizationBridge.Select(

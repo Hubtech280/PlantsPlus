@@ -13,9 +13,9 @@
     <DebugSymbols>false</DebugSymbols>
     <DebugType>None</DebugType>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
-    <Version>1.4.0</Version>
-    <AssemblyVersion>1.4.0.0</AssemblyVersion>
-    <FileVersion>1.4.0.0</FileVersion>
+    <Version>1.5.0</Version>
+    <AssemblyVersion>1.5.0.0</AssemblyVersion>
+    <FileVersion>1.5.0.0</FileVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>../build/</OutputPath>
@@ -31,6 +31,28 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Resources/AssetBundles/hypno_cannob" LogicalName="PlantsPlus.Resources.AssetBundles.hypno_cannob" />
+    <EmbeddedResource Include="Resources/AssetBundles/entrance-nut" LogicalName="PlantsPlus.Resources.AssetBundles.entrance-nut" />
+    <EmbeddedResource Include="Resources/AssetBundles/grave_casher" LogicalName="PlantsPlus.Resources.AssetBundles.grave_casher" />
+    <EmbeddedResource Include="Resources/AssetBundles/charm-pult" LogicalName="PlantsPlus.Resources.AssetBundles.charm-pult" />
+    <EmbeddedResource Include="Resources/AssetBundles/charm-pult_bullet" LogicalName="PlantsPlus.Resources.AssetBundles.charm-pult_bullet" />
+    <EmbeddedResource Include="Resources/AssetBundles/sunset_orchid" LogicalName="PlantsPlus.Resources.AssetBundles.sunset_orchid" />
+    <EmbeddedResource Include="Resources/AssetBundles/pay-me-not" LogicalName="PlantsPlus.Resources.AssetBundles.pay-me-not" />
+    <EmbeddedResource Include="Resources/AssetBundles/sunny_block" LogicalName="PlantsPlus.Resources.AssetBundles.sunny_block" />
+    <EmbeddedResource Include="Resources/AssetBundles/harvester-shroom" LogicalName="PlantsPlus.Resources.AssetBundles.harvester-shroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/gold_sun-coin" LogicalName="PlantsPlus.Resources.AssetBundles.gold_sun-coin" />
+    <EmbeddedResource Include="Resources/AssetBundles/silver_sun-coin" LogicalName="PlantsPlus.Resources.AssetBundles.silver_sun-coin" />
+    <EmbeddedResource Include="Resources/AssetBundles/sunny_lithops" LogicalName="PlantsPlus.Resources.AssetBundles.sunny_lithops" />
+    <EmbeddedResource Include="Resources/AssetBundles/sunny_lithops_spike" LogicalName="PlantsPlus.Resources.AssetBundles.sunny_lithops_spike" />
+    <EmbeddedResource Include="Resources/AssetBundles/pumblock" LogicalName="PlantsPlus.Resources.AssetBundles.pumblock" />
+    <EmbeddedResource Include="Resources/AssetBundles/sunbuster" LogicalName="PlantsPlus.Resources.AssetBundles.sunbuster" />
+    <EmbeddedResource Include="Resources/AssetBundles/tectonic-nut" LogicalName="PlantsPlus.Resources.AssetBundles.tectonic-nut" />
+    <EmbeddedResource Include="Resources/AssetBundles/hypno_cannon_bullet" LogicalName="PlantsPlus.Resources.AssetBundles.hypno_cannon_bullet" />
+    <EmbeddedResource Include="Resources/AssetBundles/enhance_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.enhance_shroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/empress_shroom_rework" LogicalName="PlantsPlus.Resources.AssetBundles.empress_shroom_rework" />
+    <EmbeddedResource Include="Resources/AssetBundles/chrono_fruit" LogicalName="PlantsPlus.Resources.AssetBundles.chrono_fruit" />
+    <EmbeddedResource Include="Resources/AssetBundles/chrono_fruit_bullet" LogicalName="PlantsPlus.Resources.AssetBundles.chrono_fruit_bullet" />
+    <EmbeddedResource Include="Resources/AssetBundles/turnabout_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.turnabout_shroom" />
     <Reference Include="Il2CppCore" HintPath="$(Il2CppRefs)/Il2CppCore.dll" Private="false" />
     <EmbeddedResource Include="Resources/AssetBundles/frost_pea" LogicalName="PlantsPlus.Resources.AssetBundles.frost_pea" />
     <EmbeddedResource Include="Resources/AssetBundles/frost_pea_bullet" LogicalName="PlantsPlus.Resources.AssetBundles.frost_pea_bullet" />

@@ -32,6 +32,9 @@ namespace PlantsPlus.Plants
     }
     internal static class SpecialLayerCatalog
     {
+        // 4.0 placement uses a separate layer lookup, not only TypeData sets.
+        internal static int ResolveLayer(int nativeLayer,bool custom,int classified)=>
+            custom && classified is >=2 and <=4 ? classified : nativeLayer;
         internal static int Sync<T>(IEnumerable<T> plants, System.Func<T,bool> pot,
             System.Func<T,bool> pumpkin, System.Func<T,bool> flying,
             System.Func<T,bool> addPot, System.Func<T,bool> addPumpkin, System.Func<T,bool> addFlying)

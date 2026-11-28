@@ -197,7 +197,7 @@ namespace PlantsPlus.Core
             );
         }
 
-        private static void RegisterCustomPlant<TBase>(
+        private static void RegisterNativeBamboo(
     int id,
     string bundleName,
     string prefabName,
@@ -211,7 +211,6 @@ namespace PlantsPlus.Core
     int cost,
     AlmanacEntry almanac
 )
-    where TBase : Plant
         {
             var ab = CustomCore.GetAssetBundle(
                 Assembly.GetExecutingAssembly(),
@@ -245,7 +244,7 @@ namespace PlantsPlus.Core
                 return;
             }
 
-            CustomCore.RegisterCustomPlant<TBase>(
+            NativePlantRegistration.Register(
                 id,
                 prefab,
                 preview,
@@ -299,7 +298,7 @@ namespace PlantsPlus.Core
 
         private static void RegisterBambNut()
         {
-            RegisterCustomPlant<Bamboo>(
+            RegisterNativeBamboo(
                 BambnutID,
                 "bambnut",
                 "BambooPrefab",
@@ -323,7 +322,7 @@ namespace PlantsPlus.Core
 
         private static void RegisterBamboom()
         {
-            RegisterCustomPlant<Bamboo>(Bamboom.ID, "bamboom", "BambooPrefab", "BambooPreview",
+            RegisterNativeBamboo(Bamboom.ID, "bamboom", "BambooPrefab", "BambooPreview",
                 new List<(int, int)>
                 {
                     ((int)PlantType.Bamboo, (int)PlantType.CherryBomb),

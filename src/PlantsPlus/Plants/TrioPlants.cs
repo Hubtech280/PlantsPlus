@@ -64,6 +64,8 @@ namespace PlantsPlus.Core
         {
             MiniSquashWork.Clear();
             RefreshStats();var puff=(PlantType)BoltShroom.ID;
+            TypeData.CaltropPlants?.Add((PlantType)BigCrunchweed.ID);
+            TypeData.CaltropPlants?.Add((PlantType)Lureweed.ID);
             ShrapnelRules.EnsurePuff(CustomCore.TypeMgrExtra.IsPuff,puff);TypeData.PuffPlants?.Add(puff);
             var strong=(PlantType)BigCrunchweed.ID;
             if(!CustomCore.CustomUltimatePlants.Contains(strong))CustomCore.AddUltimatePlant(strong);
@@ -91,7 +93,23 @@ namespace PlantsPlus.Core
                 if(!bolt){var caltrop=obj.GetComponent<Caltrop>();var original=prefabs[parent].GetComponent<Caltrop>();if(caltrop!=null&&original!=null)caltrop.range=original.range;}
             }
             if(bolt){var tag=plant.plantTag;tag.puffPlant=true;plant.plantTag=tag;V11PlantsBootstrap.EnsureShooterRuntimeReferences(obj.GetComponent<Cabbage>(),Label(id));V11PlantsBootstrap.ApplyNativeShooterControllerWithLocalClips(obj,Label(id),parent);}
-            else V11PlantsBootstrap.ApplyNativeContactControllerWithLocalClips(obj,Label(id));
+            else
+            {
+                var tag=plant.plantTag;
+                tag.caltropPlant=TrioRules.ContactTag(tag.caltropPlant,id);
+                plant.plantTag=tag;
+                V11PlantsBootstrap.ApplyNativeContactControllerWithLocalClips(obj,Label(id));
+            }
+        }
+        [HarmonyPatch(typeof(TypeMgr),nameof(TypeMgr.GetPlantTag))]
+        private static class ContactCategory
+        {
+            [HarmonyPostfix,HarmonyPriority(Priority.Last)]private static void Postfix(Plant __0)
+            {
+                if(__0==null)return;int id=(int)__0.thePlantType;
+                if(id!=BigCrunchweed.ID&&id!=Lureweed.ID)return;
+                var tag=__0.plantTag;tag.caltropPlant=TrioRules.ContactTag(tag.caltropPlant,id);__0.plantTag=tag;
+            }
         }
         [HarmonyPatch(typeof(PlantDataManager),nameof(PlantDataManager.Init))]
         private static class Stats{[HarmonyPostfix,HarmonyPriority(Priority.Last)]private static void Postfix()=>RefreshStats();}

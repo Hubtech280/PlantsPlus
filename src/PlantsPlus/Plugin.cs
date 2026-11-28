@@ -30,13 +30,13 @@ namespace PlantsPlus
         {
             Logger = base.Logger;
 
-            Logger.LogInfo("PvZ Fusion+ 1.4.0 loaded!");
+            Logger.LogInfo("PvZ Fusion+ 1.5.0 loaded!");
             Logger.LogInfo(
                 "PvZ Fusion+ assembly path: " +
                 typeof(Plugin).Assembly.Location
             );
             Logger.LogInfo(
-                "PvZ Fusion+ build marker: 1.4.0-release"
+                "PvZ Fusion+ build marker: 1.5.0"
             );
 
             NightRoofCards.OnStart();
@@ -112,6 +112,17 @@ namespace PlantsPlus
             TrioPlants.OnStart();
             RainShroomBootstrap.OnStart();
             FinalPeas.OnStart();
+            TurnaboutBootstrap.OnStart();
+            ChronoFruitBootstrap.OnStart();
+            RoyalHypno.OnStart();
+            HypnoCannonBootstrap.OnStart();
+            EntranceGrave.OnStart();
+            CharmSunset.OnStart();
+            PayMeNot.OnStart();
+            SunnyBlock.OnStart();
+            LithopsHarvester.OnStart();
+            PumblockSunbuster.OnStart();
+            TectonicNut.OnStart();
             Core.Shop.RecipeShop.RegisterLocks();
             Zombies.FootballZombillagerBootstrap.OnStart();
         }
@@ -163,6 +174,15 @@ namespace PlantsPlus
             TrioPlants.OnGameInit();
             RainShroomBootstrap.OnGameInit();
             FinalPeas.OnGameInit();
+            TurnaboutBootstrap.OnGameInit();
+            ChronoFruitBootstrap.OnGameInit();
+            RoyalHypno.OnGameInit();
+            HypnoCannonBootstrap.OnGameInit();
+            EntranceGrave.OnGameInit();
+            CharmSunset.OnGameInit();
+            PayMeNot.OnGameInit();
+            LithopsHarvester.OnGameInit();
+            TectonicNut.OnGameInit();
             Zombies.FootballZombillagerBootstrap.OnGameInit();
             NativeFusionReworks.RefreshStats();
             ExcavatorObsidianSpikeSkinBootstrap.OnGameInit();

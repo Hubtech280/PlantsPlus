@@ -8,12 +8,72 @@ namespace PlantsPlus.Core
             PlantsPlusLanguage.English => "PvZ Fusion+ Updates",
             _ => "PvZ Fusion+ 更新"
         };
-        private const string Header = "<align=center><size=135%><b>PvZ Fusion+ · 1.4.0</b></size></align>\n<align=center>PvZ Fusion 4.0.5.2</align>\n\n";
+        private const string Header = "<align=center><size=135%><b>PvZ Fusion+ · 1.5.0</b></size></align>\n<align=center>PvZ Fusion 4.1</align>\n\n";
         internal static string Text => Header + (LocalizationBridge.Current switch
         {
-            PlantsPlusLanguage.English => "<b>1. New features</b>\nCrazy Dave’s Twiddydinkies opens its doors! Buy fusion recipes with coins: Frost Pea costs 8,000 and Magma Pea costs 7,000. Purchase each recipe before making its fusion.\nAdventure plant unlocks now have a dedicated screen with an animated plant, its name and a short description. Continue to resume your adventure.\n\n<b>2. New plants</b>\n\n<b>Base</b>\nStormion — Electronion upgrade card\n\n<b>Cross</b>\nMini Garlic = Puff-shroom + Garlic\nSpruce Pot = Spruce Sharpshooter + Flower Pot\nLureweed = Magnet-shroom + Spikeweed\nRepeatato Mine = Peatato Mine + Peashooter\nBolt-shroom = Electronion + Lob-shroom\nRain-shroom = Aloe Aqua + Lob-shroom\nBamblocky = Puff-shroom + Bamblock\n\n<b>Extra</b>\nSpeediest-shroom = Speedy-shroom + Peashooter\n\n<b>Super</b>\nFlurry-shroom = Speedy-shroom + Ice-shroom\nFrost Pea = Ice-shroom + Snow Pea\nMagma Pea = Jalapeno + Blaze Pea\n\n<b>Odyssey</b>\nFlashpoint-shroom = Flurry-shroom + Spicicle\nBig Crunchweed = Big Crunch Squash + Spikeweed\n\n<b>Ultimizers</b>\nTachyon Collider = Photon Splitter + Thornminator\nShrapnel-shroom = SP Gatling Icicle-shroom + Axion Orbiter\n\n<b>3. New zombie</b>\nFootball-nut Zombillager empowers allied Football-nut zombies and specializes in attacking Marigold fusions.\n\n<b>4. Gameplay changes</b>\nSunny-shroom stores sun and releases part of its reserve periodically; frightening it releases the remainder.\nIce Pot replenishes Aloe-family ice ammunition every 5 seconds.\nIron Squash stuns zombies in a 3×3 area for 3 seconds on impact.\nA pot carrying a living, uncrushable plant is protected from crushing.\nSnow plants resist blizzards.\n",
-            PlantsPlusLanguage.French => "<b>1. Nouveautés</b>\nCrazy Dave’s Twiddydinkies ouvre ses portes ! Achetez les recettes de fusion avec vos pièces : 8 000 pour Frost Pea et 7 000 pour Magma Pea. Chaque recette doit être achetée avant de réaliser sa fusion.\nLes déblocages de plantes en aventure disposent d’un écran dédié : plante animée, nom et courte description. Continue permet de poursuivre l’aventure.\n\n<b>2. Nouvelles plantes</b>\n\n<b>Base</b>\nStormion — carte d’amélioration à poser sur Électronion\n\n<b>Croisées</b>\nMini-ail = Petit Champi + Ail\nPot d’Épicéa = Épicéa Tireur d’Élite + Pot de Fleurs\nHerbe-leurre = Champi-aimant + Herbe épineuse\nMine Répétato = Mine Patapois + Pisto-pois\nChampi-volt = Électronion + Champi-lob\nChampi-pluie = Aloe Aqua + Champi-lob\nBamblocky = Petit Champi + Bam’bou\n\n<b>Extra</b>\nChampi-vélocissime = Champi-véloce + Pisto-pois\n\n<b>Super</b>\nChampi-rafale = Champi-véloce + Champi-glace\nFrost Pea = Champi-glace + Pois Glacé\nMagma Pea = Jalapeño + Pois Brûlant\n\n<b>Odyssée</b>\nChampi-point éclair = Champi-rafale + Piment stalactite\nHerbe du Grand Écrasement = Grand Écrasement + Herbe épineuse\n\n<b>Ultimizers</b>\nCollisionneur de Tachyons = Séparateur de Photons + Épi-nator\nChampi-shrapnel = Champi-stalactite Gatling SP + Orbiteur d’Axions\n\n<b>3. Nouveau zombie</b>\nLe Zombillageois Football-noix renforce les Football-noix alliés et se spécialise dans l’attaque des fusions de Souci.\n\n<b>4. Changements de gameplay</b>\nChampi-soleil peureux stocke du soleil et libère périodiquement une partie de sa réserve ; lui faire peur libère le reste.\nLe Pot glacé recharge les munitions glacées de la famille Aloe toutes les 5 secondes.\nLa Courge de fer étourdit les zombies pendant 3 secondes dans une zone de 3×3 à l’impact.\nUn pot portant une plante vivante impossible à écraser est protégé contre l’écrasement.\nLes plantes de neige résistent aux blizzards.\n",
-            _ => "<b>1. 新功能</b>\n疯狂戴夫的商店开张了！使用金币购买融合配方：Frost Pea 需要 8,000 金币，Magma Pea 需要 7,000 金币。购买对应配方后才能进行融合。\n冒险模式解锁植物时，将显示专用奖励画面，包含植物动画、名称和简短说明。点击 Continue 继续冒险。\n\n<b>2. 新植物</b>\n\n<b>基础</b>\n风暴葱 — 种在雷葱上的升级卡\n\n<b>交叉融合</b>\n迷你蒜 = 小喷菇 + 大蒜\n云杉花盆 = 云杉射手 + 花盆\n诱磁地刺 = 磁力菇 + 地刺\n双发豌豆雷 = 豌豆雷 + 豌豆射手\n电弹菇 = 雷葱 + 投孢菇\n雨滴菇 = 水芦荟 + 投孢菇\n迷你竹 = 小喷菇 + 竹子\n\n<b>额外融合</b>\n极速菇 = 迅捷菇 + 豌豆射手\n\n<b>超级融合</b>\n阵雪菇 = 迅捷菇 + 寒冰菇\nFrost Pea = 寒冰菇 + 寒冰射手\nMagma Pea = 火爆辣椒 + 烈焰豌豆\n\n<b>奥德赛</b>\n闪点菇 = 阵雪菇 + 黑曜石辣椒菇\n大坍缩地刺 = 大坍缩窝瓜 + 地刺\n\n<b>终极融合</b>\n快子对撞机 = 光子分裂器 + 刺杀者\n破片菇 = 终极寒冰机枪菇 + 轴子轨道器\n\n<b>3. 新僵尸</b>\n橄榄球坚果灾厄村民会强化友方橄榄球坚果僵尸，并擅长攻击金盏花融合植物。\n\n<b>4. 玩法调整</b>\n胆小阳光菇储存阳光，并定期释放部分储备；受到惊吓时释放剩余阳光。\n寒冰花盆每 5 秒为芦荟家族补充寒冰弹药。\n铁窝瓜落地时使 3×3 范围内的僵尸眩晕 3 秒。\n承载存活且无法被碾压的植物时，花盆也不会被碾压。\n冰雪植物可以抵抗暴风雪。\n"
+            PlantsPlusLanguage.English => "<b>1. New features</b>\nConnect Chrono Fruits to fire more stars. Click one and pick a tile to summon a Shadow Fruit for 10 seconds, even on a tile that already has a plant.\n\n<b>2. New plants</b>\n\n<b>Cross</b>\n" +
+                Plant(AlmanacContent.TurnaboutShroom, "Hypno-shroom + Bounce-shroom", false) +
+                Plant(AlmanacContent.ChronoFruit, "Lure Star + Chrono Device", false) +
+                Plant(AlmanacContent.ShadowFruit, "Created by Chrono Fruit", true) +
+                Plant(AlmanacContent.EnhanceShroom, "Hypno-shroom + Hypno-shroom", false) +
+                Plant(AlmanacContent.HypnoCannon, "Hypno-shroom + Cob Cannon", false) +
+                Plant(AlmanacContent.EntranceNut, "Hypno-shroom + Tall-nut", false) +
+                Plant(AlmanacContent.GraveCasher, "Marigold + Grave Buster", false) +
+                Plant(AlmanacContent.CharmPult, "Hypno-shroom + Cabbage-pult", false) +
+                Plant(AlmanacContent.SunsetOrchid, "Sunflower + Boreal Orchid", false) +
+                Plant(AlmanacContent.PayMeNot, "Marigold + Saw-me-not", false) +
+                Plant(AlmanacContent.SunnyBlock, "Bamblock + Sunflower", false) +
+                Plant(AlmanacContent.SunnyLithops, "Sunflower + Lithops", false) +
+                Plant(AlmanacContent.Pumblock, "Pumpkin + Bamblock", false) +
+                Plant(AlmanacContent.Sunbuster, "Sunflower + Grave Buster", false) +
+                "\n<b>Odyssey</b>\n" +
+                Plant(AlmanacContent.HarvesterShroom, "Loan-shroom + Sunrise-shroom", false) +
+                "\n<b>Ultimizers</b>\n" +
+                Plant(AlmanacContent.TectonicNut, "Gravi-nut + Obsidian Spike-nut", false) +
+                "\n<b>3. Gameplay changes</b>\nEmpress-shroom now comes from Golden Hypno-shroom + Enhance-shroom. Give her 5,000 coins to summon a random hypnotized Purgatory zombie.\nFeed Enchantress-shroom a Marigold to turn her back into Empress-shroom.\n",
+            PlantsPlusLanguage.French => "<b>1. Nouveautés</b>\nReliez vos Chrono-fruits pour tirer plus d’étoiles. Cliquez sur l’un d’eux, puis sur une case, pour y faire apparaître un Fruit-ombre pendant 10 secondes, même si la case est déjà occupée.\n\n<b>2. Nouvelles plantes</b>\n\n<b>Croisées</b>\n" +
+                Plant(AlmanacContent.TurnaboutShroom, "Champi-hypno + Champi-rebond", false) +
+                Plant(AlmanacContent.ChronoFruit, "Étoile-leurre + Dispositif temporel", false) +
+                Plant(AlmanacContent.ShadowFruit, "Invoqué par Chrono-fruit", true) +
+                Plant(AlmanacContent.EnhanceShroom, "Champi-hypno + Champi-hypno", false) +
+                Plant(AlmanacContent.HypnoCannon, "Champi-hypno + Canon à épis", false) +
+                Plant(AlmanacContent.EntranceNut, "Champi-hypno + Grande Noix", false) +
+                Plant(AlmanacContent.GraveCasher, "Souci + Dévoreur de tombes", false) +
+                Plant(AlmanacContent.CharmPult, "Champi-hypno + Chou-pulte", false) +
+                Plant(AlmanacContent.SunsetOrchid, "Tournesol + Orchidée boréale", false) +
+                Plant(AlmanacContent.PayMeNot, "Souci + Saw-me-not", false) +
+                Plant(AlmanacContent.SunnyBlock, "Bam’bou + Tournesol", false) +
+                Plant(AlmanacContent.SunnyLithops, "Tournesol + Lithops", false) +
+                Plant(AlmanacContent.Pumblock, "Citrouille + Bam’bou", false) +
+                Plant(AlmanacContent.Sunbuster, "Tournesol + Dévoreur de tombes", false) +
+                "\n<b>Odyssée</b>\n" +
+                Plant(AlmanacContent.HarvesterShroom, "Champi-prêteur + Champi-aube", false) +
+                "\n<b>Ultimizers</b>\n" +
+                Plant(AlmanacContent.TectonicNut, "Noix gravitationnelle + Noix piquante d’obsidienne", false) +
+                "\n<b>3. Changements de gameplay</b>\nLe Champi-impératrice s’obtient désormais avec un Champi-hypno doré et un Champi-amélioré. Donnez-lui 5 000 pièces pour invoquer un zombie du Purgatoire hypnotisé au hasard.\nDonnez un Souci au Champi-enchanteresse pour le retransformer en Champi-impératrice.\n",
+            _ => "<b>1. 新功能</b>\n连接多个时空果，就能射出更多星星。点击时空果，再选一格，即可召唤持续 10 秒的暗影果，已有植物的格子也可以。\n\n<b>2. 新植物</b>\n\n<b>交叉融合</b>\n" +
+                Plant(AlmanacContent.TurnaboutShroom, "魅惑菇 + 弹跳菇", false) +
+                Plant(AlmanacContent.ChronoFruit, "诱饵星 + 时空装置", false) +
+                Plant(AlmanacContent.ShadowFruit, "由时空果召唤", true) +
+                Plant(AlmanacContent.EnhanceShroom, "魅惑菇 + 魅惑菇", false) +
+                Plant(AlmanacContent.HypnoCannon, "魅惑菇 + 玉米加农炮", false) +
+                Plant(AlmanacContent.EntranceNut, "魅惑菇 + 高坚果", false) +
+                Plant(AlmanacContent.GraveCasher, "金盏花 + 墓碑吞噬者", false) +
+                Plant(AlmanacContent.CharmPult, "魅惑菇 + 卷心菜投手", false) +
+                Plant(AlmanacContent.SunsetOrchid, "向日葵 + 极光兰", false) +
+                Plant(AlmanacContent.PayMeNot, "金盏花 + 锯花", false) +
+                Plant(AlmanacContent.SunnyBlock, "竹子 + 向日葵", false) +
+                Plant(AlmanacContent.SunnyLithops, "向日葵 + 生石花", false) +
+                Plant(AlmanacContent.Pumblock, "南瓜 + 竹子", false) +
+                Plant(AlmanacContent.Sunbuster, "向日葵 + 墓碑吞噬者", false) +
+                "\n<b>奥德赛</b>\n" +
+                Plant(AlmanacContent.HarvesterShroom, "借贷菇 + 阳光大蘑菇", false) +
+                "\n<b>终极融合</b>\n" +
+                Plant(AlmanacContent.TectonicNut, "重力坚果 + 黑曜石刺坚果", false) +
+                "\n<b>3. 玩法调整</b>\n黄金魅惑菇与强化菇现在可以融合成女皇菇。花费 5,000 金币，可随机召唤一只被魅惑的炼狱僵尸。\n给女巫菇使用金盏花，可以将其变回女皇菇。\n"
         });
+
+        private static string Plant(AlmanacEntry entry, string recipe, bool summoned) =>
+            AlmanacContent.ForCurrentLanguage(entry).Name + (summoned ? " — " : " = ") + recipe + "\n";
     }
 }

@@ -13,6 +13,16 @@ namespace PlantsPlus.Core
         private static int LayerOf(PlantType type) => TypeMgr.IsPot(type) ? 3 :
             TypeMgr.IsPumpkin(type) ? 2 : TypeMgr.FlyingPlants(type) ? 4 : 0;
 
+        [HarmonyPatch(typeof(PlaceManager),nameof(PlaceManager.GetLayer))]
+        private static class NativeLayer
+        {
+            [HarmonyPostfix]private static void Postfix(PlantType __0,ref Layer __result)
+            {
+                bool custom=CustomCore.CustomPlantTypes.Contains(__0);
+                if(custom)__result=(Layer)SpecialLayerCatalog.ResolveLayer((int)__result,true,LayerOf(__0));
+            }
+        }
+
         internal static void Enforce(int column, int row, PlantType seed, ref bool allowed)
         {
             if (!allowed || Board.Instance == null) return;
@@ -44,7 +54,9 @@ namespace PlantsPlus.Core
                 int added = SpecialLayerCatalog.Sync(CustomCore.CustomPlantTypes,
                     TypeMgr.IsPot, TypeMgr.IsPumpkin, TypeMgr.FlyingPlants,
                     TypeData.PotPlants.Add, TypeData.PumpkinPlants.Add, TypeData.FlyingPlants.Add);
-                if (added > 0) PlaceManager.Reset();
+                // Rebuild even if the category sets were already synchronized:
+                // cached EmptyLayerRule objects may predate layer registration.
+                PlaceManager.Reset();
                 Plugin.Logger.LogInfo("[Custom layers] Native special-layer entries added = " + added);
             }
             catch (Exception error)

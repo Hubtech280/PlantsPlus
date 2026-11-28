@@ -4,6 +4,7 @@ namespace PlantsPlus.Plants
 {
     internal static class TrioRules
     {
+        internal static bool ContactTag(bool original,int id)=>original || id is 6052 or 6053;
         internal static bool Metal(int first,int firstHp,bool firstPresent,int second,int secondHp,bool secondPresent,int unique,bool uniquePresent)=>
             (firstPresent && firstHp>0 && first is 2 or 4 or 7 or 8 or 10) ||
             (secondPresent && secondHp>0 && second is 1 or 3 or 6) ||

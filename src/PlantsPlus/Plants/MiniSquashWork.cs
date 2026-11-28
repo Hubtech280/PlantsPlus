@@ -56,19 +56,17 @@ namespace PlantsPlus.Plants
         {
             var prefabs=GameAPP.resourcesManager?.plantPrefabs;
             if(prefabs==null||!prefabs.ContainsKey(PlantType.SquashPumpkin))throw new InvalidOperationException("Native SquashPumpkin prefab unavailable");
-            var template=prefabs[PlantType.SquashPumpkin].GetComponent<SquashPumpkin>()?.squashPrefab_nuclear;
-            if(template==null||template.GetComponent<LittleSquash>()==null)throw new InvalidOperationException("Native nuclear LittleSquash prefab unavailable");
-            return template;
+            return NativeMiniSquash.NuclearTemplate(prefabs[PlantType.SquashPumpkin]);
         }
         [MethodImpl(MethodImplOptions.NoInlining)]
         private static void Initialize(GameObject root,int row,float x,float y)
         {
             var board=Board.Instance;
+            if(board==null)throw new InvalidOperationException("Mini board disappeared before initialization");
             root.transform.position=new Vector3(x,y,0f);
-            if(board!=null)root.transform.SetParent(board.transform,true);
-            var mini=root.GetComponent<LittleSquash>();
-            mini.theRow=row;mini.board=board;mini.thePlantType=PlantType.NuclearSquash;mini.maxCrashCount=6;
-            var data=PlantDataManager.GetPlantData(PlantType.NuclearSquash);mini.theDamage=Math.Max(1,(data?.attackDamage??3600)/8);
+            root.transform.SetParent(board.transform,true);
+            var data=PlantDataManager.GetPlantData(PlantType.NuclearSquash);
+            NativeMiniSquash.Initialize(root,board,row,Math.Max(1,(data?.attackDamage??3600)/8),(int)PlantType.NuclearSquash,6);
         }
     }
 }

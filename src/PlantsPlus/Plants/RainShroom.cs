@@ -4,6 +4,7 @@ using System.Reflection;
 using CustomizeLib.MelonLoader;
 using HarmonyLib;
 using Il2Cpp;
+using Il2CppInterop.Runtime;
 using PlantsPlus.Plants;
 using UnityEngine;
 
@@ -25,9 +26,9 @@ namespace PlantsPlus.Core
             if(bundle==null||prefab==null||preview==null)throw new InvalidOperationException("Rain-shroom assets missing");
             foreach(var stale in prefab.GetComponents<Plant>())UnityEngine.Object.DestroyImmediate(stale);
             V11PlantsBootstrap.IsolateAnimationClips(bundle,prefab,Label,"rs_idle","rs_shoot");
-            CustomCore.RegisterCustomPlant<WaterAloes,RainShroom>(RainShroom.ID,prefab,preview,
+            NativePlantRegistration.Register(RainShroom.ID,prefab,preview,
                 new List<(int,int)>{(LobShroom.ID,(int)PlantType.WaterAloes),((int)PlantType.WaterAloes,LobShroom.ID)},
-                1.5f,0f,20,300,7.5f,75);
+                1.5f,0f,20,300,7.5f,75,"WaterAloes",Il2CppType.Of<RainShroom>());
             ShrapnelRules.EnsurePuff(CustomCore.TypeMgrExtra.IsPuff,type);
             var entry=AlmanacContent.RainShroom;
             CustomCore.AddPlantAlmanacStrings(type,entry.Name,entry.Info,entry.Introduce,75);
@@ -57,14 +58,16 @@ namespace PlantsPlus.Core
         }
         internal static void Configure(GameObject obj)
         {
-            var plant=obj.GetComponent<WaterAloes>();if(plant==null)return;
+            var component=obj.GetComponent<Plant>();if(component==null||(int)component.thePlantType!=RainShroom.ID)return;
+            var plant=new Thrower(component.Pointer);
             V11PlantsBootstrap.EnsureShooterRuntimeReferences(plant,Label);
             var prefabs=GameAPP.resourcesManager?.plantPrefabs;
             if(prefabs!=null&&prefabs.ContainsKey(PlantType.WaterAloes))
             {
-                var native=prefabs[PlantType.WaterAloes].GetComponent<WaterAloes>();
-                if(native!=null)
+                var nativeComponent=prefabs[PlantType.WaterAloes].GetComponent<Plant>();
+                if(nativeComponent!=null)
                 {
+                    var native=new Thrower(nativeComponent.Pointer);
                     plant.flightTime=native.flightTime;plant.plantTag=native.plantTag;
                     plant.zombieLayer=native.zombieLayer;plant.bulletLayer=native.bulletLayer;
                     plant.plantLayer=native.plantLayer;plant.potLayer=native.potLayer;

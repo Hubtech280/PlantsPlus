@@ -768,7 +768,8 @@ namespace PlantsPlus.Core
 
         internal static void ApplyLocalAnimationController(
             GameObject instance,
-            string plantName
+            string plantName,
+            RuntimeAnimatorController? nativeStates = null
         )
         {
             if (instance == null)
@@ -803,7 +804,7 @@ namespace PlantsPlus.Core
                 // plant bundle. The controller currently found on the cloned
                 // instance may already have been resolved to another plant's
                 // controller by Unity's cross-bundle dependency cache.
-                RuntimeAnimatorController baseController = cachedController;
+                RuntimeAnimatorController baseController = nativeStates ?? cachedController;
                 AnimatorOverrideController replacement =
                     CreateNativeOverrideController(baseController);
                 var baseClips = baseController.animationClips;
