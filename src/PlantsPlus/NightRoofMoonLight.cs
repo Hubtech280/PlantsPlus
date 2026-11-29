@@ -34,11 +34,11 @@ namespace PlantsPlus.Core
                 GameObject? prefab = null;
                 // Exact prefab identity, not a guessed moon-named sprite. Searching
                 // the native prefab table also tolerates shifted particle indices.
-                var prefabs = GameAPP.particlePrefab;
+                var prefabs = GameAPP.resourcesManager?.particlePrefabs;
                 if (prefabs != null)
-                    for (int i = 0; i < prefabs.Length; i++)
-                        if (prefabs[i] != null && prefabs[i].name == name)
-                        { prefab = prefabs[i]; break; }
+                    foreach (var candidate in prefabs.Values)
+                        if (candidate != null && candidate.name == name)
+                        { prefab = candidate; break; }
                 if (prefab == null || Mouse.Instance == null || board == null)
                     return Missing(name);
 

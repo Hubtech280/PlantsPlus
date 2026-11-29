@@ -504,8 +504,8 @@ namespace PlantsPlus.Plants
 
             try
             {
-                CreateParticle.SetParticle(
-                    (int)ParticleType.JalaedCloudSmall,
+                CustomizeLib.MelonLoader.ParticleBridge.Spawn(
+                    ParticleType.JalaedCloudSmall,
                     zombie.ColliderCenter,
                     zombie.theZombieRow,
                     true

@@ -5,6 +5,7 @@ using CustomizeLib.MelonLoader;
 using PlantsPlus.Core;
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace PlantsPlus.Plants
@@ -43,14 +44,22 @@ namespace PlantsPlus.Plants
 
         public void Update()
         {
+            if (UpdateCombatAndVisuals())
+                UpdateSupportMarkers();
+        }
+
+        [HideFromIl2Cpp]
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private bool UpdateCombatAndVisuals()
+        {
             if (!IsLiveBoardPlant(plant))
             {
                 openingAttackTimer = 0f;
                 KeepPreviewIdle();
-                return;
+                return false;
             }
             if (plant == null || !plant.Active)
-                return;
+                return false;
 
             if (plant.attributeCount < 0)
                 plant.attributeCount = 0;
@@ -70,9 +79,15 @@ namespace PlantsPlus.Plants
 
             markerTimer -= Time.deltaTime;
             if (markerTimer > 0f)
-                return;
+                return false;
             markerTimer = 0.75f;
+            return true;
+        }
 
+        [HideFromIl2Cpp]
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void UpdateSupportMarkers()
+        {
             var plants = Lawnf.GetAllPlants();
             if (plants == null)
                 return;
@@ -165,7 +180,7 @@ namespace PlantsPlus.Plants
 
             // A Board singleton can remain alive while the Almanac is open.
             // Only entities registered on that board may execute combat.
-            var plants = board.boardEntity.plantArray;
+            var plants = board.boardEntity.plants;
             if (plants == null)
                 return false;
             for (int i = 0; i < plants.Count; i++)

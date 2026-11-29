@@ -13,9 +13,9 @@
     <DebugSymbols>false</DebugSymbols>
     <DebugType>None</DebugType>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
-    <Version>1.5.0</Version>
-    <AssemblyVersion>1.5.0.0</AssemblyVersion>
-    <FileVersion>1.5.0.0</FileVersion>
+    <Version>1.5.1</Version>
+    <AssemblyVersion>1.5.1.0</AssemblyVersion>
+    <FileVersion>1.5.1.0</FileVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>../build/</OutputPath>
@@ -45,6 +45,7 @@
     <EmbeddedResource Include="Resources/AssetBundles/sunny_lithops" LogicalName="PlantsPlus.Resources.AssetBundles.sunny_lithops" />
     <EmbeddedResource Include="Resources/AssetBundles/sunny_lithops_spike" LogicalName="PlantsPlus.Resources.AssetBundles.sunny_lithops_spike" />
     <EmbeddedResource Include="Resources/AssetBundles/pumblock" LogicalName="PlantsPlus.Resources.AssetBundles.pumblock" />
+    <EmbeddedResource Include="Resources/AssetBundles/seablock" LogicalName="PlantsPlus.Resources.AssetBundles.seablock" />
     <EmbeddedResource Include="Resources/AssetBundles/sunbuster" LogicalName="PlantsPlus.Resources.AssetBundles.sunbuster" />
     <EmbeddedResource Include="Resources/AssetBundles/tectonic-nut" LogicalName="PlantsPlus.Resources.AssetBundles.tectonic-nut" />
     <EmbeddedResource Include="Resources/AssetBundles/hypno_cannon_bullet" LogicalName="PlantsPlus.Resources.AssetBundles.hypno_cannon_bullet" />
@@ -71,6 +72,7 @@
     <EmbeddedResource Include="Resources/AssetBundles/spruce_pot" LogicalName="PlantsPlus.Resources.AssetBundles.spruce_pot" />
     <EmbeddedResource Include="Resources/AssetBundles/tachyon_collider" LogicalName="PlantsPlus.Resources.AssetBundles.tachyon_collider" />
     <EmbeddedResource Include="Resources/UI/favorite_selected.png" LogicalName="PlantsPlus.Resources.UI.favorite_selected.png" />
+    <EmbeddedResource Include="Resources/Sprites/pie_pad.png" LogicalName="PlantsPlus.Resources.Sprites.pie_pad.png" />
     <EmbeddedResource Include="Resources/UI/shop_zipper.png" LogicalName="PlantsPlus.Resources.UI.shop_zipper.png" />
     <EmbeddedResource Include="Resources/UI/award_screen_back.png" LogicalName="PlantsPlus.Resources.UI.award_screen_back.png" />
     <EmbeddedResource Include="Resources/UI/favorite_unselected.png" LogicalName="PlantsPlus.Resources.UI.favorite_unselected.png" />

@@ -1,9 +1,9 @@
 {
-  "release": "PvZ Fusion+ 1.5.0",
-  "target_game": "PvZ Fusion 4.1",
+  "release": "PvZ Fusion+ 1.5.1",
+  "target_game": "PvZ Fusion 4.2",
   "loader": "MelonLoader 0.7.3",
-  "customize_lib": "4.1.0-ml.1",
+  "customize_lib": "4.2.0-ml.1",
   "binary": "Mods/PvZFusionPlus.dll",
-  "binary_size": 206129664,
-  "binary_sha256": "62f3a964df1da0fe34227673fd58195ac8226e9427354754388f5a330d451ba6"
+  "binary_size": 207913984,
+  "binary_sha256": "d0c045c3c6b613072701553b12f02abec7b6d27ab8f2ca8700774bf35d400dbf"
 }

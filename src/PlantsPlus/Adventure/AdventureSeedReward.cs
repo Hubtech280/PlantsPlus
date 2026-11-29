@@ -32,8 +32,8 @@ namespace PlantsPlus.Core.Adventure
                 int level=GameAPP.theBoardLevel;
                 if(GameAPP.theBoardType==LevelType.Advanture)
                 {
-                    var passed=GameAPP.advLevelCompleted;
-                    if(passed==null || level<0 || level>=passed.Length || passed[level]) return;
+                    var passed=GameAPP.LevelCompletion;
+                    if(passed==null || level<0 || passed.IsCompleted(LevelType.Advanture,level)) return;
                     foreach(int id in RewardSequence.ClassicPlantsForLevel(level))
                         if(!PlantDataManager.IsUnlocked((PlantType)id)) rewards.Add(id);
                 }

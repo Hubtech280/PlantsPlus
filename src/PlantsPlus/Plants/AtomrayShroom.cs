@@ -118,7 +118,7 @@ namespace PlantsPlus.Core
             HarmonyLib.Harmony harmony =
                 new HarmonyLib.Harmony("PlantsPlus.AtomrayShroom");
             harmony.Patch(
-                AccessTools.Method(typeof(LanternFume), nameof(LanternFume.Update)),
+                AccessTools.Method(typeof(LanternFume), nameof(LanternFume.Tick)),
                 postfix: new HarmonyMethod(AccessTools.Method(
                     typeof(AtomrayShroomBootstrap), nameof(LanternFumeUpdatePostfix)))
             );

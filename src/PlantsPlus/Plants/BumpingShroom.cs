@@ -677,7 +677,7 @@ namespace PlantsPlus.Core
         }
     }
 
-    [HarmonyPatch(typeof(Caltrop), nameof(Caltrop.Update))]
+    [HarmonyPatch(typeof(Caltrop), nameof(Caltrop.Tick))]
     internal static class BumpingShroomUpdatePatch
     {
         [HarmonyPrefix]

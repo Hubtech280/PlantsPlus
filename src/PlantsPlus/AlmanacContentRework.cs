@@ -843,6 +843,11 @@ namespace PlantsPlus.Core
             stats: new[]{"Toughness","20000","Damage","1800"},
             special: new[]{"Stores up to 40 projectiles. Resists crushing and punctures vehicle tires on contact.",
                 "Deals 100 damage to zombies that bite it. Deals 50% more damage to armored zombies and vehicles."});
+        public static readonly AlmanacEntry Seablock = Plant(
+            "Seablock", "Blocks zombies on land and in water.",
+            "The lifeguard asked Seablock to clear the swimming lane. Seablock asked which zombies he should start with.",
+            "Sea-shroom + Bamblock", special: new[]{"Can be planted directly in water, without a Lily Pad.",
+                "On contact, trades its own health for damage, just like Bamblock."});
         public static readonly AlmanacEntry Pumblock = Plant(
             "Pumblock", "A protective shell that rams zombies like a Bamblock.",
             "Pumblock thought babysitting meant sitting on the baby. He’s since been asked to sit around it instead.", "Pumpkin + Bamblock",

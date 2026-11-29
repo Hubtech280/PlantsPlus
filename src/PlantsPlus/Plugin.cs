@@ -30,13 +30,13 @@ namespace PlantsPlus
         {
             Logger = base.Logger;
 
-            Logger.LogInfo("PvZ Fusion+ 1.5.0 loaded!");
+            Logger.LogInfo("PvZ Fusion+ 1.5.1 loaded!");
             Logger.LogInfo(
                 "PvZ Fusion+ assembly path: " +
                 typeof(Plugin).Assembly.Location
             );
             Logger.LogInfo(
-                "PvZ Fusion+ build marker: 1.5.0"
+                "PvZ Fusion+ build marker: 1.5.1-fusion42"
             );
 
             NightRoofCards.OnStart();
@@ -122,6 +122,8 @@ namespace PlantsPlus
             SunnyBlock.OnStart();
             LithopsHarvester.OnStart();
             PumblockSunbuster.OnStart();
+            try { Seablock.OnStart(); }
+            catch (System.Exception error) { Logger.LogError("[Seablock] " + error); }
             TectonicNut.OnStart();
             Core.Shop.RecipeShop.RegisterLocks();
             Zombies.FootballZombillagerBootstrap.OnStart();

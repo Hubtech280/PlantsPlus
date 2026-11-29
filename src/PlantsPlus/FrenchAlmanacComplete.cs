@@ -13,6 +13,9 @@ namespace PlantsPlus.Core
         {
             ["Tectonic-nut"] = new("Noix tectonique", "Attire et relance les projectiles alliés comme Gravi-nut.",
                 "Stocke jusqu’à 40 projectiles. Résiste à l’écrasement et crève les pneus au contact.|Inflige 100 dégâts aux zombies qui la mordent, et 50 % de dégâts en plus aux cibles en armure et aux véhicules.", "Le Zomboni a envoyé à la Noix tectonique une facture pour quatre pneus. Elle en a renvoyé deux et a demandé une réclamation écrite pour les deux autres.", "Noix gravitationnelle + Noix piquante d’obsidienne"),
+            ["Seablock"] = new("Bambou marin", "Bloque les zombies sur terre comme dans l’eau.",
+                "Se plante dans l’eau sans Nénuphar.|Au contact, échange ses PV contre des dégâts, comme Bam’bou.",
+                "Le maître-nageur a demandé à Bambou marin de libérer le couloir de nage. Bambou marin lui a demandé par quels zombies commencer.", "Champi-marin + Bam’bou"),
             ["Pumblock"] = new("Citrouille-bambou", "Protège la plante à l’intérieur et percute les zombies comme un Bambou.",
                 "Résiste à l’écrasement. Au contact, échange ses PV contre des dégâts, comme un Bambou.", "La Citrouille-bambou croyait que garder un bébé, c’était s’asseoir dessus. Depuis, on lui demande de s’asseoir autour.", "Citrouille + Bambou"),
             ["Sunbuster"] = new("Croque-soleil", "Produit du soleil comme un Tournesol sur une case libre.",

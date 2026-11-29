@@ -3111,7 +3111,7 @@ namespace PlantsPlus.Core
     {
         [HarmonyPostfix]
         [HarmonyPriority(Priority.Last)]
-        [HarmonyPatch(typeof(SeedLibrary), "_SetNormalCards_b__15_0")]
+        [HarmonyPatch(typeof(SeedLibrary), "_SetNormalCards_b__16_0")]
         private static void NormalCardCreatedPostfix(CardUI card)
         {
             NightRoofCards.ApplyAdventureCardSwap(card);
@@ -3380,14 +3380,14 @@ namespace PlantsPlus.Core
         }
 
         [HarmonyPatch(
-            typeof(SeedLibrary.__c__DisplayClass35_0),
+            typeof(SeedLibrary.__c__DisplayClass36_0),
             "_RegisterGroupButton_b__1"
         )]
         private static class PreviousLoadoutGiftboxPatch
         {
             [HarmonyPostfix]
             private static void Postfix(
-                SeedLibrary.__c__DisplayClass35_0 __instance
+                SeedLibrary.__c__DisplayClass36_0 __instance
             )
             {
                 if (__instance == null || __instance.group == null ||

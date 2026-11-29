@@ -14,8 +14,7 @@ namespace PlantsPlus.Core
         {
             get
             {
-                var completed=GameAPP.advLevelCompleted;
-                bool roofComplete=completed!=null && completed.Length>45 && completed[45];
+                bool roofComplete=GameAPP.LevelCompletion?.IsCompleted(LevelType.Advanture,45)??false;
                 if(GameAPP.theBoardType==LevelType.NewAdvanture && AdvantureConfig.data!=null)
                     roofComplete=(AdvantureConfig.data.levelCompleted?.Contains(AdvantureLevel.Roof6)??false) ||
                         (AdvantureConfig.data.levelCompletedHard?.Contains(AdvantureLevel.Roof6)??false);

@@ -50,9 +50,9 @@ namespace PlantsPlus.Core
         [HarmonyPatch(typeof(Prismflower),"SearchZombieUpdate")]
         private static class Search
         { [HarmonyPrefix] private static bool Prefix(Prismflower __instance)=>!Ours(__instance); }
-        [HarmonyPatch(typeof(CreateParticle),nameof(CreateParticle.SetParticle))]
+        [HarmonyPatch(typeof(ParticleManager),nameof(ParticleManager.SetParticle))]
         private static class LightningImpact
-        { [HarmonyPostfix] private static void Postfix(GameObject __result)=>StormionLightning.CaptureImpact(__result); }
+        { [HarmonyPostfix] private static void Postfix(Particle __result)=>StormionLightning.CaptureImpact(__result!=null?__result.gameObject:null); }
         [HarmonyPatch(typeof(Prismflower),"AnimShoot")]
         private static class Shoot
         {

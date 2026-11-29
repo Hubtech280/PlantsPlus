@@ -179,15 +179,18 @@ namespace PlantsPlus.Core
             var prefabs=GameAPP.resourcesManager?.bulletPrefabs;
             var native=prefabs!=null && prefabs.ContainsKey(BulletType.Bullet_shadow_poison)
                 ? prefabs[BulletType.Bullet_shadow_poison].GetComponent<Bullet_shadow_poison>() : null;
-            // Axion's serialized holePrefab is null in the 4.0 export. Use
-            // the actual shared BlackHole resource that its shots orbit,
-            // not Photon Splitter's similarly named, decorative line endpoint.
-            var prefab=native?.holePrefab;
-            if(prefab==null) prefab=Resources.Load<GameObject>(NativeBlackHoleResource)?.GetComponent<BlackHole>();
-            if(prefab==null) throw new InvalidOperationException("Native orbitable BlackHole resource is unavailable.");
-            var hole=UnityEngine.Object.Instantiate(prefab,new Vector3(position.x,position.y,0),Quaternion.identity);
+            // In 4.2 the particle is just the pooled visual; BlackHole owns gameplay.
+            var prefab=native?.holePrefab?.gameObject ?? Resources.Load<GameObject>(NativeBlackHoleResource);
+            var board=Board.Instance;
+            if(prefab==null||board==null)return;
+            var manager=ParticleManager.Instance??ParticleManager.GetOrCreate(board.transform);
+            var point=new Vector3(position.x,position.y,0);
+            var visual=manager?.Spawn(prefab,point,row,true,default,null)?.GetComponent<Particle>();
+            if(visual==null)return;
+            var hole=new BlackHole(board,point,visual.Lease,false,false,1f);
             hole.Row=row;hole.fromType=(PlantType)ShrapnelShroom.ID;hole.shootLevel=source.shootingLevel;
             hole.theDamage=source.Damage;
+            hole.Begin();
         }
         private static void Split(Bullet bullet)
         {

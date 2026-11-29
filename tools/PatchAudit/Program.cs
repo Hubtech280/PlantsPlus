@@ -19,6 +19,200 @@ AssemblyLoadContext.Default.Resolving += (context, name) =>
     return null;
 };
 Assembly assembly = AssemblyLoadContext.Default.LoadFromAssemblyPath(modPath);
+if(args.Length>2&&args[2]=="--hypno-cannon")
+{
+    var native=AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(dirs[3],"Assembly-CSharp.dll"));
+    if(Enum.IsDefined(native.GetType("Il2Cpp.PlantType",true)!,6062)||Enum.IsDefined(native.GetType("Il2Cpp.BulletType",true)!,8062))throw new Exception("Hypno Cannon ID collision");
+    foreach(string bundle in new[]{"hypno_cannob","hypno_cannon_bullet"})
+    {
+        using var stream=assembly.GetManifestResourceStream("PlantsPlus.Resources.AssetBundles."+bundle)??throw new Exception("Missing cannon bundle");
+        using var hash=System.Security.Cryptography.SHA256.Create();
+        if(!hash.ComputeHash(stream).SequenceEqual(hash.ComputeHash(File.ReadAllBytes("D:/Cecil-PC/Profil/Desktop/01 - Projets et Mods/PlantsPlusAssetBundles/AssetBundles/"+bundle))))throw new Exception("Stale cannon bundle "+bundle);
+    }
+    int prepared=0;
+    foreach(var type in assembly.GetTypes().Where(t=>t.FullName!.Contains("HypnoCannon")))
+        foreach(var method in type.GetMethods(BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static|BindingFlags.DeclaredOnly))
+        {
+            var il=method.GetMethodBody()?.GetILAsByteArray();if(il==null)continue;
+            for(int i=0;i+4<il.Length;i++)if(il[i] is 0x28 or 0x6f or 0x73)
+            {
+                MethodBase? call;try{call=method.Module.ResolveMethod(BitConverter.ToInt32(il,i+1));}catch(ArgumentException){continue;}
+                if(call is MethodInfo generic&&generic.IsGenericMethod&&generic.GetGenericArguments().Any(t=>t.FullName is "Il2Cpp.CobCannon" or "Il2Cpp.Bullet_cannon"))throw new Exception("Fragile generic cannon proxy: "+method.Name);
+            }
+            System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(method.MethodHandle);prepared++;
+        }
+    Console.WriteLine("PASS: cannon IDs free, exact two bundles, no native generic registration; "+prepared+" methods prepared. No engine execution.");return;
+}
+if(args.Length>2&&args[2]=="--royal")
+{
+    var native=AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(dirs[3],"Assembly-CSharp.dll"));
+    var plantType=native.GetType("Il2Cpp.PlantType",true)!;
+    if(Enum.IsDefined(plantType,6061))throw new Exception("Enhance ID collision");
+    foreach(var pair in new[]{("HypnoShroom",8),("HypnoEmperor",900),("HypnoQueen",917),("GoldHypnoShroom",1450),("Marigold",31)})
+        if(Convert.ToInt32(Enum.Parse(plantType,pair.Item1))!=pair.Item2)throw new Exception("Native royal recipe identity changed: "+pair.Item1);
+    foreach(string bundle in new[]{"enhance_shroom","empress_shroom_rework"})
+    {
+        using var stream=assembly.GetManifestResourceStream("PlantsPlus.Resources.AssetBundles."+bundle)??throw new Exception("Missing royal bundle "+bundle);
+        using var hash=System.Security.Cryptography.SHA256.Create();
+        if(Convert.ToHexString(hash.ComputeHash(stream))!=Convert.ToHexString(hash.ComputeHash(File.ReadAllBytes("D:/Cecil-PC/Profil/Desktop/01 - Projets et Mods/PlantsPlusAssetBundles/AssetBundles/"+bundle))))throw new Exception("Stale royal bundle "+bundle);
+    }
+    int prepared=0;
+    foreach(var type in assembly.GetTypes().Where(t=>t.FullName!.Contains("RoyalHypno")||t.FullName!.Contains("NativeEmpress")))
+        foreach(var method in type.GetMethods(BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static|BindingFlags.DeclaredOnly))
+        {
+            var il=method.GetMethodBody()?.GetILAsByteArray();if(il==null)continue;
+            for(int i=0;i+4<il.Length;i++)if(il[i] is 0x28 or 0x6f or 0x73)
+            {
+                MethodBase? call;try{call=method.Module.ResolveMethod(BitConverter.ToInt32(il,i+1));}catch(ArgumentException){continue;}
+                if(call?.DeclaringType?.FullName=="Il2Cpp.HypnoEmperor")throw new Exception("Royal startup still initializes fragile generated HypnoEmperor proxy: "+method.Name);
+            }
+            System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(method.MethodHandle);prepared++;
+        }
+    Console.WriteLine("PASS: Enhance ID free, native recipe identities, both exact bundles, no fragile Emperor proxy; "+prepared+" helper methods prepared. No engine execution.");return;
+}
+if(args.Length>2&&args[2]=="--rain-startup")
+{
+    var startup=assembly.GetType("PlantsPlus.Core.RainShroomBootstrap",true)!.GetMethod("OnStart",BindingFlags.Static|BindingFlags.NonPublic)!;
+    var il=startup.GetMethodBody()!.GetILAsByteArray()!;
+    for(int i=0;i+4<il.Length;i++)if(il[i] is 0x28 or 0x6f)
+    {
+        MethodBase? call;try{call=startup.Module.ResolveMethod(BitConverter.ToInt32(il,i+1));}catch(ArgumentException){continue;}
+        if(call is MethodInfo generic&&generic.Name=="RegisterCustomPlant"&&generic.IsGenericMethod&&generic.GetGenericArguments().Any(t=>t.Namespace=="Il2Cpp"))
+            throw new Exception("Rain startup still closes generic registration over native WaterAloes");
+    }
+    var configure=assembly.GetType("PlantsPlus.Core.RainShroomBootstrap",true)!.GetMethod("Configure",BindingFlags.Static|BindingFlags.NonPublic)!;
+    il=configure.GetMethodBody()!.GetILAsByteArray()!;
+    for(int i=0;i+4<il.Length;i++)if(il[i] is 0x28 or 0x6f)
+    {
+        MethodBase? call;try{call=configure.Module.ResolveMethod(BitConverter.ToInt32(il,i+1));}catch(ArgumentException){continue;}
+        if(call is MethodInfo generic&&generic.IsGenericMethod&&generic.GetGenericArguments().Any(t=>t.FullName=="Il2Cpp.WaterAloes"))
+            throw new Exception("Rain Configure still closes a generic component lookup over WaterAloes");
+    }
+    Console.WriteLine("PASS: Rain startup avoids native generic registration; behavior remains native WaterAloes. No engine execution.");return;
+}
+if(args.Length>2&&(args[2]=="--chrono"||args[2]=="--chrono-pair"))
+{
+    if(args[2]=="--chrono-pair")
+    {
+        var shadow=assembly.GetType("PlantsPlus.Plants.ShadowFruit");
+        if(shadow==null)throw new Exception("Shadow Fruit is still a visual-only object instead of a registered plant");
+        if((int)shadow.GetField("ID")!.GetRawConstantValue()! !=6060)throw new Exception("Shadow Fruit identity mismatch");
+        foreach(string name in new[]{"PlantsPlus.Plants.ChronoFruit","PlantsPlus.Plants.ShadowFruit"})
+            if(assembly.GetType(name,true)!.GetMethod("AnimShoot")==null)throw new Exception("Authored animation receiver missing: "+name);
+        var input=assembly.GetType("PlantsPlus.Core.ChronoFruitBootstrap+DroppedDevice",true)!;
+        if(!input.GetCustomAttributesData().Any(a=>a.AttributeType.FullName=="HarmonyLib.HarmonyPatch"))throw new Exception("Dropped item route not installed");
+    }
+    var native=AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(dirs[3],"Assembly-CSharp.dll"));
+    if(Enum.IsDefined(native.GetType("Il2Cpp.PlantType",true)!,6059)||Enum.IsDefined(native.GetType("Il2Cpp.PlantType",true)!,6060)||Enum.IsDefined(native.GetType("Il2Cpp.BulletType",true)!,8059))throw new Exception("Chrono ID collision");
+    var bridge=assembly.GetType("PlantsPlus.Plants.NativeChronoshift",true)!;
+    string field=(string)bridge.GetField("Field",BindingFlags.NonPublic|BindingFlags.Static)!.GetRawConstantValue()!;
+    var zombie=native.GetType("Il2Cpp.Zombie",true)!;
+    if(zombie.GetField(field,BindingFlags.NonPublic|BindingFlags.Static)?.FieldType!=typeof(IntPtr))throw new Exception("Chronoshift pointer field mismatch");
+    var effect=zombie.GetMethod("SetPortaled",new[]{typeof(float)})!;
+    if(!effect.IsVirtual||effect.ReturnType!=typeof(void)||(float)effect.GetParameters()[0].DefaultValue! !=1.5f)throw new Exception("Chronoshift native signature/default changed");
+    var plant=native.GetType("Il2Cpp.Plant",true)!;
+    var magnet=native.GetType("Il2Cpp.MagnetSystem",true)!;
+    if(magnet.GetMethod("GetPlants",new[]{plant})==null)throw new Exception("Magnetic network lookup absent");
+    var star=native.GetType("Il2Cpp.StarfruitMagnet",true)!;
+    var setter=star.GetMethods(BindingFlags.Public|BindingFlags.Instance|BindingFlags.DeclaredOnly).Single(m=>m.Name=="SetBullet");
+    if(!setter.IsVirtual)throw new Exception("Magnetic star setter not virtual");
+    var selection=assembly.GetType("PlantsPlus.Core.ChronoFruitBootstrap+SelectShadow",true)!;
+    var clickPatch=selection.GetCustomAttributesData().Single(a=>a.AttributeType.FullName=="HarmonyLib.HarmonyPatch");
+    if(((Type)clickPatch.ConstructorArguments[0].Value!).FullName!="Il2Cpp.Mouse"||
+       (string)clickPatch.ConstructorArguments[1].Value! !="LeftClickWithNothing")
+        throw new Exception("Chrono click still detours the shared Plant.OnClicked stub");
+    foreach(string bundle in new[]{"chrono_fruit","chrono_fruit_bullet"})
+    {
+        using var stream=assembly.GetManifestResourceStream("PlantsPlus.Resources.AssetBundles."+bundle)??throw new Exception("Missing Chrono bundle "+bundle);
+        using var hash=System.Security.Cryptography.SHA256.Create();
+        if(Convert.ToHexString(hash.ComputeHash(stream))!=Convert.ToHexString(hash.ComputeHash(File.ReadAllBytes("D:/Cecil-PC/Profil/Desktop/01 - Projets et Mods/PlantsPlusAssetBundles/AssetBundles/"+bundle))))throw new Exception("Stale Chrono bundle "+bundle);
+    }
+    int prepared=0;
+    foreach(var type in assembly.GetTypes().Where(t=>t.FullName!.Contains("ChronoFruit")||t.FullName!.Contains("NativeChrono")||t.FullName!.Contains("ShadowFruit")))
+    {
+        if(type.BaseType?.FullName=="UnityEngine.MonoBehaviour"&&type.GetFields(BindingFlags.DeclaredOnly|BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic).Length!=0)throw new Exception("Injected Chrono relay owns managed state");
+        foreach(var method in type.GetMethods(BindingFlags.DeclaredOnly|BindingFlags.Instance|BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic))
+            if(!method.ContainsGenericParameters&&method.GetMethodBody()!=null){System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(method.MethodHandle);prepared++;}
+    }
+    Console.WriteLine($"PASS: {prepared} Chrono method bodies prepared; native IDs free, both exact supplied bundles, virtual star setter, network API and Chronoshift signature verified. No engine execution.");return;
+}
+if(args.Length>2&&args[2]=="--turnabout")
+{
+    var native=AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(dirs[3],"Assembly-CSharp.dll"));
+    if(Enum.IsDefined(native.GetType("Il2Cpp.PlantType",true)!,6058))throw new Exception("Turnabout ID collision");
+    var bridge=assembly.GetType("PlantsPlus.Plants.NativeTurnaboutHypnosis",true)!;
+    string field=(string)bridge.GetField("Field",BindingFlags.NonPublic|BindingFlags.Static)!.GetRawConstantValue()!;
+    var zombie=native.GetType("Il2Cpp.Zombie",true)!;
+    if(zombie.GetField(field,BindingFlags.NonPublic|BindingFlags.Static)?.FieldType!=typeof(IntPtr))throw new Exception("Native hypnosis pointer field mismatch");
+    var method=zombie.GetMethod("SetMindControl",new[]{typeof(int)})!;
+    if(!method.IsVirtual||method.ReturnType!=typeof(void)||(int)method.GetParameters()[0].DefaultValue! !=0)throw new Exception("Native hypnosis signature/default changed");
+    using var bundle=assembly.GetManifestResourceStream("PlantsPlus.Resources.AssetBundles.turnabout_shroom")??throw new Exception("Turnabout bundle missing");
+    using var hash=System.Security.Cryptography.SHA256.Create();
+    if(Convert.ToHexString(hash.ComputeHash(bundle))!="2EF6B7D10142833FE4F948388F0DC72C02206AC3E0574615BED002E5AF021765")throw new Exception("Stale Turnabout bundle");
+    var roof=assembly.GetType("PlantsPlus.Core.NightRoofSupportedFusion",true)!.GetMethod("Result",BindingFlags.Static|BindingFlags.NonPublic)!;
+    int hypno=(int)Enum.Parse(native.GetType("Il2Cpp.PlantType",true)!,"HypnoShroom");
+    foreach(var pair in new[]{(6035,hypno),(hypno,6035)})
+        if((int)roof.Invoke(null,new object[]{pair.Item1,pair.Item2})! !=6058)throw new Exception("Turnabout roof fusion order missing");
+    foreach(string name in new[]{"PlantsPlus.Core.TurnaboutBootstrap","PlantsPlus.Core.TurnaboutRuntime","PlantsPlus.Plants.NativeTurnaboutHypnosis"})
+        foreach(var helper in assembly.GetType(name,true)!.GetMethods(BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static|BindingFlags.DeclaredOnly))
+            if(helper.GetMethodBody()!=null)System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(helper.MethodHandle);
+    Console.WriteLine("PASS: Turnabout ID free, exact supplied bundle, both roof fusion orders, native virtual hypnosis/default verified and helpers prepared. No native execution.");return;
+}
+if(args.Length>2&&args[2]=="--four-startup")
+{
+    var registrar=assembly.GetType("PlantsPlus.Core.V14FourPlants",true)!;
+    var method=registrar.GetMethod("OnStart",BindingFlags.Static|BindingFlags.NonPublic)!;
+    var bytes=method.GetMethodBody()!.GetILAsByteArray()!;
+    int registrations=0;
+    for(int i=0;i+4<bytes.Length;i++)if(bytes[i] is 0x28 or 0x6f)
+    {
+        MethodBase? call;try{call=method.Module.ResolveMethod(BitConverter.ToInt32(bytes,i+1));}catch(ArgumentException){continue;}
+        if(call is not MethodInfo generic||!generic.IsGenericMethod)continue;
+        if(generic.GetGenericArguments().Any(t=>t.IsClass&&t.Namespace=="Il2Cpp"))
+            throw new Exception("Four-plant startup still compiles a closed generic native plant proxy: "+generic);
+        if(generic.Name=="Register")registrations++;
+    }
+    if(registrations!=4)throw new Exception("Expected all four companion registrations, got "+registrations);
+    Console.WriteLine("PASS: four companion registrations retained; startup no longer closes generic methods over native plant proxies. No engine execution.");return;
+}
+if(args.Length>2&&args[2]=="--bamboo-startup")
+{
+    var registrar=assembly.GetType("PlantsPlus.Core.PlantRegister",true)!;
+    foreach(string name in new[]{"RegisterBambNut","RegisterBamboom"})
+    {
+        var method=registrar.GetMethod(name,BindingFlags.Static|BindingFlags.NonPublic)!;
+        var bytes=method.GetMethodBody()!.GetILAsByteArray()!;
+        for(int i=0;i+4<bytes.Length;i++)if(bytes[i] is 0x28 or 0x6f)
+        {
+            MethodBase? call;try{call=method.Module.ResolveMethod(BitConverter.ToInt32(bytes,i+1));}catch(ArgumentException){continue;}
+            if(call is MethodInfo generic&&generic.IsGenericMethod&&generic.GetGenericArguments().Any(t=>t.FullName=="Il2Cpp.Bamboo"))
+                throw new Exception(name+" still compiles the native Bamboo generic registration that crashed the real CLR");
+        }
+    }
+    Console.WriteLine("PASS: both Bamboo registrations avoid the crashing closed generic startup call. Native registration still requires engine verification.");return;
+}
+if(args.Length>2&&args[2]=="--mini-template")
+{
+    var work=assembly.GetType("PlantsPlus.Plants.MiniSquashWork",true)!;
+    foreach(string name in new[]{"Template","Initialize"})
+    {
+        var method=work.GetMethod(name,BindingFlags.Static|BindingFlags.NonPublic)!;
+        var il=method.GetMethodBody()!.GetILAsByteArray()!;
+        for(int i=0;i+4<il.Length;i++)if(il[i] is 0x28 or 0x6f)
+        {
+            MethodBase? call;try{call=method.Module.ResolveMethod(BitConverter.ToInt32(il,i+1));}catch(ArgumentException){continue;}
+            if(call is MethodInfo m&&m.Name=="GetComponent"&&m.IsGenericMethod)
+                throw new Exception(name+" still compiles generated generic native component lookup: "+m);
+        }
+    }
+    var native=AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(dirs[3],"Assembly-CSharp.dll"));
+    var pumpkin=native.GetType("Il2Cpp.SquashPumpkin",true)!;
+    if(pumpkin.GetProperty("squashPrefab_nuclear")?.PropertyType.FullName!="UnityEngine.GameObject")throw new Exception("Native nuclear prefab field changed");
+    var mini=native.GetType("Il2Cpp.LittleSquash",true)!;
+    foreach(var field in new[]{("theRow","System.Int32"),("theDamage","System.Int32"),("thePlantType","Il2Cpp.PlantType"),("board","Il2Cpp.Board"),("maxCrashCount","System.Int32")})
+        if(mini.GetProperty(field.Item1)?.PropertyType.FullName!=field.Item2)throw new Exception("Native mini field mismatch: "+field.Item1);
+    Console.WriteLine("PASS: reported template/initialization boundaries avoid generated generic component lookups; prefab and five native fields match installed metadata. No engine execution.");return;
+}
 if(args.Length>2 && args[2]=="--final-pea-recursion")
 {
     var recursionPlans=(IEnumerable)assembly.GetType("PlantsPlus.Core.MetadataPatchBootstrap",true)!
@@ -799,11 +993,11 @@ if (supportedFusion != null)
 Type? roofSupport = assembly.GetType("PlantsPlus.Core.NightRoofBounceSupport");
 if (roofSupport != null && roofSupport.GetMethod("IsFamily", BindingFlags.NonPublic | BindingFlags.Static) is MethodInfo family)
 {
-    int[] expected = { 6035, 6036, 6037, 6039, 6041 };
+    int[] expected = { 6035, 6036, 6037, 6039, 6041, 6058 };
     for (int id = -1; id <= 7000; id++)
         if ((bool)family.Invoke(null, new object[] { id })! != expected.Contains(id))
             throw new Exception("Unexpected Night Roof support policy for ID " + id);
-    Console.WriteLine("PASS: Night Roof support allowlist covers exactly Bounce and its four fusions.");
+    Console.WriteLine("PASS: Night Roof support allowlist covers exactly Bounce and its five fusions.");
 }
 if (args.Length > 2 && (args[2] == "--jit-fusion" || args[2] == "--jit-roof" || args[2] == "--jit-tachyon" || args[2] == "--jit-pair" || args[2]=="--jit-reworks" || args[2]=="--jit-iceberg" || args[2]=="--jit-startup" || args[2]=="--jit-mini" || args[2]=="--jit-zombillager" || args[2]=="--jit-reward" || args[2]=="--jit-final"))
 {
@@ -910,7 +1104,7 @@ if (args.Length > 2 && (args[2] == "--jit-fusion" || args[2] == "--jit-roof" || 
         var unityCore=AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(dirs[3],"UnityEngine.CoreModule.dll"));
         if(unityCore.GetType("UnityEngine.Object",true)!.GetField(cloneField,BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Static)==null)throw new Exception("Native clone metadata mismatch");
         System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(cloneBridge.GetMethod("Clone",BindingFlags.Static|BindingFlags.NonPublic)!.MethodHandle);
-        foreach(var type in new[]{work,assembly.GetType("PlantsPlus.Plants.MiniSquashRunner",true)!,assembly.GetType("PlantsPlus.Plants.MiniSpawnQueue",true)!})
+          foreach(var type in new[]{work,cloneBridge,assembly.GetType("PlantsPlus.Plants.MiniSquashRunner",true)!,assembly.GetType("PlantsPlus.Plants.MiniSpawnQueue",true)!})
             foreach(var method in type.GetMethods(BindingFlags.NonPublic|BindingFlags.Public|BindingFlags.Static|BindingFlags.Instance|BindingFlags.DeclaredOnly))
                 if(!method.ContainsGenericParameters)System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(method.MethodHandle);
         Console.WriteLine("PASS: attack only enqueues; primitive deferred spawn, relay and native clone bridge prepared with detour; no native calls or gameplay reproduction.");

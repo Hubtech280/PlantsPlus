@@ -92,7 +92,7 @@ namespace PlantsPlus.Core
             // MainMenu's own RectTransform is offset from the full-screen
             // canvas. This local correction places the logo in the sea gap
             // shown by the supplied 1920x1080 reference capture.
-            rect.anchoredPosition = new Vector2(-205f, -100f);
+            rect.anchoredPosition = new Vector2(-420f, -33f);
             rect.sizeDelta = new Vector2(180f, 142f);
             rect.localScale = Vector3.one;
             rect.localRotation = Quaternion.identity;
@@ -163,7 +163,7 @@ namespace PlantsPlus.Core
             if (graphic == null)
                 return;
 
-            logoTargetPosition = new Vector2(-205f, -100f);
+            logoTargetPosition = new Vector2(-420f, -33f);
             rect.anchoredPosition =
                 logoTargetPosition + new Vector2(0f, -18f);
             rect.localScale = Vector3.one * 0.82f;

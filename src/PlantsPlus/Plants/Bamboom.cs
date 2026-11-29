@@ -17,7 +17,7 @@ namespace PlantsPlus.Plants
 
         internal static bool IsOnBoard(Plant plant)
         {
-            var plants = Board.Instance?.boardEntity?.plantArray;
+            var plants = Board.Instance?.boardEntity?.plants;
             if (plant == null || plants == null || !plant.gameObject.activeInHierarchy) return false;
             for (int i = 0; i < plants.Count; i++)
                 if (plants[i] != null && plants[i].Pointer == plant.Pointer) return true;
@@ -33,7 +33,7 @@ namespace PlantsPlus.Plants
         {
             if (__instance == null || __instance.bulletFromZombie ||
                 __instance.fromType != PlantType.CherryBomb) return;
-            var plants = Board.Instance?.boardEntity?.plantArray;
+            var plants = Board.Instance?.boardEntity?.plants;
             if (plants == null) return;
             int column = Lawnf.GetColumnFromX(__instance.bombPosition.x);
             for (int i = 0; i < plants.Count; i++)

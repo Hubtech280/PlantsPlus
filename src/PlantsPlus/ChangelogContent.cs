@@ -9,7 +9,15 @@ namespace PlantsPlus.Core
             _ => "PvZ Fusion+ 更新"
         };
         private const string Header = "<align=center><size=135%><b>PvZ Fusion+ · 1.5.0</b></size></align>\n<align=center>PvZ Fusion 4.1</align>\n\n";
-        internal static string Text => Header + (LocalizationBridge.Current switch
+        private const string UpdateHeader = "<align=center><size=135%><b>PvZ Fusion+ · 1.5.1</b></size></align>\n<align=center>PvZ Fusion 4.2</align>\n\n";
+        private static string LatestUpdate => LocalizationBridge.Current switch
+        {
+            PlantsPlusLanguage.English => "<b>What’s new</b>\nPvZ Fusion+ now supports Fusion 4.2.\nPie Pad — Place a Pumpkin on a Lily Pad to grow more Pumpkins.\nSeablock = Sea-shroom + Bamblock. A Bamblock that can live on land or in water.",
+            PlantsPlusLanguage.French => "<b>Nouveautés</b>\nPvZ Fusion+ passe à Fusion 4.2.\nPie Pad — Posez une Citrouille sur un Nénuphar pour faire repousser des Citrouilles.\nBambou marin = Champi-marin + Bam’bou. Un Bam’bou qui se plante sur terre comme dans l’eau.",
+            _ => "<b>新内容</b>\nPvZ Fusion+ 现已支持融合版 4.2。\n南瓜派睡莲：在睡莲上种下南瓜，就能长出更多南瓜。\n海竹 = 海蘑菇 + 竹子。陆地和水中都可以种植。"
+        };
+
+        internal static string Text => UpdateHeader + LatestUpdate + "\n\n" + Header + (LocalizationBridge.Current switch
         {
             PlantsPlusLanguage.English => "<b>1. New features</b>\nConnect Chrono Fruits to fire more stars. Click one and pick a tile to summon a Shadow Fruit for 10 seconds, even on a tile that already has a plant.\n\n<b>2. New plants</b>\n\n<b>Cross</b>\n" +
                 Plant(AlmanacContent.TurnaboutShroom, "Hypno-shroom + Bounce-shroom", false) +

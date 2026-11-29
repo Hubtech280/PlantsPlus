@@ -232,7 +232,7 @@ namespace PlantsPlus.Core
         }
         // Retain Plant.Update and every unrelated IcePot-derived custom plant.
         // The native IcePot update otherwise consumes/replaces selected plants.
-        [HarmonyPatch(typeof(IcePot),"Update")]
+        [HarmonyPatch(typeof(IcePot),nameof(IcePot.Tick))]
         private static class IceCharges
         {
             [HarmonyPrefix]

@@ -23,15 +23,6 @@ namespace PlantsPlus.Core
             return LocalizationBridge.Select("夜间屋顶", "Night Roof", "Toit nocturne") + suffix;
         }
 
-        private static void EnsureProgressSlots()
-        {
-            var previous = GameAPP.survivalLevelCompleted;
-            if (previous == null || previous.Length > Endless) return;
-            var extended = new bool[Endless + 1];
-            for (int i = 0; i < previous.Length; i++) extended[i] = previous[i];
-            GameAPP.survivalLevelCompleted = extended;
-        }
-
         [HarmonyPostfix]
         [HarmonyPriority(Priority.Last)]
         [HarmonyPatch(typeof(Advanture_Btn), "Start")]
@@ -41,7 +32,6 @@ namespace PlantsPlus.Core
                 __instance.buttonNumber != (int)SurvivalLevel.RoofNormal) return;
             try
             {
-                EnsureProgressSlots();
                 Transform card = __instance.transform.parent;
                 Transform page = card.parent;
                 if (page == null || page.Find("PvZFusionPlus_NightRoofSurvival_101") != null) return;
@@ -175,7 +165,6 @@ namespace PlantsPlus.Core
         internal static int BeginNativeSetup()
         {
             if (!Active) return -1;
-            EnsureProgressSlots();
             int original = GameAPP.theBoardLevel;
             GameAPP.theBoardLevel = Native(original);
             return original;

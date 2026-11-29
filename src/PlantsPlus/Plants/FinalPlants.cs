@@ -1160,13 +1160,13 @@ namespace PlantsPlus.Plants
                     Board board = Board.Instance;
                     if (board == null ||
                         board.boardEntity == null ||
-                        board.boardEntity.plantArray == null)
+                        board.boardEntity.plants == null)
                     {
                         return;
                     }
 
                     Il2CppSystem.Collections.Generic.List<Plant> plants =
-                        board.boardEntity.plantArray;
+                        board.boardEntity.plants;
 
                     for (int index = 0; index < plants.Count; index++)
                     {

@@ -69,8 +69,7 @@ namespace PlantsPlus.Core
                     {
                         NightRoofSurvival.RefreshCaption(button);
                         // Do not keep the template's completed trophy active.
-                        var progress = GameAPP.survivalLevelCompleted;
-                        bool completed = progress != null && button.buttonNumber < progress.Length && progress[button.buttonNumber];
+                        bool completed = GameAPP.LevelCompletion?.IsCompleted(LevelType.Survival,button.buttonNumber)??false;
                         foreach (Transform child in rect.GetComponentsInChildren<Transform>(true))
                             if (child.name == "Trophy") child.gameObject.SetActive(completed);
                     }

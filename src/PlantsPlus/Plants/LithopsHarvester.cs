@@ -94,7 +94,7 @@ namespace PlantsPlus.Core
                 if(nativeSpikeController==null){UnityEngine.Object.Destroy(effect);return;}
                 animator.runtimeAnimatorController=nativeSpikeController;
             }
-            CreateParticle.SetLayer(effect,target.theZombieRow);
+            CustomizeLib.MelonLoader.ParticleBridge.SetLayer(effect,target.theZombieRow);
             effect.SetActive(true);
             animator.enabled=true;
             animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;

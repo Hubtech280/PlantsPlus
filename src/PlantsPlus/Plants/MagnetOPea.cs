@@ -1320,8 +1320,8 @@ namespace PlantsPlus.Plants
                     damage,
                     0
                 );
-                CreateParticle.SetParticle(
-                    (int)particleType,
+                CustomizeLib.MelonLoader.ParticleBridge.Spawn(
+                    particleType,
                     worldPosition,
                     bullet.theBulletRow,
                     true

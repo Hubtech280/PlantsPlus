@@ -1,3 +1,7 @@
+# PvZ Fusion+ 1.5.1
+
+PvZ Fusion 4.2, Pie Pad, and Seablock. See the [release notes](docs/RELEASE_1.5.1.md).
+
 # PvZ Fusion+ 1.5.0
 
 See the [1.5.0 release notes](docs/RELEASE_1.5.0.md) for new plants, gameplay changes, and installation instructions for Fusion 4.1.

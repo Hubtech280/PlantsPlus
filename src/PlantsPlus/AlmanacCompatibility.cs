@@ -47,6 +47,7 @@ namespace PlantsPlus.Core
             ((PlantType)SunnyBlock.ID, AlmanacContent.SunnyBlock),
             ((PlantType)LithopsHarvester.Lithops, AlmanacContent.SunnyLithops),
             ((PlantType)LithopsHarvester.Harvester, AlmanacContent.HarvesterShroom),
+            ((PlantType)Seablock.ID, AlmanacContent.Seablock),
             ((PlantType)PumblockSunbuster.Pumblock, AlmanacContent.Pumblock),
             ((PlantType)PumblockSunbuster.Sunbuster, AlmanacContent.Sunbuster),
             ((PlantType)TectonicNut.ID, AlmanacContent.TectonicNut),

@@ -1,6 +1,6 @@
-# Notice — PvZ Fusion+ 1.5.0
+# Notice — PvZ Fusion+ 1.5.1
 
-Fan-made content mod for Plants vs. Zombies Fusion 4.1, MelonLoader 0.7.3 and CustomizeLib.MelonLoader 4.1.0-ml.1.
+Fan-made content mod for Plants vs. Zombies Fusion 4.2, MelonLoader 0.7.3 and CustomizeLib.MelonLoader 4.2.0-ml.1.
 
 The base game, loader, CustomizeLib, generated game assemblies, local paths, user favorites and backups are not included in the release archive.
 

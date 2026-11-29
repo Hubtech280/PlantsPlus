@@ -1084,10 +1084,8 @@ namespace PlantsPlus.Plants
                             self.thePlantColumn,
                             self.thePlantRow,
                             false,
-                            false,
                             new Vector2(position.x, position.y),
                             damage,
-                            0,
                             null,
                             true,
                             (PlantType)WitchfirePumpkinID
@@ -1253,10 +1251,8 @@ namespace PlantsPlus.Plants
                         targetColumn,
                         row,
                         false,
-                        false,
                         targetPosition,
                         damage,
-                        0,
                         null,
                         true,
                         (PlantType)WitchfirePumpkinID
@@ -1474,8 +1470,8 @@ namespace PlantsPlus.Plants
         {
             try
             {
-                CreateParticle.SetParticle(
-                    (int)particleType,
+                CustomizeLib.MelonLoader.ParticleBridge.Spawn(
+                    particleType,
                     self.transform.position,
                     self.thePlantRow,
                     true

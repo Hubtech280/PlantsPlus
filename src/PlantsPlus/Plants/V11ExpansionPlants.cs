@@ -1979,10 +1979,8 @@ namespace PlantsPlus.Core
                         state.Column,
                         state.Row,
                         false,
-                        false,
                         state.Position,
                         Plants.Doomtronion.DoomExplosionDamage,
-                        0,
                         null,
                         true,
                         (PlantType)Plants.Doomtronion.DoomtronionID

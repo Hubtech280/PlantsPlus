@@ -16,6 +16,37 @@ internal static class Program
 {
     static int Main()
     {
+        LocalizationBridge.Current=PlantsPlusLanguage.English;
+        foreach(var name in new[]{"CharmPult","SunsetOrchid","PayMeNot","SunnyBlock","SunnyLithops","HarvesterShroom","Pumblock","Sunbuster","TectonicNut"})
+            if(typeof(AlmanacContent).GetField(name)==null)throw new Exception(name+": missing Almanac entry");
+        foreach(var (name,recipe,effect) in new[]{("EntranceNut","Hypno-shroom + Tall-nut","seven"),("GraveCasher","Marigold + Grave Buster","3000")})
+        {
+            var field=typeof(AlmanacContent).GetField(name)??throw new Exception(name+": entry missing");
+            var entry=(AlmanacEntry)field.GetValue(null)!;
+            if(!entry.Cost.Contains(recipe)||!entry.Info.Contains(effect,StringComparison.OrdinalIgnoreCase))
+                throw new Exception(name+": public recipe or main effect missing");
+            if(name=="EntranceNut"&&Regex.IsMatch(entry.Info+entry.Cost+entry.Introduce,@"fertilizer|seed packet",RegexOptions.IgnoreCase))
+                throw new Exception("Entrance-nut alternate recipes must stay hidden");
+        }
+        var cannonField=typeof(AlmanacContent).GetField("HypnoCannon");
+        if(cannonField==null)throw new Exception("Hypno Cannon Almanac missing");
+        var cannon=(AlmanacEntry)cannonField.GetValue(null)!;
+        string cannonText=Regex.Replace(cannon.Info,"<[^>]+>","");
+        if(!Regex.IsMatch(cannonText,@"Damage:\s*1800\b")||!cannonText.Contains("75%")||!cannonText.Contains("before")||!cannonText.Contains("remaining")||!cannonText.Contains("normal Cob Cannon"))throw new Exception("Hypno Cannon must explain hypnosis before damage to remaining enemies, plus stats and bite conversion");
+        if(cannonText.Length>700||Regex.IsMatch(cannonText,@"\b(native|rounds|halves|surviv\w*)\b",RegexOptions.IgnoreCase))throw new Exception("Hypno Cannon Almanac must be a concise player description, not implementation notes or survivor-only hypnosis");
+        var enhanceField=typeof(AlmanacContent).GetField("EnhanceShroom");
+        if(enhanceField==null)throw new Exception("Enhance-shroom: bite/heal/50% DR Almanac entry missing");
+        var enhance=(AlmanacEntry)enhanceField.GetValue(null)!;
+        if(!enhance.Info.Contains("50%") || !enhance.Info.Contains("Hypno-shroom"))
+            throw new Exception("Enhance-shroom: 50% DR and replacement must be explained");
+        foreach(string fruit in new[]{"ChronoFruit","ShadowFruit"})
+        {
+            var field=typeof(AlmanacContent).GetField(fruit);
+            if(field==null)throw new Exception(fruit+": separate Almanac entry missing");
+            var entry=(AlmanacEntry)field.GetValue(null)!;
+            string plain=Regex.Replace(entry.Info,"<[^>]+>","");
+            if(!Regex.IsMatch(plain,@"Damage:\s*40\b"))throw new Exception(fruit+": base damage must be visible in Almanac stats");
+        }
         int count = 0;
         var approvedNames = new System.Collections.Generic.Dictionary<string, string>
         {
@@ -66,11 +97,11 @@ internal static class Program
                 if (opens != closes) throw new Exception(field.Name + ": unbalanced colours");
             }
         }
-        if (count != 56) throw new Exception("Expected 56 entries, got " + count);
+        if (count != 73) throw new Exception("Expected 73 entries, got " + count);
         foreach (string fieldName in approvedNames.Keys)
             if (typeof(AlmanacContent).GetField(fieldName) == null)
                 throw new Exception("Unknown approved-name field: " + fieldName);
-        Console.WriteLine("PASS: 56 entries x 3 languages; checked fields, language leaks, colour tags, flavor text safety ceiling and " + approvedNames.Count + " expected names.");
+        Console.WriteLine("PASS: " + count + " entries x 3 languages; checked fields, language leaks, colour tags, flavor text safety ceiling and " + approvedNames.Count + " expected names.");
         return 0;
     }
 }
