@@ -48,6 +48,9 @@ Run BUILD_RELEASE.bat with the game directory as its argument, or run tools/buil
 
 [Report a bug](https://github.com/Hubtech280/PlantsPlus/issues) with game, library and mod versions, reproduction steps and the full MelonLoader/Latest.log. Review personal paths before posting logs publicly.
 
-Mod creator and concepts: **Auro**. Plant/fusion artwork: **Red Reel, Retrosphere, Aris and Roshade**. Original CustomizeLib: **Infinite75**; MelonLoader port: **Hubtech280**.
+Mod creator and concepts: **Hubtech280/Aurora**. 
+Plant/fusion artwork: **Red Reel, Retrosphere, Aris, Roshade, scribbles lol, MF Dawgness & Firepeazz**.
+Original CustomizeLib: **Infinite75**; 
+MelonLoader port: **Hubtech280/Aurora**.
 
 See [release notes](GITHUB_RELEASE_NOTES.md), [changelog](CHANGELOG.md) and [notice](NOTICE.md). Unofficial fan mod, not affiliated with EA, PopCap or the PvZ Fusion developers.
