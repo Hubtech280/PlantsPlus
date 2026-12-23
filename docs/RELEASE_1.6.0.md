@@ -35,24 +35,22 @@ For **PvZ Fusion 4.2**. The Doom Update introduces 19 new plants and a festive m
 
 ## Other additions
 
-- **Electro Pad:** place Electronion on a Lily Pad to convert it into the corresponding plant generator. This bonus pad uses the existing Lily Pad system.
-- **Christmas Main Menu:** a new winter landscape, snowy gravestone, aurora, festive mascot, decorations and adapted shadows. The native menu interactions and entrance animations are preserved.
+- Electro Pad — Place Electronion on a Lily Pad to create an Electro Pad that generates Electronions.
+- Christmas Main Menu — Celebrate Christmas with a new snowy main menu featuring northern lights and festive decorations!
 
 ## Changes and fixes
 
-- Reworked Moon Bloom's lunar lighting using the game's native visual effects.
-- Improved fusion, attack, projectile, damage and animation behavior for the new plants.
-- Fixed custom plant stat registration when game resources are loaded again, and improved custom menu texture persistence after dimension travel.
-- Fixed Lily Pad conversion crashes and improved Electro Pad's appearance.
-- Improved Almanac entries, previews, category ordering and sandbox integration.
+- Fixed errors that could occur when returning from the Parallel Universe, including missing custom plants in the Sandbox.
+- Improved the Almanac, plant previews, category ordering and Sandbox.
+- Improved Sea Sharpshooter’s growth animations and Sea Ballista’s deployment animation.
+- Portal Hearts are only consumed when a Chrono Fruit fusion succeeds.
+- Purchased fusion recipes are retained when a save profile is renamed.
 
 ## Installation
 
 Requires **PvZ Fusion 4.2**, **MelonLoader 0.7.3**, and **[CustomizeLib.MelonLoader 4.2.0-ml.1](https://github.com/Hubtech280/CustomizeLib.Melonloader/releases/tag/v4.2.0-ml.1)**.
 
-Close the game. Remove older copies of PlantsPlus.dll/PvZFusionPlus.dll from Mods and extract the installable ZIP beside the game executable. Keep your saved data and favorites. Start the game and check for `PvZ Fusion+ 1.6.0 loaded!` in the log. The source-code ZIP is not the installable mod.
-
-The in-game changelog is available in English, French and Chinese. If you encounter a bug, please include your versions, reproduction steps and MelonLoader's Latest.log when reporting it.
+Close the game, remove older Fusion+ DLLs from the Mods folder, and extract the installable ZIP beside the game executable. Keep your saves and favorites.
 
 Merry Christmas! 🎄
 
@@ -95,23 +93,79 @@ Pour **PvZ Fusion 4.2**. The Doom Update apporte 19 nouvelles plantes et un menu
 
 ## Autres ajouts
 
-- **Electro Pad :** plantez Electronion sur un Nénuphar pour le convertir en générateur correspondant. Cette variante bonus utilise le système natif des Nénuphars.
-- **Christmas Main Menu :** nouveau paysage hivernal, tombe enneigée, aurore, mascotte festive, décorations et ombres adaptées. Les interactions et animations d'entrée natives sont conservées.
+- Electro Pad — Plantez Electronion sur un Nénuphar pour créer un Electro Pad qui produit des Electronion.
+- Menu principal de Noël — Fêtez Noël avec un nouveau menu enneigé, des aurores boréales et des décorations festives !
 
 ## Corrections et améliorations
 
-- Nouveau halo lunaire de Moon Bloom utilisant les effets visuels natifs.
-- Amélioration du comportement des fusions, attaques, projectiles, dégâts et animations des nouvelles plantes.
-- Correction des statistiques de plantes custom enregistrées en double lors du rechargement, et meilleure persistance des textures du menu au retour de la dimension parallèle.
-- Correction de crashs lors de la conversion de Nénuphars et amélioration visuelle d'Electro Pad.
-- Amélioration des fiches de l'Almanach, des aperçus, de l'ordre des catégories et de l'intégration au Sandbox.
+- Correction d'erreurs au retour de la dimension parallèle, notamment de plantes manquantes dans le Sandbox.
+- Amélioration de l'Almanach, des aperçus des plantes, de l'ordre des catégories et du Sandbox.
+- Amélioration des animations de croissance de Sea Sharpshooter et de déploiement de Sea Ballista.
+- Les cœurs de portail ne sont consommés que si la fusion de Chrono Fruit réussit.
+- Les recettes de fusion achetées sont conservées lorsque le profil de sauvegarde est renommé.
 
 ## Installation
 
 PvZ Fusion **4.2**, **MelonLoader 0.7.3** et **[CustomizeLib.MelonLoader 4.2.0-ml.1](https://github.com/Hubtech280/CustomizeLib.Melonloader/releases/tag/v4.2.0-ml.1)** sont nécessaires.
 
-Fermez le jeu, retirez les anciennes copies de PlantsPlus.dll/PvZFusionPlus.dll dans Mods, puis extrayez le ZIP installable à côté de l'exécutable. Conservez vos sauvegardes et favoris. Le log doit afficher `PvZ Fusion+ 1.6.0 loaded!`. Le ZIP du code source n'est pas le mod à installer.
-
-Le changelog en jeu est disponible en anglais, français et chinois.
+Fermez le jeu, retirez les anciennes DLL de Fusion+ du dossier Mods, puis extrayez le ZIP installable à côté de l'exécutable. Conservez vos sauvegardes et vos favoris.
 
 Joyeux Noël ! 🎄
+
+---
+
+# 中文 — PvZ Fusion+ v1.6.0
+
+适用于 **植物大战僵尸融合版 4.2**。毁灭更新带来了19种新植物和全新的圣诞节主菜单！
+
+## 新植物与融合
+
+### 白卡
+- 月华花
+
+### 基础融合
+- 毁灭墓碑吞噬者 = 毁灭菇 + 墓碑吞噬者
+
+### 交叉融合
+- 锯花窝瓜 = 窝瓜 + 锯花
+- 冰雪坚果 = 寒冰莲花 + 坚果
+- 毁灭云杉弓手 = 毁灭菇 + 云杉弓手
+- 爆破锯花 = 锯花 + 樱桃炸弹
+- 寒冰芦荟 = 水滴芦荟 + 寒冰菇
+- 豌豆盾盾菇 = 盾盾菇 + 豌豆射手
+- 坩埚菇 = 毁灭菇 + 刃刃菇
+- 堡垒菇 = 盾盾菇 + 毁灭菇
+- 豌豆刃刃菇 = 刃刃菇 + 豌豆射手
+- 毁灭冬笋路障 = 毁灭菇 + 冬笋路障
+- 毁灭生石花 = 生石花 + 毁灭菇
+
+### 双重融合
+- 溴菇 = 毁灭菇 + 毁灭菇
+- 双重玉米投手 = 玉米投手 + 玉米投手
+
+### 奥德赛融合
+- 豪华西瓜榴弹炮 = 西瓜榴弹炮 + 金寒冰菇
+- 樱桃磁力树桩 = 火爆树桩 + 樱桃磁力菇
+- 六线磁力菇 = 三线磁力菇 + 三线磁力菇
+- 毁灭无人机 = 樱桃炸弹 + 毁灭三叶草
+
+## 其他新增内容
+
+- 雷葱睡莲：在睡莲上种植雷葱，即可获得能生成雷葱的雷葱睡莲。
+- 圣诞节主菜单：全新的雪景、极光和节日装饰，一起庆祝圣诞节！
+
+## 修复与改进
+
+- 修复从平行时空返回后可能出现的错误，包括沙盒中部分自定义植物消失的问题。
+- 改进图鉴、植物预览、分类顺序和沙盒。
+- 改进海洋神射手的成长动画和海上弩炮的展开动画。
+- 时空果融合成功后才消耗传送门之心。
+- 重命名存档后，已购买的融合配方仍会保留。
+
+## 安装
+
+需要 **融合版 4.2**、**MelonLoader 0.7.3** 和 **[CustomizeLib.MelonLoader 4.2.0-ml.1](https://github.com/Hubtech280/CustomizeLib.Melonloader/releases/tag/v4.2.0-ml.1)**。
+
+关闭游戏，移除 Mods 文件夹中旧版 Fusion+ DLL，将安装用 ZIP 解压到游戏根目录。请保留存档和收藏。
+
+圣诞快乐！🎄

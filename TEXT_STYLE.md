@@ -43,3 +43,7 @@ Le narrateur peut décrire une habitude, laisser parler la plante ou révéler u
 tools/TextAudit charge uniquement les classes de texte, sans Unity ni lancement du jeu. Il vérifie les 40 fiches dans les trois langues, les champs vides, certains restes anglais et les balises de couleur.
 
 Ce contrôle ne juge pas l'humour et ne prouve ni le rendu dans la police du jeu ni le comportement des plantes. La relecture et la validation visuelle restent nécessaires.
+
+## Changelogs publics
+
+Le point de comparaison est toujours la dernière version publique, jamais les versions de travail intermédiaires. Décrire ce que les joueurs découvrent, ce qui change pour eux et les problèmes des versions publiques réellement corrigés. Ne pas présenter les corrections internes d'un nouveau contenu comme des correctifs publics. Écarter les détails d'implémentation et garder les recettes, noms et catégories cohérents dans toutes les langues et sur tous les supports.

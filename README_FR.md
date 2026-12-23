@@ -22,7 +22,7 @@ Le ZIP du code source n'est pas le mod à installer. Le jeu, MelonLoader et Cust
 
 - 19 nouvelles plantes et fusions, dont Moon Bloom, Maize-pult, Delux Mortar, Hex-Magnet et Eradicator Drone.
 - Menu principal de Noël et variante bonus Electro Pad.
-- Corrections du rechargement de ressources et de la persistance du menu.
+- Corrections d’erreurs au retour de la dimension parallèle et améliorations de l’Almanach et du Sandbox.
 - Liste complète et recettes : [notes de release](docs/RELEASE_1.6.0.md).
 
 ## Contenu des mises à jour précédentes

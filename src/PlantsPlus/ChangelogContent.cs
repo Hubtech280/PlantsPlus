@@ -69,16 +69,16 @@ namespace PlantsPlus.Core
             V16Plant(AlmanacContent.CherrytronWood) +
             V16Plant(AlmanacContent.HexMagnet) +
             V16Plant(AlmanacContent.EradictorDrone) +
-            V16Heading("其他", "Other additions", "Autres ajouts") +
+            V16Heading("其他新增内容", "Other additions", "Autres ajouts") +
             LocalizationBridge.Select(
-                "雷葱睡莲：在睡莲上种植雷葱，即可转换为生成雷葱的变体。\n圣诞节主菜单：新背景、雪地、墓碑、阴影与原版按钮动画。\n",
-                "Electro Pad: place an Electronion on a Lily Pad to convert it into its corresponding generator variant.\nChristmas main menu: new scenery, snowfall artwork, gravestone and shadows with native menu animations.\n",
-                "Electro Pad : plantez un Electronion sur un Nénuphar pour le convertir en générateur correspondant.\nMenu principal de Noël : nouveau décor, neige, tombe et ombres avec les animations natives.\n") +
+                "雷葱睡莲：在睡莲上种植雷葱，即可获得能生成雷葱的雷葱睡莲。\n圣诞节主菜单：全新的雪景、极光和节日装饰，一起庆祝圣诞节！\n",
+                "Electro Pad — Place Electronion on a Lily Pad to create an Electro Pad that generates Electronions.\nChristmas Main Menu — Celebrate Christmas with a new snowy main menu featuring northern lights and festive decorations!\n",
+                "Electro Pad — Plantez Electronion sur un Nénuphar pour créer un Electro Pad qui produit des Electronion.\nMenu principal de Noël — Fêtez Noël avec un nouveau menu enneigé, des aurores boréales et des décorations festives !\n") +
             V16Heading("修复与改进", "Fixes and improvements", "Corrections et améliorations") +
             LocalizationBridge.Select(
-                "修复重新加载资源时自定义植物重复注册的问题，并改进主菜单返回时的纹理保留。修复部分融合、弹射物、动画和荷叶转换问题。\n",
-                "Fixed duplicate custom-plant stat registration when resources reload and improved menu texture persistence after dimension travel. Fixed several fusion, projectile, animation and Lily Pad conversion issues.\n",
-                "Correction des statistiques de plantes custom en double au rechargement des ressources, et de la persistance des textures du menu au retour de la dimension parallèle. Corrections de fusions, projectiles, animations et conversions de Nénuphars.\n");
+                "修复从平行时空返回后可能出现的错误，包括沙盒中部分自定义植物消失的问题。\n改进图鉴、植物预览、分类顺序和沙盒。\n改进海洋神射手的成长动画和海上弩炮的展开动画。\n时空果融合成功后才消耗传送门之心。\n重命名存档后，已购买的融合配方仍会保留。\n",
+                "Fixed errors that could occur when returning from the Parallel Universe, including missing custom plants in the Sandbox.\nImproved the Almanac, plant previews, category ordering and Sandbox.\nImproved Sea Sharpshooter’s growth animations and Sea Ballista’s deployment animation.\nPortal Hearts are only consumed when a Chrono Fruit fusion succeeds.\nPurchased fusion recipes are retained when a save profile is renamed.\n",
+                "Correction d'erreurs au retour de la dimension parallèle, notamment de plantes manquantes dans le Sandbox.\nAmélioration de l'Almanach, des aperçus des plantes, de l'ordre des catégories et du Sandbox.\nAmélioration des animations de croissance de Sea Sharpshooter et de déploiement de Sea Ballista.\nLes cœurs de portail ne sont consommés que si la fusion de Chrono Fruit réussit.\nLes recettes de fusion achetées sont conservées lorsque le profil de sauvegarde est renommé.\n");
 
         internal static string Text => V16Header + V16Update + "\n\n" + UpdateHeader + LatestUpdate + "\n\n" + Header + (LocalizationBridge.Current switch
         {

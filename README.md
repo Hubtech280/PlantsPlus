@@ -22,7 +22,7 @@ The source-code ZIP is not the installable mod. The game, loader and CustomizeLi
 
 - 19 new plants and fusions, including Moon Bloom, Maize-pult, Delux Mortar, Hex-Magnet and Eradicator Drone.
 - Christmas main menu and Electro Pad bonus variant.
-- Resource reload and menu persistence fixes.
+- Fixes for errors when returning from the Parallel Universe, and improvements to the Almanac and Sandbox.
 - Full list and recipes: [release notes](docs/RELEASE_1.6.0.md).
 
 ## Content from previous updates

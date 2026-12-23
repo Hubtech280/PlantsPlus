@@ -4,6 +4,7 @@
   "loader": "MelonLoader 0.7.3",
   "customize_lib": "4.2.0-ml.1",
   "binary": "Mods/PvZFusionPlus.dll",
-  "binary_size": 224998912,
-  "binary_sha256": "869c156660fc58ccff5ac64c9386dfbb12a5c37161a9d8fd6507ac7ba415ddd4"
+  "binary_size": 224999936,
+  "binary_sha256": "d4bed5140ce5d586e8f243fda3c2557bec87e4a8aea8b18cdc911f5824c0310e",
+  "revision": "changelog-only"
 }

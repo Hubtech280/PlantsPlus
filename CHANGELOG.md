@@ -1,6 +1,6 @@
 # PvZ Fusion+ 1.6.0 — The Doom Update
 
-19 new plants, Christmas Main Menu, Electro Pad and resource reload fixes. See the [complete release notes](docs/RELEASE_1.6.0.md).
+19 new plants, a Christmas main menu, Electro Pad, and fixes for errors when returning from the Parallel Universe. See the [complete release notes](docs/RELEASE_1.6.0.md).
 
 # PvZ Fusion+ 1.5.1
 
