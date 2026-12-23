@@ -265,7 +265,8 @@ namespace PlantsPlus.Plants
         private float growthElapsed;
         private int growthStage = 1;
         private Transform? visualRoot;
-        private Vector3 normalVisualScale = Vector3.one;
+        private Vector3 animatedBodyScale = Vector3.one;
+        private bool growthScaleApplied;
         private float displayedScale = StageOneScale;
         private bool initialized;
 
@@ -311,10 +312,7 @@ namespace PlantsPlus.Plants
                 return;
             }
 
-            normalVisualScale = visualRoot.localScale;
-            displayedScale = StageOneScale;
-            visualRoot.localScale =
-                normalVisualScale * StageOneScale;
+            ApplyGrowthScale();
             initialized = true;
 
             Plugin.Logger.LogInfo(
@@ -329,6 +327,7 @@ namespace PlantsPlus.Plants
             if (!initialized)
                 return;
 
+            RestoreAnimatedScale();
             growthElapsed += Time.deltaTime;
 
             int nextStage = growthElapsed >= GrowthStageDuration * 2f
@@ -354,9 +353,9 @@ namespace PlantsPlus.Plants
             if (!initialized || visualRoot == null)
                 return;
 
-            // Animator evaluates after Update and writes the animated body's
-            // transform back to its clip value. Apply growth in LateUpdate so
-            // the three visual stages remain visible without custom clips.
+            // Use this frame's evaluated scale, rather than flattening the
+            // authored idle and recoil squash. Update restores our prior
+            // output, so culling or a missing curve cannot compound growth.
             float targetScale = growthStage >= 3
                 ? StageThreeScale
                 : growthStage == 2
@@ -367,8 +366,28 @@ namespace PlantsPlus.Plants
                 targetScale,
                 Time.deltaTime * ScaleTransitionSpeed
             );
-            visualRoot.localScale = normalVisualScale * displayedScale;
+            ApplyGrowthScale();
         }
+
+        private void ApplyGrowthScale()
+        {
+            if (visualRoot == null || growthScaleApplied)
+                return;
+            animatedBodyScale = visualRoot.localScale;
+            visualRoot.localScale = animatedBodyScale * displayedScale;
+            growthScaleApplied = true;
+        }
+
+        private void RestoreAnimatedScale()
+        {
+            if (!growthScaleApplied)
+                return;
+            growthScaleApplied = false;
+            if (visualRoot != null)
+                visualRoot.localScale = animatedBodyScale;
+        }
+
+        public void OnDisable() => RestoreAnimatedScale();
 
         private static Transform? FindChild(Transform root, string name)
         {

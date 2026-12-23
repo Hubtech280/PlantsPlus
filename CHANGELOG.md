@@ -1,3 +1,7 @@
+# PvZ Fusion+ 1.6.0 — The Doom Update
+
+19 new plants, Christmas Main Menu, Electro Pad and resource reload fixes. See the [complete release notes](docs/RELEASE_1.6.0.md).
+
 # PvZ Fusion+ 1.5.1
 
 PvZ Fusion 4.2, Pie Pad, and Seablock. See the [release notes](docs/RELEASE_1.5.1.md).

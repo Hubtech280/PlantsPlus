@@ -2,7 +2,7 @@ using System;
 
 namespace PlantsPlus.Core
 {
-    internal enum MoonLightKind { None, Moon, Blood }
+    internal enum MoonLightKind { None, Moon, Blood, Summoned }
 
     // Managed boundary: never instantiate the native Lunar gameplay controller.
     internal sealed class NightRoofLightState<T> : IDisposable where T : class

@@ -13,7 +13,7 @@ namespace PlantsPlus.Core
     public sealed class NightRoofMoon : MonoBehaviour
     {
         private const float MoonArrival = 600f;
-        private const float MoonLifetime = 420f;
+        internal const float MoonLifetime = 420f;
         private const float DayPlantMultiplier = 0.75f;
         private const float BloodMoonMultiplier = 1.5f;
 
@@ -37,6 +37,7 @@ namespace PlantsPlus.Core
         private float elapsed;
         private float nextStatScan;
         private bool moonArrived;
+        private float summonedUntil;
         private bool bloodMoon;
         private bool moonVisible;
         private bool nativeMusicPaused;
@@ -193,8 +194,25 @@ namespace PlantsPlus.Core
             }
 
             moonLight ??= new NightRoofMoonLight(board);
-            moonLight.SetState(elapsed, bloodMoon);
+            UpdateMoonLight();
             UpdateMusic();
+        }
+
+        internal void CallFromPlant()
+        {
+            if (board == null || Board.Instance != board) return;
+            HealAllPlants();
+            summonedUntil = elapsed + MoonLifetime;
+            UpdateMoonLight();
+        }
+
+        private void UpdateMoonLight()
+        {
+            if (board == null) return;
+            moonLight ??= new NightRoofMoonLight(board);
+            var natural = NightRoofLightState<GameObject>.Resolve(elapsed, bloodMoon);
+            moonLight.SetState(natural == MoonLightKind.None && elapsed < summonedUntil
+                ? MoonLightKind.Summoned : natural);
         }
 
         private static void SyncAudioPause(AudioSource? source, bool suspend,
@@ -291,7 +309,7 @@ namespace PlantsPlus.Core
             return !BorealSystem.IsNightPlant(type);
         }
 
-        private static void HealAllPlants()
+        internal static void HealAllPlants()
         {
             var plants = Lawnf.GetAllPlants();
             if (plants == null)

@@ -1002,7 +1002,7 @@ namespace PlantsPlus.Core
                         "[Doomtronion] Electric target arc created" +
                         " | Prefab = " + template.name +
                         " | Renderer = " + line.name +
-                        " | Duration = " + duration + "s"
+                        " | Bookkeeping window = " + duration + "s"
                     );
                 }
             }
@@ -1067,13 +1067,7 @@ namespace PlantsPlus.Core
             {
                 // Witchfire Pumpkin represents its Irritated/Irradiation
                 // status with Ember. Poison and Radiation are separate.
-                EffectManager.SetEffect(
-                    target,
-                    EffectType.Ember,
-                    Plants.Doomtronion.IrradiationDuration,
-                    1f
-                );
-                return true;
+                return EffectManager.SetEffect(target, EffectType.Ember);
             }
             catch (Exception exception)
             {
@@ -1234,7 +1228,7 @@ namespace PlantsPlus.Core
                             "[Doomtronion] Irradiation applied" +
                             " | Behaviour = Witchfire Pumpkin Irradiation" +
                             " | EffectType = Ember" +
-                            " | Duration = " +
+                            " | Bookkeeping window = " +
                             Plants.Doomtronion.IrradiationDuration + "s" +
                             " | Applied = " + irradiationApplied +
                             " | Radiation = false"
@@ -1878,7 +1872,7 @@ namespace PlantsPlus.Core
                     "[Doomtronion] Irradiation applied immediately" +
                     " | Connected damage cannot skip effect" +
                     " | EffectType = Ember" +
-                    " | Duration = " +
+                    " | Bookkeeping window = " +
                     Plants.Doomtronion.IrradiationDuration + "s" +
                     " | Applied = " + irradiationApplied
                 );

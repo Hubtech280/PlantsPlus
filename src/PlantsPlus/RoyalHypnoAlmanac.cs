@@ -11,7 +11,7 @@ namespace PlantsPlus.Core
             2=>"Plante d'or. Donner 5 000 pièces avec l'outil pièces invoque un zombie Purgatory aléatoire hypnotisé.",
             _=>"Gold plant. Give 5000 coins with the money tool to summon a random hypnotized Purgatory zombie."
         };
-        private static string Suffix(int language)=>"\n<color=black>•</color> <color=#8B0000>"+Ability(language)+"</color>";
+        private static string Suffix(int language)=>"\n<color=black>-</color> <color=#8B0000>"+Ability(language)+"</color>";
         internal static string Info(int id,string original,int language)
         {
             if(id!=900)return original;

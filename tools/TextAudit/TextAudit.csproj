@@ -12,5 +12,8 @@
     <Compile Include="../../src/PlantsPlus/FrenchAlmanacComplete.cs" Link="French.cs" />
     <Compile Include="../../src/PlantsPlus/AlmanacVoice.cs" Link="Voice.cs" />
     <Compile Include="../../src/PlantsPlus/PlantFlavorText.cs" Link="Flavor.cs" />
+      <Compile Include="../../src/PlantsPlus/Plants/DoomFusionRules.cs" Link="DoomFusionRules.cs" />
+    <Compile Include="../../src/PlantsPlus/Plants/DoomSharpshooterRules.cs" Link="DoomSharpshooterRules.cs" />
+    <Compile Include="../../src/PlantsPlus/ChangelogContent.cs" Link="ChangelogContent.cs" />
   </ItemGroup>
 </Project>

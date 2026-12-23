@@ -1,7 +1,6 @@
 using System;
 using System.IO;
-using System.Security.Cryptography;
-using System.Text;
+using System.Text.Json;
 using HarmonyLib;
 using Il2Cpp;
 using UnityEngine;
@@ -11,8 +10,6 @@ namespace PlantsPlus.Core.Shop
 {
     internal static class RecipeShop
     {
-        private static string? profile;
-        private static RecipePurchaseJournal? journal;
         private static float lastNotice=-10;
         internal static void RegisterLocks()
         {
@@ -23,30 +20,42 @@ namespace PlantsPlus.Core.Shop
             }
         }
         private static void LockedNotice()=>Notice(LocalizationBridge.Select("请先在戴夫商店购买此融合配方。","Buy this fusion recipe in Dave’s shop first.","Achète d’abord cette recette dans la boutique de Dave."));
-        private static RecipePurchaseJournal Store()
+        private static RecipePurchaseJournal Store(SaveInfo save)
         {
-            var save=SaveInfo.Instance??throw new InvalidOperationException("Native save unavailable");
-            string current=save.FilePath;
-            if(string.IsNullOrWhiteSpace(current))throw new InvalidOperationException("No active save");
-            if(profile!=current || journal==null)
-            {
-                string key=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Path.GetFullPath(current))));
-                var next=new RecipePurchaseJournal(Path.Combine(SaveInfo.GetDataPath(),"PlantsPlusShop",key+".json"));
-                if(!next.Recover(GameAPP.theMoneyCount))throw new IOException("Ambiguous pending purchase; no coins changed");
-                journal=next;profile=current;
-            }
+            string path=save.FilePath;
+            if(string.IsNullOrWhiteSpace(path))throw new InvalidOperationException("No active save");
+            var journal=RecipePurchaseJournal.OpenProfile(path,SaveInfo.GetDataPath());
+            if(journal.HasPending && (ReadSavedWallet(path) is not long value || !journal.Recover(value)))
+                throw new IOException("Ambiguous pending purchase; no coins changed");
             return journal;
         }
+
+        private static long? ReadSavedWallet(string path)
+        {
+            try
+            {
+                using var data=JsonDocument.Parse(File.ReadAllText(path));
+                return data.RootElement.TryGetProperty("theMoneyCount",out var coins) && coins.TryGetInt64(out long value)
+                    ? value : null;
+            }
+            catch(IOException) { return null; }
+            catch(UnauthorizedAccessException) { return null; }
+            catch(JsonException) { return null; }
+        }
+
         internal static bool Owns(int id)
         {
             if(!FinalPeas.IsPea(id))return true;
-            try{return Store().Owns(id);}catch(Exception e){Plugin.Logger.LogWarning("[Recipe Shop] "+e.Message);return false;}
+            try{return Store(SaveInfo.Instance??throw new InvalidOperationException("Native save unavailable")).Owns(id);}catch(Exception e){Plugin.Logger.LogWarning("[Recipe Shop] "+e.Message);return false;}
         }
         internal static string Buy(int id)
         {
             try
             {
-                string result=Store().Buy(id,()=>GameAPP.theMoneyCount,value=>GameAPP.theMoneyCount=value,()=>SaveInfo.Instance.SavePlayerData());
+                var save=SaveInfo.Instance??throw new InvalidOperationException("Native save unavailable");
+                string path=save.FilePath;
+                string result=Store(save).Buy(id,()=>GameAPP.theMoneyCount,value=>GameAPP.theMoneyCount=value,
+                    ()=>save.SavePlayerData(),()=>ReadSavedWallet(path));
                 if(result=="Insufficient")Notice(LocalizationBridge.Select("金币不足。","Not enough coins.","Pas assez de pièces."));
                 else if(result=="Failed")Notice(LocalizationBridge.Select("购买未完成。","Purchase could not be completed.","L’achat n’a pas pu être effectué."));
                 return result;

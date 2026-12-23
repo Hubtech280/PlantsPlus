@@ -20,7 +20,7 @@ namespace PlantsPlus.Plants
         public void Update()
         {
             if(plant==null||plant.dying||Board.Instance==null||GameAPP.theGameStatus!=GameStatus.InGame)return;
-            if((int)plant.thePlantType==PayMeNot.ID)return;
+            if((int)plant.thePlantType==PayMeNot.ID || plant.anim==null || !plant.Active)return;
             if(!spinning&&animationLeft>0&&(animationLeft-=Time.deltaTime)<=0&&plant.anim!=null)
                 plant.anim.Play("Base Layer.idle",0,0);
             cooldown-=Time.deltaTime;
@@ -33,6 +33,12 @@ namespace PlantsPlus.Plants
         {
             if(plant==null||(int)plant.thePlantType!=PayMeNot.ID||plant.dying||Board.Instance==null||
                 GameAPP.theGameStatus!=GameStatus.InGame||!SuperaquaShroom.IsLiveBoardPlant(plant))return;
+            if(plant.anim==null || !plant.Active)
+            {
+                sawTime=0f;
+                SetSaw(plant,false);
+                return;
+            }
             sawTime+=Time.fixedDeltaTime;
             while(sawTime+.00001f>=SawInterval)
             {
@@ -45,28 +51,31 @@ namespace PlantsPlus.Plants
         {
             bool saw=(int)p.thePlantType==PayMeNot.ID;
             if(!saw&&(int)p.thePlantType!=LithopsHarvester.Lithops)return;
-            var enemies=Lawnf.GetAllZombies(false);
+            // GetAllZombies(false) allocates and copies Board.zombieArray.
+            // Filter that same source in the same order, then damage a snapshot.
+            var enemies=Board.Instance?.zombieArray;
             if(enemies==null){SetSaw(p,false);return;}
             float x=p.transform.position.x;
             float tile=Mathf.Max(.5f,Mathf.Abs(Lawnf.GetBoxXFromColumn(1)-Lawnf.GetBoxXFromColumn(0)));
-            var targets=new List<Zombie>();
+            List<Zombie>? targets=null;
             Zombie? nearest=null;
             float best=float.PositiveInfinity;
-            foreach(var z in enemies)
+            for(int i=0;i<enemies.Count;i++)
             {
+                var z=enemies[i];
                 if(z==null||!z.Alive||z.isMindControlled||z.isPreview||z.theHealth<=0)continue;
                 float gap=z.ColliderCenter.x-x;
                 if(saw)
                 {
-                    if(z.theZombieRow==p.thePlantRow&&gap>=-.4f*tile&&gap<=1.35f*tile)targets.Add(z);
+                    if(z.theZombieRow==p.thePlantRow&&gap>=-.4f*tile&&gap<=1.35f*tile)(targets??=new List<Zombie>()).Add(z);
                 }
                 else if(Math.Abs(z.theZombieRow-p.thePlantRow)<=1&&
                     Math.Abs(Lawnf.GetColumnFromX(z.ColliderCenter.x)-p.thePlantColumn)<=1&&Mathf.Abs(gap)<best)
                 {best=Mathf.Abs(gap);nearest=z;}
             }
-            if(!saw&&nearest!=null)targets.Add(nearest);
-            if(saw)SetSaw(p,targets.Count>0);
-            if(targets.Count==0)return;
+            if(!saw&&nearest!=null)(targets??=new List<Zombie>(1)).Add(nearest);
+            if(saw)SetSaw(p,targets!=null);
+            if(targets==null)return;
             var data=PlantDataManager.GetPlantData(p.thePlantType);
             var parent=PlantDataManager.GetPlantData(saw?PlantType.Shulkflower:PlantType.Lichen);
             int damage=Math.Max(1,data?.attackDamage>0?data.attackDamage:parent?.attackDamage>0?parent.attackDamage:20);

@@ -70,7 +70,7 @@ namespace PlantsPlus.Core
                 .Append(Label(zh?"伤害":fr?"Dégâts":"Damage")).Append(Red(frost?"50/2s":"40/1s")).Append('\n')
                 .Append(Label(zh?"范围":fr?"Portée":"Range")).Append(Red(zh?"本行":fr?"Une ligne":"Single lane")).Append('\n')
                 .Append(Label(zh?"特点":fr?"Spécial":"Special"));
-            foreach(string detail in special)info.Append("\n<color=black>•</color> ").Append(Red(detail));
+            foreach(string detail in special)info.Append("\n<color=black>-</color> ").Append(Red(detail));
             var cost=new StringBuilder();
             cost.Append(zh?"合成配方：":fr?"Formule de fusion : ":"Fusion Recipe: ").Append(Red(recipe)).Append('\n')
                 .Append(zh?"解锁条件：":fr?"Condition de déblocage : ":"Unlock Condition: ")

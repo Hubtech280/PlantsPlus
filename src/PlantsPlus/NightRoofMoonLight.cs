@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System;
 using Il2Cpp;
 using UnityEngine;
@@ -23,6 +24,9 @@ namespace PlantsPlus.Core
         internal void SetState(float elapsed, bool blood) =>
             state.SetState(NightRoofLightState<GameObject>.Resolve(elapsed, blood));
 
+        internal void SetState(MoonLightKind kind) => state.SetState(kind);
+
+        [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
         private GameObject? Create(MoonLightKind kind)
         {
             if (Time.unscaledTime < nextRetry) return null;
@@ -30,17 +34,18 @@ namespace PlantsPlus.Core
             GameObject? root = null;
             try
             {
+                // A summoned Moon Bloom should show the same native Lunar halo as
+                // the natural moon: retain its real particle gradient, materials and
+                // sprite rather than drawing a synthetic Award/Glow impostor.
                 string name = kind == MoonLightKind.Blood ? "RedLunar" : "Lunar";
-                GameObject? prefab = null;
-                // Exact prefab identity, not a guessed moon-named sprite. Searching
-                // the native prefab table also tolerates shifted particle indices.
-                var prefabs = GameAPP.resourcesManager?.particlePrefabs;
-                if (prefabs != null)
-                    foreach (var candidate in prefabs.Values)
-                        if (candidate != null && candidate.name == name)
-                        { prefab = candidate; break; }
-                if (prefab == null || Mouse.Instance == null || board == null)
-                    return Missing(name);
+                // Native 4.2 ships these under Resources/items, not particlePrefabs.
+                // Load the asset only; clone the two script-free children below.
+                string resourcePath = kind == MoonLightKind.Blood ? "items/redlunar" : "items/lunar";
+                var prefab = UnityEngine.Resources.Load<GameObject>(resourcePath);
+                if (prefab == null || prefab.name != name)
+                    return Missing(resourcePath);
+                if (Mouse.Instance == null || board == null)
+                    return Missing(name + " board coordinates");
 
                 Transform particles = prefab.transform.Find("lunar");
                 Transform glow = prefab.transform.Find("SolarStar");

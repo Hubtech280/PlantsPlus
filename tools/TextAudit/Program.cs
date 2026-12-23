@@ -9,13 +9,15 @@ namespace PlantsPlus.Core
     internal static class LocalizationBridge
     {
         internal static PlantsPlusLanguage Current { get; set; }
+        internal static string Select(string chinese, string english, string french) => Current switch { PlantsPlusLanguage.Chinese => chinese, PlantsPlusLanguage.French => french, _ => english };
     }
 }
 
 internal static class Program
 {
-    static int Main()
+    static int Main(string[] args)
     {
+        if (Array.IndexOf(args, "--changelog-v16") >= 0) return ChangelogV16();
         LocalizationBridge.Current=PlantsPlusLanguage.English;
         foreach(var name in new[]{"CharmPult","SunsetOrchid","PayMeNot","SunnyBlock","SunnyLithops","HarvesterShroom","Pumblock","Sunbuster","TectonicNut"})
             if(typeof(AlmanacContent).GetField(name)==null)throw new Exception(name+": missing Almanac entry");
@@ -82,13 +84,18 @@ internal static class Program
                 if (language == PlantsPlusLanguage.French &&
                     approvedNames.TryGetValue(field.Name, out string? approved) && entry.Name != approved)
                     throw new Exception(field.Name + ": expected name " + approved + ", got " + entry.Name);
-                if (language == PlantsPlusLanguage.French && Regex.IsMatch(entry.Name, @"-\p{Lu}"))
+                if (language == PlantsPlusLanguage.French && entry.Name != "Hex-Magnet" && Regex.IsMatch(entry.Name, @"-\p{Lu}"))
                     throw new Exception(field.Name + ": uppercase letter after hyphen: " + entry.Name);
                 string plain = Regex.Replace(entry.Info + entry.Introduce + entry.Cost, "<[^>]+>", "");
                 if (string.IsNullOrWhiteSpace(entry.Name) || string.IsNullOrWhiteSpace(entry.Info) || string.IsNullOrWhiteSpace(entry.Introduce))
                     throw new Exception(field.Name + ": empty field");
+                // Official plant names intentionally retained in French are
+                // proper nouns, not untranslated descriptions or labels.
+                string frenchProse = plain.Replace(entry.Name, "", StringComparison.OrdinalIgnoreCase);
+                foreach (string approvedIngredient in new[] { "Shield-shroom", "Sword-shroom" })
+                    frenchProse = frenchProse.Replace(approvedIngredient, "", StringComparison.OrdinalIgnoreCase);
                 if (language == PlantsPlusLanguage.French &&
-                    Regex.IsMatch(plain, @"\b(Special|Toughness|Damage|Fusion Recipe|Conversion Recipe|Usage Condition|native|shroom|Sharpshooter|Every|Medium)\b", RegexOptions.IgnoreCase))
+                    Regex.IsMatch(frenchProse, @"\b(Special|Toughness|Damage|Fusion Recipe|Conversion Recipe|Usage Condition|native|shroom|Sharpshooter|Every|Medium)\b", RegexOptions.IgnoreCase))
                     throw new Exception(field.Name + ": English in French: " + plain);
                 if (language == PlantsPlusLanguage.Chinese && Regex.IsMatch(plain, @"\b[A-Za-z]{3,}\b"))
                     throw new Exception(field.Name + ": untranslated Chinese field: " + plain);
@@ -97,11 +104,61 @@ internal static class Program
                 if (opens != closes) throw new Exception(field.Name + ": unbalanced colours");
             }
         }
-        if (count != 73) throw new Exception("Expected 73 entries, got " + count);
+        if (count != 92) throw new Exception("Expected 92 entries, got " + count);
         foreach (string fieldName in approvedNames.Keys)
             if (typeof(AlmanacContent).GetField(fieldName) == null)
                 throw new Exception("Unknown approved-name field: " + fieldName);
         Console.WriteLine("PASS: " + count + " entries x 3 languages; checked fields, language leaks, colour tags, flavor text safety ceiling and " + approvedNames.Count + " expected names.");
+        return 0;
+    }
+
+    private static int ChangelogV16()
+    {
+        var fields = new[] { "MoonBloom","Doombuster","SquashMeNot","SnowyNut",
+            "DoomSharpshooter","BoomMeNot","AloeWinter","PleadShroom","CrucibleShroom",
+            "BarricadeShroom","SpareShroom","Doomblock","DoomLithops","BromineShroom",
+            "MaizePult","DeluxMortar","CherrytronWood","HexMagnet","EradictorDrone" };
+        foreach (var language in Enum.GetValues<PlantsPlusLanguage>())
+        {
+            LocalizationBridge.Current = language;
+            var text = ChangelogContent.Text;
+            var previous = text.IndexOf("1.5.1", StringComparison.Ordinal);
+            if (previous < 0 || !text.Contains("1.5.0") || !text.Contains("1.6.0"))
+                throw new Exception("Release history missing in " + language);
+            var current = text.Substring(0, previous);
+            var plain = Regex.Replace(current, "<[^>]+>", "");
+            foreach (var name in fields)
+            {
+                var field = typeof(AlmanacContent).GetField(name) ?? throw new Exception("Missing plant: " + name);
+                var entry = AlmanacContent.ForCurrentLanguage((AlmanacEntry)field.GetValue(null)!);
+                if (!plain.Contains(entry.Name, StringComparison.Ordinal))
+                    throw new Exception(language + " missing plant " + name);
+                if (language == PlantsPlusLanguage.Chinese)
+                {
+                    if (Regex.IsMatch(entry.Name, @"[A-Za-z]"))
+                        throw new Exception("Untranslated Chinese plant name: " + name);
+                    string line = Array.Find(plain.Split('\n'), l => l.StartsWith(entry.Name, StringComparison.Ordinal)) ?? "";
+                    if (Regex.IsMatch(line, @"[A-Za-z]"))
+                        throw new Exception("Untranslated Chinese recipe in changelog: " + line);
+                    string localizedText = Regex.Replace(entry.Info + entry.Introduce + entry.Cost, "<[^>]+>", "");
+                    if (Regex.IsMatch(localizedText, @"\b[A-Za-z]{3,}\b"))
+                        throw new Exception("Untranslated Chinese Almanac text: " + name);
+                }
+                if (language == PlantsPlusLanguage.French)
+                {
+                    string localizedText = Regex.Replace(entry.Info + entry.Introduce + entry.Cost, "<[^>]+>", "");
+                    if (Regex.IsMatch(localizedText, @"\b(Fusion Recipe|Usage Condition|Toughness|Special|Modifiers|Recharge Time|Each hit|When bitten)\b"))
+                        throw new Exception("Untranslated French Almanac text: " + name);
+                }
+                if (name != "MoonBloom" && !plain.Contains(entry.Name + " = ", StringComparison.Ordinal))
+                    throw new Exception(language + " missing recipe " + name);
+            }
+            if (Regex.Matches(plain, " = ").Count != 18)
+                throw new Exception(language + " expected precisely 18 fusion recipes");
+            if (Regex.Matches(text,"<b>").Count != Regex.Matches(text,"</b>").Count)
+                throw new Exception(language + " unbalanced bold tags");
+            Console.WriteLine("PASS " + language + ": 19 plants, 18 fusion recipes, prior release history preserved.");
+        }
         return 0;
     }
 }

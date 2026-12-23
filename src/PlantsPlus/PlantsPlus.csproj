@@ -13,9 +13,9 @@
     <DebugSymbols>false</DebugSymbols>
     <DebugType>None</DebugType>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
-    <Version>1.5.1</Version>
-    <AssemblyVersion>1.5.1.0</AssemblyVersion>
-    <FileVersion>1.5.1.0</FileVersion>
+    <Version>1.6.0</Version>
+    <AssemblyVersion>1.6.0.0</AssemblyVersion>
+    <FileVersion>1.6.0.0</FileVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>../build/</OutputPath>
@@ -31,6 +31,35 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Resources/AssetBundles/maize_pult" LogicalName="PlantsPlus.Resources.AssetBundles.maize_pult" />
+    <EmbeddedResource Include="Resources/AssetBundles/snowy_nut" LogicalName="PlantsPlus.Resources.AssetBundles.snowy_nut" />
+    <EmbeddedResource Include="Resources/AssetBundles/doom_lithops" LogicalName="PlantsPlus.Resources.AssetBundles.doom_lithops" />
+    <EmbeddedResource Include="Resources/AssetBundles/delux_mortar" LogicalName="PlantsPlus.Resources.AssetBundles.delux_mortar" />
+    <EmbeddedResource Include="Resources/Sprites/electro_pad.png" LogicalName="PlantsPlus.Resources.Sprites.electro_pad.png" />
+    <EmbeddedResource Include="Resources/Sprites/maize_kernel.png" LogicalName="PlantsPlus.Resources.Sprites.maize_kernel.png" />
+    <EmbeddedResource Include="Resources/Branding/Christmas/MainMenuBackground.png" LogicalName="PlantsPlus.Resources.Branding.Christmas.MainMenuBackground.png" />
+    <EmbeddedResource Include="Resources/Branding/Christmas/MainMenuSecretAuroraCabbage.png" LogicalName="PlantsPlus.Resources.Branding.Christmas.MainMenuSecretAuroraCabbage.png" />
+    <EmbeddedResource Include="Resources/Branding/Christmas/MainMenuGround.png" LogicalName="PlantsPlus.Resources.Branding.Christmas.MainMenuGround.png" />
+    <EmbeddedResource Include="Resources/Branding/Christmas/MainMenuBehindGraveLogicBlover.png" LogicalName="PlantsPlus.Resources.Branding.Christmas.MainMenuBehindGraveLogicBlover.png" />
+    <EmbeddedResource Include="Resources/Branding/Christmas/MainMenuGrave.png" LogicalName="PlantsPlus.Resources.Branding.Christmas.MainMenuGrave.png" />
+    <EmbeddedResource Include="Resources/Branding/Christmas/MainMenuShadowPortal.png" LogicalName="PlantsPlus.Resources.Branding.Christmas.MainMenuShadowPortal.png" />
+    <EmbeddedResource Include="Resources/Branding/Christmas/MainMenuShadowSign.png" LogicalName="PlantsPlus.Resources.Branding.Christmas.MainMenuShadowSign.png" />
+    <EmbeddedResource Include="Resources/AssetBundles/moonbloom" LogicalName="PlantsPlus.Resources.AssetBundles.moonbloom" />
+    <EmbeddedResource Include="Resources/AssetBundles/doom_sharpshooter" LogicalName="PlantsPlus.Resources.AssetBundles.doom_sharpshooter" />
+    <EmbeddedResource Include="Resources/AssetBundles/boom_me_not" LogicalName="PlantsPlus.Resources.AssetBundles.boom_me_not" />
+    <EmbeddedResource Include="Resources/Sprites/doom_sharpshooter_projectile.png" LogicalName="PlantsPlus.Resources.Sprites.doom_sharpshooter_projectile.png" />
+    <EmbeddedResource Include="Resources/AssetBundles/crucible_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.crucible_shroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/barricade_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.barricade_shroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/doombuster" LogicalName="PlantsPlus.Resources.AssetBundles.doombuster" />
+    <EmbeddedResource Include="Resources/AssetBundles/spare_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.spare_shroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/aloe_winter" LogicalName="PlantsPlus.Resources.AssetBundles.aloe_winter" />
+    <EmbeddedResource Include="Resources/AssetBundles/plead_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.plead_shroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/eradictor_drone" LogicalName="PlantsPlus.Resources.AssetBundles.eradictor_drone" />
+    <EmbeddedResource Include="Resources/AssetBundles/hex_magnet" LogicalName="PlantsPlus.Resources.AssetBundles.hex_magnet" />
+    <EmbeddedResource Include="Resources/AssetBundles/doomblock" LogicalName="PlantsPlus.Resources.AssetBundles.doomblock" />
+    <EmbeddedResource Include="Resources/AssetBundles/bromine_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.bromine_shroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/cherrytron_wood" LogicalName="PlantsPlus.Resources.AssetBundles.cherrytron_wood" />
+    <EmbeddedResource Include="Resources/AssetBundles/squash-me-not" LogicalName="PlantsPlus.Resources.AssetBundles.squash-me-not" />
     <EmbeddedResource Include="Resources/AssetBundles/hypno_cannob" LogicalName="PlantsPlus.Resources.AssetBundles.hypno_cannob" />
     <EmbeddedResource Include="Resources/AssetBundles/entrance-nut" LogicalName="PlantsPlus.Resources.AssetBundles.entrance-nut" />
     <EmbeddedResource Include="Resources/AssetBundles/grave_casher" LogicalName="PlantsPlus.Resources.AssetBundles.grave_casher" />

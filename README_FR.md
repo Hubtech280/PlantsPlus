@@ -1,4 +1,4 @@
-# PvZ Fusion+ 1.5.1
+# PvZ Fusion+ 1.6.0
 
 [English](README.md)
 
@@ -14,11 +14,18 @@ Il te faut PvZ Fusion **4.2**, MelonLoader **0.7.3** et [CustomizeLib.MelonLoade
 2. Installe la version de CustomizeLib indiquée ci-dessus, sans garder d'ancienne copie à côté.
 3. Retire les anciens PlantsPlus.dll / PvZFusionPlus.dll du dossier Mods.
 4. Télécharge le ZIP du mod dans [Releases](https://github.com/Hubtech280/PlantsPlus/releases). Extrais son dossier Mods à côté de l'exécutable, ou copie Mods/PvZFusionPlus.dll dans le dossier Mods du jeu.
-5. Relance le jeu. Le log doit afficher **PvZ Fusion+ 1.5.1 loaded!**
+5. Relance le jeu. Le log doit afficher **PvZ Fusion+ 1.6.0 loaded!**
 
 Le ZIP du code source n'est pas le mod à installer. Le jeu, MelonLoader et CustomizeLib ne sont pas inclus.
 
-## Dans cette version
+## The Doom Update (1.6.0)
+
+- 19 nouvelles plantes et fusions, dont Moon Bloom, Maize-pult, Delux Mortar, Hex-Magnet et Eradicator Drone.
+- Menu principal de Noël et variante bonus Electro Pad.
+- Corrections du rechargement de ressources et de la persistance du menu.
+- Liste complète et recettes : [notes de release](docs/RELEASE_1.6.0.md).
+
+## Contenu des mises à jour précédentes
 
 - Crazy Dave’s Twiddydinkies : recettes de Frost Pea et Magma Pea à acheter avec des pièces.
 - 16 nouvelles plantes, le Zombillageois Football-noix et un écran dédié aux récompenses de plantes en aventure.

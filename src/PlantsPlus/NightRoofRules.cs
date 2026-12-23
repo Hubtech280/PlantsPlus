@@ -109,8 +109,7 @@ namespace PlantsPlus.Core
                 if (grid == null || !ValidSupport(board, grid, true)) { __result = null!; return false; }
                 // Finish after the native input stack has unwound, just like
                 // the four-ingredient fusion. Never create inside CheckMix.
-                RoofFusionWork.Queue(board, parent, result, theColumn, theRow);
-                __result = parent;
+                __result = RoofFusionWork.QueueRoofCard(board, parent, result, theColumn, theRow) ? parent : null!;
                 return false;
             }
         }

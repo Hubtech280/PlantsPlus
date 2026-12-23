@@ -290,57 +290,26 @@ namespace PlantsPlus.Core
             }
         }
 
-        internal static void CreateDemiseExplosion(
-            Plant source,
-            Vector3 world,
-            int row
-        )
+        [System.Runtime.CompilerServices.MethodImpl(
+            System.Runtime.CompilerServices.MethodImplOptions.NoInlining |
+            System.Runtime.CompilerServices.MethodImplOptions.NoOptimization)]
+        internal static void CreateDemiseExplosion(Plant source, Vector3 world, int row)
         {
             try
             {
-                if (GameAPP.resourcesManager == null ||
-                    GameAPP.resourcesManager.plantPrefabs == null ||
-                    !GameAPP.resourcesManager.plantPrefabs.ContainsKey(
-                        PlantType.IceDoom
-                    ))
-                {
-                    throw new InvalidOperationException(
-                        "The native Demise-shroom prefab is unavailable."
-                    );
-                }
+                var action = Board.Instance?.boardAction;
+                if (action == null)
+                    return;
 
-                GameObject? template =
-                    GameAPP.resourcesManager.plantPrefabs[PlantType.IceDoom];
-                if (template == null)
-                    throw new InvalidOperationException(
-                        "The native Demise-shroom prefab is null."
-                    );
-
-                GameObject demiseObject =
-                    UnityEngine.Object.Instantiate(template);
-                demiseObject.name = "[Plants+] Atomray Demise-shroom effect";
-                demiseObject.transform.position = new Vector3(
-                    world.x,
-                    Lawnf.GetBoxYFromRow(row),
-                    world.z
-                );
-
-                IceDoom? demise = demiseObject.GetComponent<IceDoom>();
-                if (demise == null)
-                {
-                    UnityEngine.Object.Destroy(demiseObject);
-                    throw new InvalidOperationException(
-                        "The native Demise-shroom component is missing."
-                    );
-                }
-
-                demise.board = Board.Instance;
-                demise.thePlantType = PlantType.IceDoom;
-                demise.thePlantColumn = Lawnf.GetColumnFromX(world.x);
-                demise.thePlantRow = row;
-                demise.attackDamage = demiseDamage;
-                demise.AnimExplode();
-                UnityEngine.Object.Destroy(demiseObject);
+                // Native IceDoom.AnimExplode first kills its own instance, then
+                // calls SetDoom with this exact payload. Atomray needs the
+                // payload, not a transient unregistered plant or a nested Die.
+                var effects = new Il2CppSystem.Collections.Generic.List<DoomEffect>();
+                effects.Add(DoomEffectType.FullScreen);
+                effects.Add(DoomEffectType.Freeze);
+                effects.Add(DoomEffectType.PauseWaves);
+                action.SetDoom(Lawnf.GetColumnFromX(world.x), row, true,
+                    Vector2.zero, demiseDamage, effects, true, PlantType.IceDoom, ParticleType.IceDoom);
             }
             catch (Exception exception)
             {

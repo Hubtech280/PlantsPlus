@@ -936,7 +936,8 @@ namespace PlantsPlus.Core
             GameObject instance,
             string plantName,
             PlantType nativePlantType,
-            bool fearDetonator = false
+            bool fearDetonator = false,
+            string? additionalExactClip = null
         )
         {
             if (instance == null ||
@@ -969,6 +970,12 @@ namespace PlantsPlus.Core
             AnimationClip? localShoot = null;
             AnimationClip? localElectric = null;
             AnimationClip? localScared = null;
+            AnimationClip? localAdditional = null;
+            string? additionalKey = additionalExactClip == null
+                ? null
+                : NormalizeAnimationName(additionalExactClip);
+            if (additionalKey != null)
+                localClips.TryGetValue(additionalKey, out localAdditional);
 
             foreach (KeyValuePair<string, AnimationClip> pair in localClips)
             {
@@ -994,7 +1001,9 @@ namespace PlantsPlus.Core
                     continue;
 
                 string name = NormalizeAnimationName(clip.name);
-                if (fearDetonator && name.Contains("scared") && localScared != null)
+                if (name == additionalKey && localAdditional != null)
+                    replacement[clip.name] = localAdditional;
+                else if (fearDetonator && name.Contains("scared") && localScared != null)
                     replacement[clip.name] = localScared;
                 else if (name.Contains("idle") && localIdle != null)
                     replacement[clip.name] = localIdle;
@@ -1017,7 +1026,9 @@ namespace PlantsPlus.Core
                 " | Shoot = " +
                 (localShoot != null ? localShoot.name : "missing") +
                 " | Electric = " +
-                (localElectric != null ? localElectric.name : "unused")
+                (localElectric != null ? localElectric.name : "unused") +
+                (additionalKey == null ? "" :
+                    " | " + additionalKey + " = " + (localAdditional?.name ?? "missing"))
             );
         }
 

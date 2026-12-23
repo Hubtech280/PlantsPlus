@@ -209,6 +209,10 @@ namespace PlantsPlus.Core
 
         internal static void EnsureRecipes()
         {
+            if (Plants.CrucibleShroomBootstrap.Registered)
+                EnsureRecipe(PlantType.DoomShroom, PlantType.Swordshroom, Plants.CrucibleShroomBootstrap.Kind);
+            if (Plants.BarricadeShroomBootstrap.Registered)
+                EnsureRecipe(PlantType.DoomShroom, PlantType.Shieldshroom, Plants.BarricadeShroomBootstrap.Kind);
             EnsureRecipe(PlantType.SuperSpruce, PlantType.Swordshroom,
                 (PlantType)Plants.SuperaquaShroom.ID);
             EnsureRecipe((PlantType)Plants.BounceShroom.ID,

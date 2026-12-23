@@ -6,7 +6,7 @@ namespace PlantsPlus.Core
     internal static class NightRoofAvailability
     {
         internal static bool IsStarter(PlantType type) => type == PlantType.ElectricOnion ||
-            (int)type == Plants.Stormion.ID ||
+            (int)type == Plants.Stormion.ID || type == Plants.MoonBloomBootstrap.Kind ||
             (int)type == Plants.BorealOrchid.BorealOrchidID ||
             (int)type == Plants.LobShroom.ID || (int)type == Plants.BounceShroom.ID;
 

@@ -17,7 +17,70 @@ namespace PlantsPlus.Core
             _ => "<b>新内容</b>\nPvZ Fusion+ 现已支持融合版 4.2。\n南瓜派睡莲：在睡莲上种下南瓜，就能长出更多南瓜。\n海竹 = 海蘑菇 + 竹子。陆地和水中都可以种植。"
         };
 
-        internal static string Text => UpdateHeader + LatestUpdate + "\n\n" + Header + (LocalizationBridge.Current switch
+        private static string V16Header => "<align=center><size=135%><b>PvZ Fusion+ · 1.6.0</b></size></align>\n<align=center>" + LocalizationBridge.Select("毁灭更新", "The Doom Update", "The Doom Update") + " · PvZ Fusion 4.2</align>\n\n";
+
+        private static string V16Heading(string chinese, string english, string french) =>
+            "\n<b>" + LocalizationBridge.Select(chinese, english, french) + "</b>\n";
+
+        // Use the recipe already localized by the Almanac, not a second
+        // hand-maintained translation of every ingredient on the menu.
+        private static string V16Plant(AlmanacEntry entry)
+        {
+            var localized = AlmanacContent.ForCurrentLanguage(entry);
+            const string color = "<color=#8B0000>";
+            string cost = localized.Cost;
+            int start = cost.IndexOf(color, System.StringComparison.Ordinal);
+            if (start >= 0)
+            {
+                start += color.Length;
+                int end = cost.IndexOf("</color>", start, System.StringComparison.Ordinal);
+                if (end > start) return localized.Name + " = " + cost.Substring(start, end - start) + "\n";
+            }
+            return localized.Name + "\n";
+        }
+
+        private static string V16Update =>
+            V16Heading("新增内容", "What's new", "Nouveautés") +
+            LocalizationBridge.Select(
+                "19种新植物、全新的圣诞节主菜单以及额外的雷葱睡莲变体。\n",
+                "19 new plants, a Christmas main menu and the bonus Electro Pad variant.\n",
+                "19 nouvelles plantes, un menu principal de Noël et la variante bonus Electro Pad.\n") +
+            V16Heading("白卡", "White Card", "Carte blanche") +
+            AlmanacContent.ForCurrentLanguage(AlmanacContent.MoonBloom).Name + "\n" +
+            V16Heading("基础融合", "Basic Fusion", "Fusion basique") +
+            V16Plant(AlmanacContent.Doombuster) +
+            V16Heading("交叉融合", "Cross Fusion", "Fusion croisée") +
+            V16Plant(AlmanacContent.SquashMeNot) +
+            V16Plant(AlmanacContent.SnowyNut) +
+            V16Plant(AlmanacContent.DoomSharpshooter) +
+            V16Plant(AlmanacContent.BoomMeNot) +
+            V16Plant(AlmanacContent.AloeWinter) +
+            V16Plant(AlmanacContent.PleadShroom) +
+            V16Plant(AlmanacContent.CrucibleShroom) +
+            V16Plant(AlmanacContent.BarricadeShroom) +
+            V16Plant(AlmanacContent.SpareShroom) +
+            V16Plant(AlmanacContent.Doomblock) +
+            V16Plant(AlmanacContent.DoomLithops) +
+            V16Heading("双重融合", "Double Fusion", "Fusion double") +
+            V16Plant(AlmanacContent.BromineShroom) +
+            V16Plant(AlmanacContent.MaizePult) +
+            V16Heading("奥德赛融合", "Odyssey", "Odyssée") +
+            V16Plant(AlmanacContent.DeluxMortar) +
+            V16Plant(AlmanacContent.CherrytronWood) +
+            V16Plant(AlmanacContent.HexMagnet) +
+            V16Plant(AlmanacContent.EradictorDrone) +
+            V16Heading("其他", "Other additions", "Autres ajouts") +
+            LocalizationBridge.Select(
+                "雷葱睡莲：在睡莲上种植雷葱，即可转换为生成雷葱的变体。\n圣诞节主菜单：新背景、雪地、墓碑、阴影与原版按钮动画。\n",
+                "Electro Pad: place an Electronion on a Lily Pad to convert it into its corresponding generator variant.\nChristmas main menu: new scenery, snowfall artwork, gravestone and shadows with native menu animations.\n",
+                "Electro Pad : plantez un Electronion sur un Nénuphar pour le convertir en générateur correspondant.\nMenu principal de Noël : nouveau décor, neige, tombe et ombres avec les animations natives.\n") +
+            V16Heading("修复与改进", "Fixes and improvements", "Corrections et améliorations") +
+            LocalizationBridge.Select(
+                "修复重新加载资源时自定义植物重复注册的问题，并改进主菜单返回时的纹理保留。修复部分融合、弹射物、动画和荷叶转换问题。\n",
+                "Fixed duplicate custom-plant stat registration when resources reload and improved menu texture persistence after dimension travel. Fixed several fusion, projectile, animation and Lily Pad conversion issues.\n",
+                "Correction des statistiques de plantes custom en double au rechargement des ressources, et de la persistance des textures du menu au retour de la dimension parallèle. Corrections de fusions, projectiles, animations et conversions de Nénuphars.\n");
+
+        internal static string Text => V16Header + V16Update + "\n\n" + UpdateHeader + LatestUpdate + "\n\n" + Header + (LocalizationBridge.Current switch
         {
             PlantsPlusLanguage.English => "<b>1. New features</b>\nConnect Chrono Fruits to fire more stars. Click one and pick a tile to summon a Shadow Fruit for 10 seconds, even on a tile that already has a plant.\n\n<b>2. New plants</b>\n\n<b>Cross</b>\n" +
                 Plant(AlmanacContent.TurnaboutShroom, "Hypno-shroom + Bounce-shroom", false) +

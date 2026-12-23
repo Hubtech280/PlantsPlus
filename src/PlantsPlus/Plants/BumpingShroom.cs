@@ -538,51 +538,6 @@ namespace PlantsPlus.Core
             return false;
         }
 
-        internal static void ConsumeRemainingLobIngredients(Caltrop bumping)
-        {
-            if (bumping == null)
-                return;
-
-            try
-            {
-                var plants = Lawnf.Get1x1Plants(
-                    bumping.thePlantColumn,
-                    bumping.thePlantRow
-                );
-                if (plants == null)
-                    return;
-
-                int remaining = 2;
-                for (int index = plants.Count - 1;
-                    index >= 0 && remaining > 0;
-                    index--)
-                {
-                    Plant candidate = plants[index];
-                    if (candidate == null || candidate.dying ||
-                        candidate.thePlantHealth <= 0 ||
-                        (int)candidate.thePlantType != Plants.LobShroom.ID)
-                    {
-                        continue;
-                    }
-
-                    Plants.BumpingIngredientRemoval.ByMix(candidate);
-                    remaining--;
-                }
-
-                Plugin.Logger.LogInfo(
-                    "[Bumping-shroom] Native fusion completed at " +
-                    bumping.thePlantColumn + "," + bumping.thePlantRow +
-                    " | extra Lob-shrooms consumed=" + (2 - remaining)
-                );
-            }
-            catch (Exception exception)
-            {
-                Plugin.Logger.LogWarning(
-                    "[Bumping-shroom] Could not consume remaining " +
-                    "Lob-shrooms: " + exception.Message
-                );
-            }
-        }
     }
 
     // Keep the recipe native so the game itself creates Bumping-shroom. The
@@ -596,9 +551,12 @@ namespace PlantsPlus.Core
             int theColumn,
             int theRow,
             PlantType theUsedType,
-            ref Plant __result
+            ref Plant __result,
+            out bool __state
         )
         {
+            __state = false;
+            if ((int)theUsedType != Plants.BounceShroom.ID && (int)theUsedType != Plants.LobShroom.ID) return true;
             int lobCount = BumpingShroomBootstrap.CountLobShrooms(
                 theColumn,
                 theRow
@@ -623,19 +581,21 @@ namespace PlantsPlus.Core
                 : lobCount >= 2;
             if (hasFullRecipe)
             {
-                // PvZ Fusion 3.9 only understands two-parent mixes here. With
-                // three stacked Lob-shrooms it can repaint the used plant with
-                // Bumping-shroom's prefab without actually creating plant
-                // 6036. Finish the four-ingredient recipe just after the
-                // native click has consumed the card, outside CheckMix's
-                // re-entrant SetPlant call stack.
-                Plants.BumpingFusionRunner.Queue(theColumn, theRow);
+                __state = true;
                 return true;
             }
 
             __result = null!;
             return false;
         }
+        [HarmonyPostfix]
+        private static void Postfix(int theColumn, int theRow, Plant __result, bool __state)
+        {
+            if (!__state) return;
+            var result = __result != null && (int)__result.thePlantType == Plants.BumpingShroom.ID ? __result : null;
+            Plants.BumpingFusionRunner.Queue(theColumn, theRow, result);
+        }
+
     }
 
     [HarmonyPatch(typeof(CreatePlant), nameof(CreatePlant.CheckBox))]
@@ -725,253 +685,185 @@ namespace PlantsPlus.Plants
         public static void TryQueue(int column, int row) => BumpingFusionWork.TryQueue(column, row);
 
         [HideFromIl2Cpp]
-        public static void Queue(int column, int row) => BumpingFusionWork.Queue(column, row);
+        public static void Queue(int column, int row, Plant? nativeResult) => BumpingFusionWork.Queue(column, row, nativeResult);
 
         // The injected type is only a lifecycle bridge. No pending managed
         // types or ingredient-removal bodies belong to the injected class.
         public void Update() => BumpingFusionWork.Tick(gameObject);
+        public void OnDestroy() => BumpingFusionWork.Dispose(gameObject);
     }
 
     internal static class BumpingFusionWork
     {
-        private sealed class PendingFusion
+        private sealed record Ingredient(Plant Plant, PlantType Type);
+        private sealed class Job
         {
-            public int Column;
-            public int Row;
-            public int Frames;
-            public bool IngredientsRemoved;
+            internal int Column, Row, Frames = 1;
+            internal bool Failed;
+            internal Ingredient[] Ingredients = null!;
+            internal Plant? NativeResult;
         }
 
-        private static readonly List<PendingFusion> Pending =
-            new List<PendingFusion>();
-        private static Board? pendingBoard;
+        private static readonly List<Job> Jobs = new();
+        private static Board? board;
 
-        // Puff-family stacking and Caltrop placement can coexist without
-        // passing through CreatePlant.CheckMix. Observe the completed native
-        // tile from the two ingredient components instead of relying on that
-        // optional two-parent mix path.
-        [HideFromIl2Cpp]
-        public static void TryQueue(int column, int row)
+        internal static void TryQueue(int x, int y) => Queue(x, y, null);
+
+        // A partial stack is accepted only from the actual CheckMix call
+        // that reported a Bumping result, never from an editor/free placement.
+        internal static void Queue(int x, int y, Plant? nativeResult)
         {
-            if (Board.Instance == null ||
-                !Core.BumpingShroomBootstrap.HasBounceShroom(column, row) ||
-                Core.BumpingShroomBootstrap.CountLobShrooms(column, row) < 3)
-            {
+            Board? current = Board.Instance;
+            if (current == null || GameAPP.theGameStatus != GameStatus.InGame ||
+                x < 0 || y < 0 || x >= current.columnNum || y >= current.rowNum)
                 return;
+            if (board != current)
+            {
+                Jobs.Clear();
+                board = current;
             }
 
-            Queue(column, row);
-        }
-
-        [HideFromIl2Cpp]
-        public static void Queue(int column, int row)
-        {
-            Board? board = Board.Instance;
-            if (board == null)
-                return;
-
-            if (pendingBoard != board)
+            var tile = Lawnf.Get1x1Plants(x, y);
+            if (tile == null) return;
+            for (int i = Jobs.Count - 1; i >= 0; i--)
             {
-                Pending.Clear();
-                pendingBoard = board;
-            }
-
-            for (int index = 0; index < Pending.Count; index++)
-            {
-                PendingFusion existing = Pending[index];
-                if (existing.Column == column && existing.Row == row)
+                Job prior = Jobs[i];
+                if (prior.Column != x || prior.Row != y) continue;
+                if (!prior.Failed || (nativeResult == null && Valid(prior, tile)))
                     return;
+                Jobs.RemoveAt(i);
             }
 
-            PendingFusion queued = new PendingFusion
+            Plant? bounce = null, first = null, second = null, third = null;
+            for (int i = 0; i < tile.Count; i++)
             {
-                Column = column,
-                Row = row,
-                Frames = 1,
-                IngredientsRemoved = false
-            };
-            Pending.Add(queued);
+                Plant p = tile[i];
+                if (p == null || p.dying || p.thePlantHealth <= 0 ||
+                    p.thePlantColumn != x || p.thePlantRow != y) continue;
+                if ((int)p.thePlantType == LobShroom.ID)
+                {
+                    if (first == null) first = p;
+                    else if (second == null && p != first) second = p;
+                    else if (third == null && p != first && p != second) third = p;
+                }
+                else if ((int)p.thePlantType == BounceShroom.ID && bounce == null)
+                    bounce = p;
+            }
+            if (first == null || second == null) return;
 
-            global::PlantsPlus.Plugin.Logger.LogInfo(
-                "[Bumping-shroom] Full recipe detected at " +
-                column + "," + row + " | 3 Lob-shrooms + Bounce-shroom"
-            );
+            Ingredient[] ingredients;
+            if (bounce != null && third != null)
+            {
+                ingredients = new Ingredient[] {
+                    new(first, first.thePlantType), new(second, second.thePlantType),
+                    new(third, third.thePlantType), new(bounce, bounce.thePlantType)
+                };
+                nativeResult = null;
+            }
+            else
+            {
+                if (!Occupies(nativeResult, (PlantType)BumpingShroom.ID, x, y, tile)) return;
+                ingredients = new Ingredient[] { new(first, first.thePlantType), new(second, second.thePlantType) };
+            }
 
+            var job = new Job { Column = x, Row = y, Ingredients = ingredients, NativeResult = nativeResult };
+
+            Jobs.Add(job);
             try
             {
-                if (board.gameObject.GetComponent<BumpingFusionRunner>() == null)
-                {
-                    board.gameObject.AddComponent<BumpingFusionRunner>();
-                }
+                if (current.GetComponent<BumpingFusionRunner>() == null)
+                    current.gameObject.AddComponent<BumpingFusionRunner>();
             }
-            catch (Exception exception)
+            catch (Exception error)
             {
-                Pending.Remove(queued);
-                global::PlantsPlus.Plugin.Logger.LogWarning(
-                    "[Bumping-shroom] Could not start deferred native fusion: " +
-                    exception.Message
-                );
+                Jobs.Remove(job);
+                Plugin.Logger.LogWarning("[Bumping Fusion] Queue admission failed: " + error.Message);
             }
+        }
+
+        private static bool Occupies(Plant? p, PlantType type, int x, int y,
+            Il2CppSystem.Collections.Generic.List<Plant> tile)
+        {
+            if (p == null || p.dying || p.thePlantHealth <= 0 || p.thePlantType != type ||
+                p.thePlantColumn != x || p.thePlantRow != y) return false;
+            for (int i = 0; i < tile.Count; i++) if (tile[i] == p) return true;
+            return false;
+        }
+
+        private static bool Valid(Job job, Il2CppSystem.Collections.Generic.List<Plant> tile)
+        {
+            foreach (var ingredient in job.Ingredients)
+                if (!Occupies(ingredient.Plant, ingredient.Type, job.Column, job.Row, tile))
+                    return false;
+            return true;
         }
 
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
         internal static void Tick(GameObject owner)
         {
-            // Pending is managed state shared by recipe hooks. Only the runner
-            // attached to its owning live board may advance it.
-            if (pendingBoard == null || Board.Instance != pendingBoard ||
-                pendingBoard.gameObject != owner)
-                return;
+            if (board == null || Board.Instance != board || board.gameObject != owner ||
+                GameAPP.theGameStatus != GameStatus.InGame) return;
 
-            for (int index = Pending.Count - 1; index >= 0; index--)
+            for (int i = Jobs.Count - 1; i >= 0; i--)
             {
-                PendingFusion fusion = Pending[index];
-                if (fusion.Frames-- > 0)
-                    continue;
-
-                if (!fusion.IngredientsRemoved)
+                if (i >= Jobs.Count) continue;
+                Job job = Jobs[i];
+                if (job.Failed || job.Frames-- > 0) continue;
+                try
                 {
-                    if (!RemoveIngredients(fusion.Column, fusion.Row))
-                    {
-                        Pending.RemoveAt(index);
-                        continue;
-                    }
-
-                    fusion.IngredientsRemoved = true;
-                    fusion.Frames = 1;
-                    continue;
+                    if (Commit(job)) Jobs.Remove(job);
+                    else job.Failed = true; // Don’t retry a rejected auto-fusion every frame.
                 }
-
-                Pending.RemoveAt(index);
-                CreateResult(fusion.Column, fusion.Row);
+                catch (Exception error)
+                {
+                    job.Failed = true;
+                    Plugin.Logger.LogWarning("[Bumping Fusion] Commit failed: " + error);
+                }
             }
         }
 
-        // This type never enters ClassInjector. Keep the queue object out of
-        // these call signatures as well, rather than relying on attributes.
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-        private static bool RemoveIngredients(int column, int row)
+        private static bool Commit(Job job)
         {
-            try
+            int x = job.Column, y = job.Row;
+            var creator = CreatePlant.Instance;
+            var tile = Lawnf.Get1x1Plants(x, y);
+            if (creator == null || tile == null || !Valid(job, tile)) return true;
+
+            BumpingIngredientRemoval.Validate();
+            var type = (PlantType)BumpingShroom.ID;
+            var existing = job.NativeResult;
+            Plant? result = existing != null && existing.GetComponent<BumpingShroom>() != null
+                ? existing
+                : creator.SetPlant(x, y, type, null, default, true, false, null);
+            tile = Lawnf.Get1x1Plants(x, y);
+            if (board != Board.Instance || tile == null || !Occupies(result, type, x, y, tile) ||
+                result!.GetComponent<BumpingShroom>() == null)
             {
-                Plugin.Logger.LogInfo("[Bumping Fusion] Capture ingredients at " + column + "," + row);
-                var plants = Lawnf.Get1x1Plants(column, row);
-                if (plants == null)
-                    return false;
-
-                int lobCount = 0;
-                bool hasBounce = false;
-                bool hasFalseResult = false;
-                var ingredients = new List<Plant>();
-                for (int index = 0; index < plants.Count; index++)
-                {
-                    Plant candidate = plants[index];
-                    if (candidate == null || candidate.dying ||
-                        candidate.thePlantHealth <= 0)
-                    {
-                        continue;
-                    }
-
-                    int type = (int)candidate.thePlantType;
-                    if (type == LobShroom.ID)
-                        lobCount++;
-                    else if (type == BounceShroom.ID)
-                        hasBounce = true;
-                    else if (type == BumpingShroom.ID)
-                        hasFalseResult = true;
-                    if (type == LobShroom.ID || type == BounceShroom.ID || type == BumpingShroom.ID)
-                        ingredients.Add(candidate);
-                }
-
-                // Accept both native outcomes: all three Lobs can remain, or
-                // the engine can consume one while producing its false result.
-                if (!(lobCount >= 3 && hasBounce) &&
-                    !(lobCount >= 2 && hasFalseResult))
-                    return false;
-
-                Plugin.Logger.LogInfo("[Bumping Fusion] Snapshot ready | Ingredients=" + ingredients.Count);
-                BumpingIngredientRemoval.Validate();
-                int removed = 0;
-                for (int index = ingredients.Count - 1; index >= 0; index--)
-                {
-                    Plant candidate = ingredients[index];
-                    if (candidate == null || candidate.dying ||
-                        candidate.thePlantHealth <= 0)
-                    {
-                        continue;
-                    }
-
-                    int type = (int)candidate.thePlantType;
-                    if (type != LobShroom.ID &&
-                        type != BounceShroom.ID &&
-                        type != BumpingShroom.ID)
-                    {
-                        continue;
-                    }
-
-                    Plugin.Logger.LogInfo("[Bumping Fusion] Native ByMix begin | Type=" + type);
-                    BumpingIngredientRemoval.ByMix(candidate);
-                    Plugin.Logger.LogInfo("[Bumping Fusion] Native ByMix complete | Type=" + type);
-                    removed++;
-                }
-
-                global::PlantsPlus.Plugin.Logger.LogInfo(
-                    "[Bumping-shroom] Four-ingredient fusion accepted at " +
-                    column + "," + row +
-                    " | old objects removed=" + removed
-                );
-                return removed > 0;
-            }
-            catch (Exception exception)
-            {
-                global::PlantsPlus.Plugin.Logger.LogWarning(
-                    "[Bumping-shroom] Ingredient replacement failed safely: " +
-                    exception.Message
-                );
+                Plugin.Logger.LogWarning("[Bumping Fusion] Result not placed; reserved plants retained.");
                 return false;
             }
+
+            if (existing != null && existing != result && Occupies(existing, type, x, y, tile))
+                BumpingIngredientRemoval.ByMix(existing);
+            foreach (var ingredient in job.Ingredients)
+                if (Occupies(ingredient.Plant, ingredient.Type, x, y, tile))
+                    BumpingIngredientRemoval.ByMix(ingredient.Plant);
+
+            Plugin.Logger.LogInfo("[Bumping Fusion] Verified result before consuming exact ingredients at " + x + "," + y);
+            return true;
         }
 
-        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-        private static void CreateResult(int column, int row)
+        internal static void Dispose(GameObject owner)
         {
-            try
+            if (board == null || board.gameObject == owner)
             {
-                Plugin.Logger.LogInfo("[Bumping Fusion] Creating result at " + column + "," + row);
-                CreatePlant? creator = CreatePlant.Instance;
-                if (creator == null && Board.Instance != null)
-                    creator = Board.Instance.GetComponent<CreatePlant>();
-                if (creator == null)
-                    return;
-
-                Plant created = creator.SetPlant(
-                    column,
-                    row,
-                    (PlantType)BumpingShroom.ID,
-                    null,
-                    default,
-                    true,
-                    false,
-                    null
-                );
-
-                global::PlantsPlus.Plugin.Logger.LogInfo(
-                    "[Bumping-shroom] Real result created at " +
-                    column + "," + row +
-                    " | type=" +
-                    (created != null ? ((int)created.thePlantType).ToString() : "null") +
-                    " | expected=" + BumpingShroom.ID
-                );
-            }
-            catch (Exception exception)
-            {
-                global::PlantsPlus.Plugin.Logger.LogWarning(
-                    "[Bumping-shroom] Deferred result creation failed safely: " +
-                    exception.Message
-                );
+                Jobs.Clear();
+                board = null;
             }
         }
     }
+
 
     public sealed class BumpingShroom : MonoBehaviour
     {
@@ -990,7 +882,6 @@ namespace PlantsPlus.Plants
         private float timer;
         private float sporeTimer = -1f;
         private int phase;
-        private bool pendingIngredientCleanup = true;
         private readonly List<BounceArc> activeArcs = new();
         private readonly List<Zombie> volleyTargets = new();
 
@@ -1035,13 +926,6 @@ namespace PlantsPlus.Plants
                 !SuperaquaShroom.IsLiveBoardPlant(plant))
             {
                 return;
-            }
-
-            if (pendingIngredientCleanup)
-            {
-                pendingIngredientCleanup = false;
-                Core.BumpingShroomBootstrap
-                    .ConsumeRemainingLobIngredients(plant);
             }
 
             if (sporeTimer >= 0f)

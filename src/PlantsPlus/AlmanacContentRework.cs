@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Text;
 
 namespace PlantsPlus.Core
@@ -13,6 +13,7 @@ namespace PlantsPlus.Core
         private const string RedOpen = "<color=#8B0000>";
         private const string UsageOpen = "<color=#4A2900>";
         private const string Close = "</color>";
+
         private static readonly Dictionary<string,
             (AlmanacEntry English, AlmanacEntry Chinese,
                 AlmanacEntry French)> LocalizedEntries = new();
@@ -25,12 +26,13 @@ namespace PlantsPlus.Core
             string name,
             string summary,
             string lore,
-            string recipe,
+            string? recipe,
             string? usage = null,
             string[]? stats = null,
             string[]? special = null,
             string[]? modifiers = null,
-            string? conversion = null
+            string? conversion = null,
+            (int Sun, float Recharge)? seedPacket = null
         )
         {
             AlmanacVoice.English(name, ref summary, ref lore);
@@ -60,7 +62,8 @@ namespace PlantsPlus.Core
                 info.Append(Black("Special: ")).Append('\n');
                 for (int index = 0; index < special.Length; index++)
                 {
-                    info.Append(Black("•")).Append(Red(" " + special[index]));
+                    info.Append(Black("-"))
+                        .Append(Red(" " + special[index]));
                     if (index + 1 < special.Length)
                         info.Append('\n');
                 }
@@ -117,6 +120,14 @@ namespace PlantsPlus.Core
                     FrenchAlmanacContent.TranslateApprovedNames(info.ToString().TrimEnd()),
                     FrenchAlmanacContent.TranslateApprovedNames(introduce),
                     FrenchAlmanacContent.TranslateApprovedNames(cost.ToString()));
+
+            if (seedPacket is { } packet)
+            {
+                string seconds = packet.Recharge.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+                english = english.WithCost("Cost: " + Red(packet.Sun + " Sun") + "\nRecharge: " + Red(seconds + "s"));
+                chinese = chinese.WithCost("阳光消耗：" + Red(packet.Sun + " 阳光") + "\n冷却时间：" + Red(seconds + "秒"));
+                french = french.WithCost("Coût : " + Red(packet.Sun + " soleils") + "\nRecharge : " + Red(seconds.Replace('.', ',') + " s"));
+            }
 
             LocalizedEntries[english.Name] = (english, chinese, french);
             LocalizedEntries[chinese.Name] = (english, chinese, french);
@@ -237,6 +248,14 @@ namespace PlantsPlus.Core
             "Flashpoint-shroom", "Flashpoint-shroom fires Apeacalypse Minigun's projectiles, with a 20% chance per shot of an additional ice spore.",
             "Flashpoint-shroom keeps a fire extinguisher and a blanket nearby. Neither is for him.", "Flurry-shroom + Spicicle",usage:"Odyssey Mode | Strong Odyssey",
             special:new[]{"On becoming scared, self-destructs, freezes hostile zombies on screen for 4 seconds and burns its lane with a Jalapeno effect.","Flurry-, Speedy- and Speediest-shroom in the surrounding 5 x 5 gain 25% damage and firing speed. Multiple auras do not stack; leaving range removes the bonus.","Unspecified card statistics match Flurry-shroom."});
+        public static readonly AlmanacEntry MoonBloom = Plant(
+            "Moon Bloom", "Moon Bloom calls down the Night Roof moon, then disappears.",
+            "The neighbors asked her to turn down the moon. Moon Bloom misunderstood and brought it closer.",
+            null, seedPacket: (100, 90f),
+            special: new[] { "After being planted, completes her call and fully heals every living plant.",
+                "The moon stays for seven minutes. Another call refreshes it without creating a second moon.",
+                "An active Blood Moon is not replaced." });
+
         public static readonly AlmanacEntry Stormion = Plant(
             "Stormion", "Stormion strikes up to three nearby zombies with lightning that can jump to further targets.",
             "Stormion checked the forecast. Three chances of lightning, all at once.", "Upgrade card on Electronion",
@@ -473,7 +492,7 @@ namespace PlantsPlus.Core
             {
                 "Each idle Amp-nion or Doomtronion in range adds 150 damage to the attack.",
                 "Lightning arcs to up to 3 nearby zombies for half damage.",
-                "Struck zombies become Irradiated for 10 seconds.",
+                "Irradiates susceptible zombies struck by the lightning.",
                 "Each struck zombie has a 25% chance to trigger a craterless 1800-damage Doom-shroom explosion."
             }
         );
@@ -608,7 +627,7 @@ namespace PlantsPlus.Core
             "Boreal Orchid periodically covers her lane with a stationary Boreal Wave.",
             "Boreal Orchid does not ask the night to become brighter. She teaches darkness how to bloom.",
             "",
-            stats: new[] { "Toughness", "300", "Boreal Wave", "Every 35s" },
+            stats: new[] { "Toughness", "300", "Boreal Wave", "Every 35s" }, seedPacket: (150, 15f),
             special: new[]
             {
                 "The wave boosts plants in its lane for 10 seconds.",
@@ -622,7 +641,7 @@ namespace PlantsPlus.Core
             "Bounce-shroom tosses zombies that step on it about one and a half tiles back in a short arc, then rests.",
             "Boing.",
             "",
-            stats: new[] { "Toughness", "300", "Recharge", "Medium" },
+            stats: new[] { "Toughness", "300" }, seedPacket: (75, 15f),
             special: new[]
             {
                 "Bounces multiple zombies in its lane when they step on it.",
@@ -752,7 +771,7 @@ namespace PlantsPlus.Core
             "Lob-shroom launches spores in an arc and can share a tile with other Puff-shrooms.",
             "Lob-shroom claims the basket makes every spore more aerodynamic. The spores refuse to comment.",
             "",
-            stats: new[] { "Damage", "20/1.5s", "Toughness", "300" },
+            stats: new[] { "Damage", "20/1.5s", "Toughness", "300" }, seedPacket: (0, 7.5f),
             special: new[]
             {
                 "Lobs Puff-shroom spores at zombies.",
@@ -768,9 +787,9 @@ namespace PlantsPlus.Core
             stats: new[] { "Spore Damage", "20 x3", "Toughness", "600", "Rest", "5s" },
             special: new[]
             {
-                "Requires three Lob-shrooms stacked on the same tile before Bounce-shroom can fuse with them.",
+                "Requires three Lob-shrooms and one Bounce-shroom on the same tile.",
                 "Bounces nearby ground zombies about 1.5 tiles back.",
-                "After bouncing, lobs a spore at each of the three nearest zombies in its lane.",
+                "After bouncing, lobs three spores among the nearest zombies in its lane, reusing targets if fewer than three remain.",
                 "Immune to Bungee Zombie and Catapult Zombie attacks."
             }
         );
@@ -827,6 +846,82 @@ namespace PlantsPlus.Core
                 "Explodes for 1800 damage when defeated. Shovelling or fusing him does not trigger the blast."
             });
 
+        public static readonly AlmanacEntry Doombuster = Plant("Doombuster", "Chews through graves and sets off a Doom-shroom blast when it finishes.",
+            "Doombuster calls his work a quiet night shift. The neighbors have asked him to define quiet.", "Doom-shroom + Gravebuster",
+            special: new[] { "The blast triggers only when Doombuster destroys a grave." });
+
+        public static readonly AlmanacEntry AloeWinter = Plant("Aloe Winter", "Lobs ice crystals, using stored ice charges for stronger shots.",
+            "Aloe Winter keeps the big crystals for special occasions. On this lawn, there are a surprising number of those.", "Aloe Aqua + Ice-shroom",
+            special: new[] { "Without a charge, throws a small crystal that slows zombies and can build up to a freeze.",
+                "With a charge, throws a large crystal that freezes susceptible zombies on impact. Freeze-immune targets are slowed instead." });
+
+        public static readonly AlmanacEntry PleadShroom = Plant("Plead-shroom", "Fires peas while defending its tile.",
+            "Plead-shroom asked for a moment to make his case. He brought a shield in case the jury got impatient.", "Shield-shroom + Peashooter",
+            special: new[] { "Fires five peas during its fusion attack and one on each regular attack.",
+                "Each kill adds 5% of base health and 15% of base pea speed, but lowers damage by 5% of its base value." });
+
+        public static readonly AlmanacEntry SpareShroom = Plant("Spare-shroom", "Combines sword strikes with an increasingly large pea volley.",
+            "Spare-shroom keeps a spare pea in every pocket. The sword used to be the heavy part of the outfit.", "Sword-shroom + Peashooter",
+            special: new[] { "Fires five peas during its fusion attack. Normal attacks start at one pea.",
+                "Each kill adds 10% of base damage and one pea per normal attack, up to four peas total, but reduces melee attack speed by 5% of its base value." });
+
+        public static readonly AlmanacEntry EradictorDrone = Plant("Eradicator Drone", "A flying plant that builds up points with small blasts, then spends them on a Doom-shroom blast.",
+            "Eradicator Drone loves sharing its hobbies, and explosions are its favorite art form. The plants get lessons in how explosions work. The zombies get the demonstrations.", "Cherry Bomb + Fallout Blover", usage: "Odyssey Mode",
+            special: new[] { "Click to switch modes. The drone dives at zombies in a 3 × 5 area and explodes on approach.",
+                "Absorption: every 5s, deals 300 damage in a 3 × 3 area and applies Smolder and Doomed. Doomed zombies take 50% more damage from Doom-shroom and its hybrids.",
+                "Absorption earns 1 point per kill, or 2 if the zombie was already Smoldering before the blast.",
+                "Release: every 30s, deals 1800 Doom-shroom damage and applies Smolder. Spends all points for 100 extra damage each." });
+
+        public static readonly AlmanacEntry MaizePult = Plant("Maize-pult", "Lobs pairs of kernels or butter, with occasional explosive cobs.",
+            "Maize-pult insists that two kernels are a reasonable serving. His butter budget suggests otherwise.", "Kernel-pult + Kernel-pult",
+            special: new[] { "60% chance to fire two kernels, 30% chance to fire two lumps of butter in succession, and 10% chance to launch a cob.",
+                "Cobs deal 100 damage to zombies in a 3x3 area around the impact." });
+
+        public static readonly AlmanacEntry SnowyNut = Plant("Snowy-nut", "A sturdy nut that restores health to itself and neighboring plants when bitten.",
+            "Snowy-nut believes that a little warmth makes even the frostiest day more bearable. His friends agree.", "Snow Lotus + Wall-nut",
+            stats: new[] { "Toughness", "4000" },
+            special: new[] { "Gains one charge each time a zombie successfully bites it.",
+                "At 5 charges, restores 600 HP to itself and each living plant within a 3x3 area, then resets its charges." });
+        public static readonly AlmanacEntry DoomLithops = Plant("Doom Lithops", "Summons miniature Doom-shrooms beneath nearby zombies.",
+            "He used to collect pebbles. The little purple mushrooms were considerably more interesting.", "Lithops + Doom-shroom",
+            special: new[] { "Each contact creates a small explosion that damages nearby zombies in the same lane.",
+                "Each contact has a 15% chance to trigger a full Doom-shroom blast dealing 1800 damage." });
+        public static readonly AlmanacEntry DeluxMortar = Plant("Delux Mortar", "Fires a barrage of golden and diamond melons at a selected target.",
+            "He once tried to count his fortune, but his accountant kept mistaking the ammunition for the savings.", "Melon Mortar + Golden Ice-shroom", usage: "Odyssey Mode (Strong)",
+            stats: new[] { "Cooldown", "35s", "Gold Melon Damage", "300", "Diamond Melon Damage", "600" },
+            special: new[] { "Launches a barrage of melons at the selected target. One in every three shells is a diamond melon; diamond melons apply cold for 10s.",
+                "Feed it a Gold Bean during cooldown to make it immediately ready to fire.",
+                "Melons that hit the ground produce a gold coin." },
+            modifiers: new[] { "Gilded Barrage: Melon impacts affect the entire lawn. Feeding a Coffee Bean during an active barrage adds two extra melons.",
+                "Diamond Targeting: Two in every three melons become diamond melons, and the barrage targets the zombie with the highest current health including armor." });
+        public static readonly AlmanacEntry HexMagnet = Plant("Hex-Magnet", "Collects and hurls six pieces of metal equipment, and helps nearby magnets recharge.",
+            "Hex-Magnet briefly tried to run a lost-and-found. Customers stopped visiting when it changed the way it returned things.", "Triple Magnet + Triple Magnet", usage: "Odyssey Mode",
+            special: new[] { "Holds one item on its head, two on each arm and one on its back. It can hurl the items it collects.",
+                "Reduces the attraction cooldown of nearby Triple Magnets and Magnet-shrooms." });
+
+        public static readonly AlmanacEntry Doomblock = Plant(
+            "Doomblock", "Doomblock spends his own health to stop zombies and irradiates those that survive his hits.",
+            "Doomblock never skips leg day. He says the lawn needs someone who knows how to stand perfectly still.",
+            "Doom-shroom + Bamblock", special: new[]
+            {
+                "Trades his own health for contact damage. Zombies that survive the contact are Irradiated.",
+                "When defeated, he sets off a Doom-shroom blast on his tile without leaving a crater."
+            });
+
+        public static readonly AlmanacEntry BromineShroom = Plant(
+            "Bromine-shroom", "Bromine-shroom erupts in a red Doom blast, leaving surviving zombies Irradiated and Cursed.",
+            "Bromine-shroom insists the red cloud was deliberate. The paint shop still won't take back the other samples.",
+            "Doom-shroom + Doom-shroom");
+
+        public static readonly AlmanacEntry CherrytronWood = Plant(
+            "Cherrytron-wood", "Cherrytron-wood upgrades compatible shots as they pass through him.",
+            "Cherrytron-wood runs the fastest fruit stand on the lawn. The customers never have to stop moving.",
+            "Jalawood + Cherry Magnet", "Odyssey Mode", special: new[]
+            {
+                "Compatible projectiles become their cherry versions. A Cherry Pea becomes an explosive cherry shot.",
+                "An explosive cherry shot is consumed to summon a mini cherry drone.",
+                "Each passage advances the projectile by only one step."
+            });
         public static readonly AlmanacEntry EnhanceShroom = Plant(
             "Enhance-shroom", "Enhance-shroom restores and protects the zombie that bites him, turning it into an ally.",
             "Enhance-shroom always offers visitors a second chance. He also offers a full medical check-up. Most visitors did not know either was included with lunch.",
@@ -843,6 +938,50 @@ namespace PlantsPlus.Core
             stats: new[]{"Toughness","20000","Damage","1800"},
             special: new[]{"Stores up to 40 projectiles. Resists crushing and punctures vehicle tires on contact.",
                 "Deals 100 damage to zombies that bite it. Deals 50% more damage to armored zombies and vehicles."});
+        public static readonly AlmanacEntry CrucibleShroom = Plant(
+            "Crucible-shroom",
+            "Crucible-shroom slashes nearby zombies.",
+            "Crucible-shroom sharpens his blade before every shift. He used to do it in the break room, but the sound made everyone leave. Now he does it there on purpose. The good chair is finally his.",
+            "Doom-shroom + Sword-shroom",
+            stats: new[]{"Damage","40/1.5s"},
+            special: new[]{
+                $"At fusion, its slash deals {Plants.DoomFusionRules.Damage} explosion damage around a zombie in reach, or on its own tile if none is in reach. No crater.",
+                "Regular slashes Irradiate susceptible zombies."});
+        public static readonly AlmanacEntry BarricadeShroom = Plant(
+            "Barricade-shroom",
+            "Barricade-shroom knocks zombies back with his shield.",
+            "The town hired Barricade-shroom to keep the parade route clear. He asked how much of the route they wanted left afterward. Nobody had thought to put that in the contract.",
+            "Shield-shroom + Doom-shroom",
+            stats: new[]{"Toughness", "500", "Damage", "20/1.5s", "Range", "1.5 tiles ahead"},
+            special: new[]{
+                $"His fusion bash deals {Plants.DoomFusionRules.Damage} explosion damage around the nearest zombie in reach, or on his own tile if none is in reach. No crater.",
+                "Regular bashes Irradiate susceptible zombies.",
+                "Reflects enemy projectiles, taking half their damage. His shield charge knocks back zombies in reach by 1.5 tiles, resists crushing and reduces damage by 95% for 1.5 seconds.",
+                "His shield charge can destroy red signals, refunding 100 sun and restoring 90% of the original seed packet's recharge."
+            });
+        public static readonly AlmanacEntry DoomSharpshooter = Plant(
+            "Doom Sharpshooter", "Fires piercing needles that Irradiate zombies.",
+            "Doom Sharpshooter once entered a darts tournament. He won on his first throw. The organizers are still deciding what to do about the wall behind the board.",
+            "Doom-shroom + Spruce Sharpshooter",
+            stats: new[]{"Damage", "20/1.5s", "Range", "Single lane"},
+            special: new[]{
+                "Irradiates susceptible zombies it hits.",
+                $"Each hit has a 15% chance to trigger a Doom-shroom explosion for {Plants.DoomSharpshooterRules.DoomDamage} damage at the struck zombie. Leaves no crater."
+            });
+        public static readonly AlmanacEntry BoomMeNot = Plant(
+            "Boom-me-not", "Saws nearby zombies and builds up his shield around cherry explosions.",
+            "Every time there's a firework nearby, Boom-me-not is super excited, not because he likes that, it's simply because he can finally explode the insect that annoyed him without having to tell the neighbors.",
+            "Saw-me-not + Cherry Bomb", stats: new[]{"Toughness", "300"},
+            special: new[]{
+                "His saw deals 8 damage every 0.02 seconds, split among zombies in reach.",
+                "The start of a saw attack and each full follow-up spin have a 25% chance to trigger a Cherry Bomb explosion on the closest zombie hit.",
+                "A Cherry Bomb explosion within one tile in either direction grants 2 shield points. A Big Bang Cherry explosion in the same area grants 5 shield points and restores his health."
+            });
+        public static readonly AlmanacEntry SquashMeNot = Plant(
+            "Squash-me-not", "Crushes zombies and keeps sawing after landing.",
+            "Squash-me-not heard the referee call the match. The saw didn’t.", "Squash + Saw-me-not",
+            stats: new[]{"Damage","1800"},
+            special: new[]{"After landing, stays for 2 seconds and deals 20 damage every 0.2 seconds in a 3×3 area."});
         public static readonly AlmanacEntry Seablock = Plant(
             "Seablock", "Blocks zombies on land and in water.",
             "The lifeguard asked Seablock to clear the swimming lane. Seablock asked which zombies he should start with.",

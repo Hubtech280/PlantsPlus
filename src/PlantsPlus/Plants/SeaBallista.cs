@@ -152,7 +152,8 @@ namespace PlantsPlus.Core
                 prefab,
                 "Sea Ballista",
                 "idle",
-                "shoot"
+                "shoot",
+                "kaiji"
             );
 
             CustomCore.RegisterCustomPlant<
@@ -238,7 +239,8 @@ namespace PlantsPlus.Core
             V11PlantsBootstrap.ApplyNativeShooterControllerWithLocalClips(
                 prefab,
                 "Sea Ballista",
-                PlantType.SpruceBallista
+                PlantType.SpruceBallista,
+                additionalExactClip: "kaiji"
             );
         }
     }
@@ -277,7 +279,8 @@ namespace PlantsPlus.Plants
             V11PlantsBootstrap.ApplyNativeShooterControllerWithLocalClips(
                 gameObject,
                 "Sea Ballista",
-                PlantType.SpruceBallista
+                PlantType.SpruceBallista,
+                additionalExactClip: "kaiji"
             );
         }
 

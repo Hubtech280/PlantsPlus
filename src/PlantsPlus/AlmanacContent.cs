@@ -7,6 +7,16 @@ namespace PlantsPlus.Core
         public string Introduce { get; }
         public string Cost { get; }
 
+        private AlmanacEntry(AlmanacEntry existing, string cost)
+        {
+            Name = existing.Name;
+            Info = existing.Info;
+            Introduce = existing.Introduce;
+            Cost = cost;
+        }
+
+        internal AlmanacEntry WithCost(string cost) => new AlmanacEntry(this, cost);
+
         public AlmanacEntry(
             string name,
             string info,
@@ -54,7 +64,7 @@ namespace PlantsPlus.Core
 
         private static string Bullet(string text)
         {
-            return Red("<color=black>\u2022</color> " + text);
+            return Red("<color=black>-</color> " + text);
         }
 
         private static string LoreWithRecipe(string lore, string recipe)
@@ -499,7 +509,7 @@ namespace PlantsPlus.Core
                     "nearby zombies, dealing half damage to each."
                 ) + "\n" +
                 Bullet(
-                    "Every struck zombie becomes Irradiated for 10 seconds."
+                    "Irradiates susceptible zombies struck by the lightning."
                 ) + "\n" +
                 Bullet(
                     "Every struck zombie has a 25% chance to trigger a " +

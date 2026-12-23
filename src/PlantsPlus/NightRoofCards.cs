@@ -18,6 +18,7 @@ namespace PlantsPlus.Core
         private static bool registered;
         private static Sprite? cardSprite;
         private static Sprite? stormionUpgradeSprite;
+        private static Sprite? moonBloomWhiteSprite;
         private static Texture2D? cardTexture;
         private static Transform? normalCardContainer;
         private static CardUI? normalCardInstance;
@@ -28,6 +29,7 @@ namespace PlantsPlus.Core
         private static Transform? sandboxLobContainer;
         private static Transform? sandboxElectronionContainer;
         private static Transform? sandboxStormionContainer;
+        private static Transform? sandboxMoonBloomContainer;
         private static IZBottomMenu? configuredIZMenu;
         private static bool sandboxMenuMissingLogged;
         private static bool sandboxPageMissingLogged;
@@ -327,6 +329,28 @@ namespace PlantsPlus.Core
 
         internal static void ApplyCardSkin(CardUI card)
         {
+            if (card != null && card.thePlantType == Plants.MoonBloomBootstrap.Kind)
+            {
+                if (card.isExtra)
+                {
+                    card.disabled = true;
+                    card.isAvailable = false;
+                    card.gameObject.SetActive(false);
+                    return;
+                }
+                if (IsSandboxCard(card))
+                {
+                    // The sandbox uses standard packets even for White Cards.
+                    if (card.cardBgType != CardBgType.Default)
+                    {
+                        card.cardBgType = CardBgType.Default;
+                        card.SetImage(CardBgType.Default);
+                    }
+                    return;
+                }
+                ApplyMoonBloomWhiteSkin(card);
+                return;
+            }
             if(card!=null && (int)card.thePlantType==Plants.Stormion.ID)
             {
                 if(card.isExtra)
@@ -387,6 +411,30 @@ namespace PlantsPlus.Core
                     "[Night Roof] Electronion seed background could not " +
                     "be applied: " + exception.Message
                 );
+            }
+        }
+
+        private static void ApplyMoonBloomWhiteSkin(CardUI card)
+        {
+            if (moonBloomWhiteSprite == null)
+            {
+                var current = card.GetComponent<Image>()?.sprite;
+                if (current != null && current.name == "SeedPacket_White")
+                    moonBloomWhiteSprite = current;
+                else if (SeedLibrary.Instance != null)
+                    foreach (var native in SeedLibrary.Instance.GetComponentsInChildren<CardUI>(true))
+                    {
+                        if (native == null || native.thePlantType != PlantType.Present) continue;
+                        var sprite = native.GetComponent<Image>()?.sprite;
+                        if (sprite != null && sprite.name == "SeedPacket_White")
+                        { moonBloomWhiteSprite = sprite; break; }
+                    }
+            }
+            var image = card.GetComponent<Image>();
+            if (image != null && moonBloomWhiteSprite != null)
+            {
+                image.sprite = moonBloomWhiteSprite;
+                image.color = Color.white;
             }
         }
 
@@ -1276,7 +1324,7 @@ namespace PlantsPlus.Core
             card.SetParent(previous.parent,false);card.SetSiblingIndex(index);
         }
 
-        private static void PlaceStormionInUpgradeColumn(Transform card,Transform electronion,Transform? nativeUpgrade)
+        private static void PlaceStormionInUpgradeColumn(Transform card,Transform electronion,Transform? nativeUpgrade,bool almanacOrder=false)
         {
             var page=electronion.parent;if(page==null)return;
             if(nativeUpgrade==null)
@@ -1301,6 +1349,7 @@ namespace PlantsPlus.Core
                 if(nativeAlmanac!=null && ours!=null && nativeAlmanac.background!=null && ours.background!=null)
                     ours.background.sprite=nativeAlmanac.background.sprite;
             }
+            if (almanacOrder) { PlaceCardAfter(card, electronion); return; }
             var grid=page.GetComponent<GridLayoutGroup>();
             int columns=grid!=null && grid.constraint==GridLayoutGroup.Constraint.FixedColumnCount?grid.constraintCount:9;
             // The native Adventure grid is nine columns: column eight is
@@ -1324,11 +1373,6 @@ namespace PlantsPlus.Core
         private static bool EnsureSandboxStormion()
         {
             if(sandboxElectronionContainer==null)return false;
-            if(sandboxStormionContainer!=null && sandboxStormionContainer.parent==sandboxElectronionContainer.parent)
-            {
-                PlaceStormionInUpgradeColumn(sandboxStormionContainer,sandboxElectronionContainer,null);
-                return true;
-            }
             if(sandboxStormionContainer==null || sandboxStormionContainer.parent!=sandboxElectronionContainer.parent)
             {
                 var clone=CreateIZSandboxCard(sandboxElectronionContainer.gameObject,sandboxElectronionContainer.parent,
@@ -1337,7 +1381,23 @@ namespace PlantsPlus.Core
                 sandboxStormionContainer=clone.transform;
             }
             PlaceStormionInUpgradeColumn(sandboxStormionContainer,sandboxElectronionContainer,null);
-            if(sandboxElectronionContainer.parent is RectTransform rect)LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
+            return EnsureSandboxMoonBloom(sandboxStormionContainer);
+        }
+
+        private static bool EnsureSandboxMoonBloom(Transform stormion)
+        {
+            var page = stormion.parent;
+            if (page == null || !Plants.MoonBloomBootstrap.Registered) return false;
+            if (sandboxMoonBloomContainer != null && sandboxMoonBloomContainer.parent == page)
+                return true;
+
+            var clone = CreateIZSandboxCard(stormion.gameObject, page,
+                Plants.MoonBloomBootstrap.Kind, stormion.GetSiblingIndex() + 1, "MoonBloom");
+            if (clone == null) return false;
+            sandboxMoonBloomContainer = clone.transform;
+            if (page is RectTransform rect)
+                LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
+            Plugin.Logger.LogInfo("[Sandbox] Moon Bloom added after Stormion.");
             return true;
         }
 
@@ -1629,6 +1689,12 @@ namespace PlantsPlus.Core
                 if (bounceContainer != null) bounceContainer.SetAsLastSibling();
                 if(stormionContainer!=null && electronionContainer!=null)
                     PlaceStormionInUpgradeColumn(stormionContainer,electronionContainer,null);
+                var moonBloomContainer = FindDirectCardContainer(normalCards, Plants.MoonBloomBootstrap.Kind);
+                if (moonBloomContainer != null && stormionContainer != null)
+                {
+                    NormalizeNormalCardContainer(moonBloomContainer, Plants.MoonBloomBootstrap.Kind, false);
+                    PlaceCardAfter(moonBloomContainer, stormionContainer);
+                }
                 MatchNativeCardRects(firstPage);
                 if (firstPageRect != null)
                 {
@@ -2465,6 +2531,30 @@ namespace PlantsPlus.Core
             return hidden;
         }
 
+        internal static bool PlaceElectronionBeforeBounceInVisibleAlmanac(AlmanacPlantMenu menu)
+        {
+            if (menu == null || menu.cards == null) return false;
+            AlmanacCardUI? electronion = null;
+            AlmanacCardUI? bounce = null;
+            foreach (var card in menu.cards)
+            {
+                if (card == null || !card.gameObject.activeInHierarchy) continue;
+                if (card.PlantType == PlantType.ElectricOnion) electronion = card;
+                else if ((int)card.PlantType == Plants.BounceShroom.ID) bounce = card;
+                if (electronion != null && bounce != null &&
+                    electronion.transform.parent == bounce.transform.parent)
+                {
+                    var moved = electronion.transform;
+                    var anchor = bounce.transform;
+                    if (moved.GetSiblingIndex() + 1 != anchor.GetSiblingIndex())
+                        moved.SetSiblingIndex(Plants.V14FourPlantRules.BeforeSiblingIndex(
+                            moved.GetSiblingIndex(), anchor.GetSiblingIndex(), true));
+                    return true;
+                }
+            }
+            return false;
+        }
+
         internal static void RepairAlmanac(
             AlmanacPlantMenu menu,
             bool resizeScrollableArea = true
@@ -2614,7 +2704,7 @@ namespace PlantsPlus.Core
             {
                 stormion.transform.SetParent(targetParent, false);
                 NormalizeAlmanacCard(stormion, frozenGiftbox);
-                PlaceStormionInUpgradeColumn(stormion.transform,electronion.transform,null);
+                PlaceStormionInUpgradeColumn(stormion.transform, bounceShroom != null ? bounceShroom.transform : electronion.transform, null, almanacOrder:true);
             }
             if (borealOrchid != null)
                 NormalizeAlmanacCard(borealOrchid, frozenGiftbox);
@@ -2723,7 +2813,7 @@ namespace PlantsPlus.Core
 
             Plugin.Logger.LogInfo(
                 "[Night Roof] Almanac placement repaired" +
-                " | Night Roof = Boreal Orchid, Lob-shroom, Electronion, Bounce-shroom; Stormion in native upgrade column" +
+                " | Night Roof = Boreal Orchid, Lob-shroom, Electronion, Bounce-shroom, Stormion" +
                 " | Unlock = " +
                 PlantDataManager.CheckIfPlantUnlock(PlantType.ElectricOnion) +
                 " | Active = " +
@@ -3378,6 +3468,42 @@ namespace PlantsPlus.Core
                     exception.Message);
             }
         }
+
+        private static AlmanacPlantMenu? lastOpenedAlmanac;
+        private static float nextOpeningOrderCheck;
+
+        [HarmonyPostfix]
+        [HarmonyPriority(Priority.Last)]
+        [HarmonyPatch(typeof(AlmanacPlantMenu), "Update")]
+        private static void ReorderOpeningAlmanacPostfix(AlmanacPlantMenu __instance)
+        {
+            // The first page is populated natively, without using the
+            // Unlocked button or the managed ShowPlants detours.
+            if (lastOpenedAlmanac == __instance || Time.unscaledTime < nextOpeningOrderCheck ||
+                __instance.basicCardHead == null || !__instance.basicCardHead.gameObject.activeInHierarchy)
+                return;
+            nextOpeningOrderCheck = Time.unscaledTime + .2f;
+            if (NightRoofCards.PlaceElectronionBeforeBounceInVisibleAlmanac(__instance))
+                lastOpenedAlmanac = __instance;
+        }
+
+        [HarmonyPostfix]
+        [HarmonyPriority(Priority.Last)]
+        [HarmonyPatch(typeof(AlmanacPlantMenu), nameof(AlmanacPlantMenu.LookFirst))]
+        private static void ReorderFirstAlmanacPostfix(AlmanacPlantMenu __instance) =>
+            NightRoofCards.PlaceElectronionBeforeBounceInVisibleAlmanac(__instance);
+
+        [HarmonyPostfix]
+        [HarmonyPriority(Priority.Last)]
+        [HarmonyPatch(typeof(AlmanacPlantMenu), "ShowPlants", new Type[] { typeof(Il2CppSystem.Func<PlantType, bool>) })]
+        private static void ReorderFilteredAlmanacPostfix(AlmanacPlantMenu __instance) =>
+            NightRoofCards.PlaceElectronionBeforeBounceInVisibleAlmanac(__instance);
+
+        [HarmonyPostfix]
+        [HarmonyPriority(Priority.Last)]
+        [HarmonyPatch(typeof(AlmanacPlantMenu), "ShowPlants", new Type[] { typeof(Il2CppSystem.Collections.Generic.List<PlantType>) })]
+        private static void ReorderListedAlmanacPostfix(AlmanacPlantMenu __instance) =>
+            NightRoofCards.PlaceElectronionBeforeBounceInVisibleAlmanac(__instance);
 
         [HarmonyPatch(
             typeof(SeedLibrary.__c__DisplayClass36_0),

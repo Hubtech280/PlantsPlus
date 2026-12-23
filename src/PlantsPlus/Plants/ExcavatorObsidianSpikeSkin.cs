@@ -96,6 +96,9 @@ namespace PlantsPlus.Core
                 var previews = resources._plantPreviews[target];
                 int previewIndex = FindPreviewIndex(previews);
 
+                if (prefabIndex >= 0 && resources.plantPrefabs.TryGetValue(target, out var stock))
+                    NativeNutDustBindings.RestoreExcavator(skinPrefab, stock);
+
                 if (prefabIndex >= 0)
                 {
                     if (!CustomCore.CustomPlantSkinIndex.ContainsKey(target))

@@ -20,6 +20,8 @@ namespace PlantsPlus
             foreach (System.Type type in Tools.GetAllMonoBehaviourTypes(typeof(Plugin).Assembly))
                 if (!ClassInjector.IsTypeRegisteredInIl2Cpp(type))
                     ClassInjector.RegisterTypeInIl2Cpp(type);
+            MixBombCompatibility.Install();
+            ResourceReloadCompatibility.Install();
             MetadataPatchBootstrap.Apply(typeof(Plugin).Assembly);
             OnStart();
             MetadataPatchBootstrap.Apply(typeof(Plugin).Assembly, afterPlantRegistration: true);
@@ -30,13 +32,13 @@ namespace PlantsPlus
         {
             Logger = base.Logger;
 
-            Logger.LogInfo("PvZ Fusion+ 1.5.1 loaded!");
+            Logger.LogInfo("PvZ Fusion+ 1.6.0 loaded!");
             Logger.LogInfo(
                 "PvZ Fusion+ assembly path: " +
                 typeof(Plugin).Assembly.Location
             );
             Logger.LogInfo(
-                "PvZ Fusion+ build marker: 1.5.1-fusion42"
+                "PvZ Fusion+ build marker: 1.6.0-fusion42"
             );
 
             NightRoofCards.OnStart();
@@ -103,12 +105,81 @@ namespace PlantsPlus
             SlimeShroomSkinBootstrap.OnStart();
             BorealOrchidBootstrap.OnStart();
             NightRoofNewFusions.OnStart();
+            try { CrucibleShroomBootstrap.OnStart(); }
+            catch (System.Exception error) { Logger.LogError("[Crucible-shroom] " + error); }
+            try { BarricadeShroomBootstrap.OnStart(); }
+            catch (System.Exception error) { Logger.LogError("[Barricade-shroom] " + error); }
+            try { DoomblockBootstrap.OnStart(AlmanacContent.Doomblock); }
+            catch (System.Exception error) { Logger.LogError("[Doomblock] " + error); }
+            try
+            {
+                BromineShroomBootstrap.OnStart();
+                if (BromineShroomBootstrap.Registered)
+                {
+                    var bromine = AlmanacContent.ForCurrentLanguage(AlmanacContent.BromineShroom);
+                    CustomCore.AddPlantAlmanacStrings(BromineShroomBootstrap.Kind, bromine.Name,
+                        bromine.Info, bromine.Introduce, BromineShroomBootstrap.SunCost);
+                }
+            }
+            catch (System.Exception error) { Logger.LogError("[Bromine-shroom] " + error); }
+            try
+            {
+                CherrytronWoodBootstrap.OnStart();
+                var cherrytron = AlmanacContent.ForCurrentLanguage(AlmanacContent.CherrytronWood);
+                var kind = (Il2Cpp.PlantType)CherrytronWood.ID;
+                if (CustomCore.CustomPlantTypes.Contains(kind))
+                    CustomCore.AddPlantAlmanacStrings(kind, cherrytron.Name,
+                        cherrytron.Info, cherrytron.Introduce, CherrytronWoodBootstrap.NativeCherryWoodCost);
+            }
+            catch (System.Exception error) { Logger.LogError("[Cherrytron-Wood] " + error); }
+            try { DoombusterBootstrap.OnStart(AlmanacContent.Doombuster); }
+            catch (System.Exception error) { Logger.LogError("[Doombuster] " + error); }
+            try { EradictorDroneBootstrap.OnStart(AlmanacContent.EradictorDrone); }
+            catch (System.Exception error) { Logger.LogError("[Eradicator Drone] " + error); }
+            try
+            {
+                PeaMeleeShroomsBootstrap.OnStart();
+                AddDecemberAlmanac(PeaMeleeShroomsBootstrap.PleadKind, AlmanacContent.PleadShroom);
+                AddDecemberAlmanac(PeaMeleeShroomsBootstrap.SpareKind, AlmanacContent.SpareShroom);
+            }
+            catch (System.Exception error) { Logger.LogError("[Plead-shroom / Spare-shroom] " + error); }
+            try
+            {
+                AloeWinterBootstrap.OnStart();
+                AddDecemberAlmanac((Il2Cpp.PlantType)AloeWinter.ID, AlmanacContent.AloeWinter);
+            }
+            catch (System.Exception error) { Logger.LogError("[Aloe Winter] " + error); }
+            try
+            {
+                HexMagnetBootstrap.OnStart();
+                AddDecemberAlmanac((Il2Cpp.PlantType)HexMagnet.ID, AlmanacContent.HexMagnet);
+            }
+            catch (System.Exception error) { Logger.LogError("[Hex-Magnet] " + error); }
+            try { MaizePultBootstrap.OnStart(); AddDecemberAlmanac((Il2Cpp.PlantType)MaizePult.ID, AlmanacContent.MaizePult); }
+            catch (System.Exception error) { Logger.LogError("[Maize-pult] " + error); }
+            try { SnowyNutBootstrap.OnStart(); AddDecemberAlmanac((Il2Cpp.PlantType)SnowyNut.ID, AlmanacContent.SnowyNut); }
+            catch (System.Exception error) { Logger.LogError("[Snowy-nut] " + error); }
+            try { DoomLithopsBootstrap.OnStart(); AddDecemberAlmanac((Il2Cpp.PlantType)DoomLithops.ID, AlmanacContent.DoomLithops); }
+            catch (System.Exception error) { Logger.LogError("[Doom Lithops] " + error); }
+            try { DeluxMortarBootstrap.OnStart(); AddDecemberAlmanac((Il2Cpp.PlantType)DeluxMortarModel.ID, AlmanacContent.DeluxMortar); }
+            catch (System.Exception error) { Logger.LogError("[Delux Mortar] " + error); }
             V13DoublePotsBootstrap.OnStart();
             TachyonColliderBootstrap.OnStart();
             PairPlantsBootstrap.OnStart();
             SpeedyVariants.OnStart();
             ShrapnelBootstrap.OnStart();
             V14FourPlants.OnStart();
+            try { DoomSharpshooterBootstrap.OnStart(); }
+            catch (System.Exception error) { Logger.LogError("[Doom Sharpshooter] " + error); }
+            try
+            {
+                BoomMeNotBootstrap.OnStart();
+                var boom = AlmanacContent.ForCurrentLanguage(AlmanacContent.BoomMeNot);
+                CustomCore.AddPlantAlmanacStrings(BoomMeNotBootstrap.Kind, boom.Name, boom.Info, boom.Introduce, 100);
+            }
+            catch (System.Exception error) { Logger.LogError("[Boom-me-not] " + error); }
+            try { MoonBloomBootstrap.OnStart(); }
+            catch (System.Exception error) { Logger.LogError("[Moon Bloom] " + error); }
             TrioPlants.OnStart();
             RainShroomBootstrap.OnStart();
             FinalPeas.OnStart();
@@ -124,13 +195,26 @@ namespace PlantsPlus
             PumblockSunbuster.OnStart();
             try { Seablock.OnStart(); }
             catch (System.Exception error) { Logger.LogError("[Seablock] " + error); }
+            try { SquashMeNot.OnStart(); }
+            catch (System.Exception error) { Logger.LogError("[Squash-me-not] " + error); }
             TectonicNut.OnStart();
             Core.Shop.RecipeShop.RegisterLocks();
             Zombies.FootballZombillagerBootstrap.OnStart();
         }
 
+        private static void AddDecemberAlmanac(Il2Cpp.PlantType type, AlmanacEntry content)
+        {
+            if (!CustomCore.CustomPlantTypes.Contains(type) || !CustomCore.CustomPlants.ContainsKey(type))
+                return;
+            var entry = AlmanacContent.ForCurrentLanguage(content);
+            int cost = CustomCore.CustomPlants[type].PlantData.cost;
+            CustomCore.AddPlantAlmanacStrings(type, entry.Name, entry.Info, entry.Introduce, cost);
+        }
+
         public override void OnGameInit()
         {
+            MixBombCompatibility.Install();
+            ResourceReloadCompatibility.Install();
             NightRoofCards.OnGameInit();
             NightRoofMap.OnGameInit();
             // The game rebuilds part of TravelDictionary during startup.
@@ -145,6 +229,8 @@ namespace PlantsPlus
             V11ExpansionBootstrap.OnGameInit();
             LogicBloverBootstrap.OnGameInit();
             SolarSharpshooterBootstrap.OnGameInit();
+            DoomSharpshooterBootstrap.OnGameInit();
+            BoomMeNotBootstrap.OnGameInit();
             SeaBallistaBootstrap.OnGameInit();
             PineshooterBootstrap.OnGameInit();
             IcytronionBootstrap.OnGameInit();
@@ -166,6 +252,18 @@ namespace PlantsPlus
             SlimeShroomSkinBootstrap.OnGameInit();
             BorealOrchidBootstrap.OnGameInit();
             NightRoofNewFusions.OnGameInit();
+            CrucibleShroomBootstrap.OnGameInit();
+            BarricadeShroomBootstrap.OnGameInit();
+            BromineShroomBootstrap.OnGameInit();
+            CherrytronWoodBootstrap.OnGameInit();
+            EradictorDroneBootstrap.OnGameInit();
+            PeaMeleeShroomsBootstrap.OnGameInit();
+            AloeWinterBootstrap.OnGameInit();
+            HexMagnetBootstrap.OnGameInit();
+            MaizePultBootstrap.OnGameInit();
+            SnowyNutBootstrap.OnGameInit();
+            DoomLithopsBootstrap.OnGameInit();
+            DeluxMortarBootstrap.OnGameInit();
             V13DoublePotsBootstrap.OnGameInit();
             TachyonColliderBootstrap.OnGameInit();
             CustomSpecialLayers.OnGameInit();
@@ -173,6 +271,7 @@ namespace PlantsPlus
             SpeedyVariants.OnGameInit();
             ShrapnelBootstrap.OnGameInit();
             V14FourPlants.OnGameInit();
+            MoonBloomBootstrap.OnGameInit();
             TrioPlants.OnGameInit();
             RainShroomBootstrap.OnGameInit();
             FinalPeas.OnGameInit();
@@ -186,6 +285,8 @@ namespace PlantsPlus
             LithopsHarvester.OnGameInit();
             TectonicNut.OnGameInit();
             Zombies.FootballZombillagerBootstrap.OnGameInit();
+            NativePlantShadows.RestoreMissingSprites();
+            NativeNutDustBindings.OnGameInit();
             NativeFusionReworks.RefreshStats();
             ExcavatorObsidianSpikeSkinBootstrap.OnGameInit();
 
@@ -204,6 +305,16 @@ namespace PlantsPlus
                 ClassInjector.RegisterTypeInIl2Cpp<SprucePot>();
             if (!ClassInjector.IsTypeRegisteredInIl2Cpp<BorealOrchid>())
                 ClassInjector.RegisterTypeInIl2Cpp<BorealOrchid>();
+            if (!ClassInjector.IsTypeRegisteredInIl2Cpp<BoomMeNot>())
+                ClassInjector.RegisterTypeInIl2Cpp<BoomMeNot>();
+            if (!ClassInjector.IsTypeRegisteredInIl2Cpp<BoomMeNotBigBangStamp>())
+                ClassInjector.RegisterTypeInIl2Cpp<BoomMeNotBigBangStamp>();
+            if (!ClassInjector.IsTypeRegisteredInIl2Cpp<DoomSharpshooter>())
+                ClassInjector.RegisterTypeInIl2Cpp<DoomSharpshooter>();
+            if (!ClassInjector.IsTypeRegisteredInIl2Cpp<MoonBloom>())
+                ClassInjector.RegisterTypeInIl2Cpp<MoonBloom>();
+            if (!ClassInjector.IsTypeRegisteredInIl2Cpp<MoonBloomBoardCall>())
+                ClassInjector.RegisterTypeInIl2Cpp<MoonBloomBoardCall>();
             if (!ClassInjector.IsTypeRegisteredInIl2Cpp<NightRoofMoon>())
                 ClassInjector.RegisterTypeInIl2Cpp<NightRoofMoon>();
             if (!ClassInjector.IsTypeRegisteredInIl2Cpp<BorealWaveRuntime>())

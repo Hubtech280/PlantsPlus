@@ -16,7 +16,6 @@ namespace PlantsPlus.Core
     {
         internal const int BulletID=8059;
         private static bool registered;
-        private static readonly HashSet<int> usedItems=new();
         internal static bool IsFruit(Plant? p)=>p!=null&&((int)p.thePlantType==ChronoFruit.ID||(int)p.thePlantType==ShadowFruit.ID);
         internal static void OnStart()
         {
@@ -67,7 +66,7 @@ namespace PlantsPlus.Core
         }
         internal static void OnGameInit()
         {
-            ChronoFruitWork.Clear();usedItems.Clear();Flags();
+            ChronoFruitWork.Clear();Flags();
             var source=PlantDataManager.GetPlantData(PlantType.MagnetStar);
             foreach(int id in new[]{ChronoFruit.ID,ShadowFruit.ID})
             {
@@ -199,10 +198,8 @@ namespace PlantsPlus.Core
                 if(__instance==null||ChronoFruitRules.FusionResult((int)__instance.thePlantType,(int)type,true)<0)return true;
                 __result=false;
                 if(bucket==null||!SuperaquaShroom.IsLiveBoardPlant(__instance)||GameAPP.theGameStatus!=GameStatus.InGame)return false;
-                if(!usedItems.Add(bucket.GetInstanceID()))return false;
-                RoofFusionWork.Queue(Board.Instance,__instance,ChronoFruit.ID,__instance.thePlantColumn,__instance.thePlantRow);
-                UnityEngine.Object.Destroy(bucket.gameObject);__result=true;
-                Plugin.Logger.LogInfo("[Chrono Fruit] Zombie-dropped device accepted; fusion deferred");
+                __result=RoofFusionWork.QueueDevice(Board.Instance,__instance,ChronoFruit.ID,__instance.thePlantColumn,__instance.thePlantRow,bucket);
+                if(__result)Plugin.Logger.LogInfo("[Chrono Fruit] Portal Heart reserved; consumed only after placement succeeds");
                 return false;
             }
         }

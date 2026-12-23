@@ -40,7 +40,12 @@ namespace PlantsPlus.Core.Shop
             button.transition=Selectable.Transition.ColorTint;
             var colors=button.colors;colors.normalColor=Color.white;
             colors.highlightedColor=new Color(1,.94f,.82f);colors.pressedColor=new Color(.75f,.75f,.75f);
-            colors.selectedColor=Color.white;colors.colorMultiplier=1;colors.fadeDuration=.1f;button.colors=colors;
+            colors.selectedColor=Color.white;colors.colorMultiplier=1;colors.fadeDuration=.1f;
+            // Keep the native PNG's original alpha, including when input is
+            // blocked during entry / modal transitions. Disabled tint can
+            // darken the artwork but must not make the tag ghost through snow.
+            var disabled=colors.disabledColor;disabled.a=1f;colors.disabledColor=disabled;
+            button.colors=colors;
             button.navigation=new Navigation{mode=Navigation.Mode.None};return button;
         }
     }
