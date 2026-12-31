@@ -73,9 +73,12 @@ namespace PlantsPlus.Core
                     0
                 );
                 CustomCore.RegisterCustomNormalCard((PlantType)Plants.BounceShroom.ID, 0);
+                CustomCore.RegisterCustomNormalCard(Plants.NightRoofNewPlants.Reel, 0);
+                CustomCore.RegisterCustomNormalCard(Plants.NightRoofNewPlants.Balloon, 0);
+                CustomCore.RegisterCustomNormalCard(Plants.NightRoofNewPlants.Shadow, 0);
 
                 Plugin.Logger.LogInfo(
-                    "[Night Roof] Four plants registered as normal " +
+                    "[Night Roof] Seven plants registered as normal " +
                     "Adventure cards; pagination repair follows Roof."
                 );
             }
@@ -91,7 +94,7 @@ namespace PlantsPlus.Core
         private static void InstallNativeClassification()
         {
             foreach (PlantType type in new[] { (PlantType)Plants.BorealOrchid.BorealOrchidID,
-                (PlantType)Plants.LobShroom.ID, PlantType.ElectricOnion, (PlantType)Plants.BounceShroom.ID })
+                (PlantType)Plants.LobShroom.ID, PlantType.ElectricOnion, (PlantType)Plants.BounceShroom.ID, Plants.NightRoofNewPlants.Reel, Plants.NightRoofNewPlants.Balloon, Plants.NightRoofNewPlants.Shadow })
             {
                 if (CoreEnums.baiscPlants != null && !CoreEnums.baiscPlants.Contains(type))
                     CoreEnums.baiscPlants.Add(type);
@@ -375,6 +378,7 @@ namespace PlantsPlus.Core
                     card.thePlantType != PlantType.ElectricOnion &&
                     (int)card.thePlantType != Plants.LobShroom.ID &&
                     (int)card.thePlantType != Plants.BounceShroom.ID &&
+                    !Plants.NightRoofNewPlants.IsStarter(card.thePlantType) &&
                     (int)card.thePlantType != Plants.BorealOrchid.BorealOrchidID &&
                     (int)card.thePlantType != Plants.Stormion.ID
                 ) ||
@@ -673,6 +677,9 @@ namespace PlantsPlus.Core
                                     (PlantType)Plants.BounceShroom.ID
                                 ) &&
                                 !ContainsPlant(candidate,(PlantType)Plants.Stormion.ID) &&
+                                !ContainsPlant(candidate,Plants.NightRoofNewPlants.Reel) &&
+                                !ContainsPlant(candidate,Plants.NightRoofNewPlants.Balloon) &&
+                                !ContainsPlant(candidate,Plants.NightRoofNewPlants.Shadow) &&
                                 !ContainsPlant(
                                     candidate,
                                     (PlantType)Plants.BorealOrchid.BorealOrchidID
@@ -774,6 +781,9 @@ namespace PlantsPlus.Core
                 CreateIZSandboxCard(clone, clone.transform.parent,
                     (PlantType)Plants.BounceShroom.ID,
                     clone.transform.GetSiblingIndex() + 1, "BounceShroom");
+                CreateIZSandboxCard(clone, clone.transform.parent, Plants.NightRoofNewPlants.Reel, clone.transform.GetSiblingIndex()+1,"Reelsnare");
+                CreateIZSandboxCard(clone, clone.transform.parent, Plants.NightRoofNewPlants.Balloon, clone.transform.GetSiblingIndex()+3,"BalloonShroom");
+                CreateIZSandboxCard(clone, clone.transform.parent, Plants.NightRoofNewPlants.Shadow, clone.transform.GetSiblingIndex()+4,"ShadowShroom");
                 CreateIZSandboxCard(clone, clone.transform.parent,
                     (PlantType)Plants.BorealOrchid.BorealOrchidID,
                     lobClone.transform.GetSiblingIndex(), "BorealOrchid");
@@ -805,6 +815,11 @@ namespace PlantsPlus.Core
         {
             if (menu == null || menu.plantLibrary == null)
                 return false;
+
+            // 4.3's builder owns the searchable list and pages. The old
+            // clone/move path is incompatible with PVZSearchPages.Apply.
+            if (menu.plantLibrary.GetComponentInChildren<PlantCardPackageBuilder>(true) != null)
+                return true;
 
             if (configuredIZMenu == menu &&
                 sandboxLobContainer != null &&
@@ -962,6 +977,7 @@ namespace PlantsPlus.Core
                                     Plants.LobShroom.ID &&
                                 (int)candidateCard.thePlantType !=
                                     Plants.BounceShroom.ID &&
+                                !Plants.NightRoofNewPlants.IsStarter(candidateCard.thePlantType) &&
                                 (int)candidateCard.thePlantType != Plants.Stormion.ID &&
                                 (int)candidateCard.thePlantType !=
                                     Plants.BorealOrchid.BorealOrchidID
@@ -1033,6 +1049,9 @@ namespace PlantsPlus.Core
                 CreateIZSandboxCard(clone, clone.transform.parent,
                     (PlantType)Plants.BounceShroom.ID,
                     clone.transform.GetSiblingIndex() + 1, "BounceShroom");
+                CreateIZSandboxCard(clone, clone.transform.parent, Plants.NightRoofNewPlants.Reel, clone.transform.GetSiblingIndex()+1,"Reelsnare");
+                CreateIZSandboxCard(clone, clone.transform.parent, Plants.NightRoofNewPlants.Balloon, clone.transform.GetSiblingIndex()+3,"BalloonShroom");
+                CreateIZSandboxCard(clone, clone.transform.parent, Plants.NightRoofNewPlants.Shadow, clone.transform.GetSiblingIndex()+4,"ShadowShroom");
                 sandboxStormionContainer=null;
                 if(!EnsureSandboxStormion())return false;
                 sandboxPageMissingLogged = false;
@@ -1470,6 +1489,9 @@ namespace PlantsPlus.Core
                     FindDirectCardContainer(normalCards, borealType);
                 Transform? bounceContainer =
                     FindDirectCardContainer(normalCards, bounceType);
+                var reelContainer = FindDirectCardContainer(normalCards, Plants.NightRoofNewPlants.Reel);
+                var balloonContainer = FindDirectCardContainer(normalCards, Plants.NightRoofNewPlants.Balloon);
+                var shadowContainer = FindDirectCardContainer(normalCards, Plants.NightRoofNewPlants.Shadow);
                 var currentStormion = FindDirectCardContainer(normalCards, (PlantType)Plants.Stormion.ID);
                 if (currentStormion != null && electronionContainer != null)
                 {
@@ -1487,7 +1509,12 @@ namespace PlantsPlus.Core
                     electronionContainer != null &&
                     lobContainer != null &&
                     borealContainer != null &&
-                    bounceContainer != null &&
+                    bounceContainer != null && reelContainer != null && balloonContainer != null && shadowContainer != null &&
+                    shadowContainer.parent == electronionContainer.parent && shadowContainer.GetSiblingIndex() == balloonContainer.GetSiblingIndex()+1 &&
+                    reelContainer.parent == electronionContainer.parent && balloonContainer.parent == electronionContainer.parent &&
+                    reelContainer.GetSiblingIndex() == electronionContainer.GetSiblingIndex()+1 &&
+                    bounceContainer.GetSiblingIndex() == reelContainer.GetSiblingIndex()+1 &&
+                    balloonContainer.GetSiblingIndex() == bounceContainer.GetSiblingIndex()+1 &&
                     electronionContainer == normalCardContainer &&
                     IsHealthyNormalPair(
                         electronionContainer,
@@ -1686,7 +1713,10 @@ namespace PlantsPlus.Core
                     stormionContainer.SetParent(firstPage, false);
                     stormionContainer.SetAsLastSibling();
                 }
+                if (reelContainer != null) { NormalizeNormalCardContainer(reelContainer,Plants.NightRoofNewPlants.Reel,false); reelContainer.SetParent(firstPage,false); reelContainer.SetAsLastSibling(); }
                 if (bounceContainer != null) bounceContainer.SetAsLastSibling();
+                if (balloonContainer != null) { NormalizeNormalCardContainer(balloonContainer,Plants.NightRoofNewPlants.Balloon,false); balloonContainer.SetParent(firstPage,false); balloonContainer.SetAsLastSibling(); }
+                if (shadowContainer != null) { NormalizeNormalCardContainer(shadowContainer,Plants.NightRoofNewPlants.Shadow,false); shadowContainer.SetParent(firstPage,false); shadowContainer.SetAsLastSibling(); }
                 if(stormionContainer!=null && electronionContainer!=null)
                     PlaceStormionInUpgradeColumn(stormionContainer,electronionContainer,null);
                 var moonBloomContainer = FindDirectCardContainer(normalCards, Plants.MoonBloomBootstrap.Kind);
@@ -2533,28 +2563,36 @@ namespace PlantsPlus.Core
 
         internal static bool PlaceElectronionBeforeBounceInVisibleAlmanac(AlmanacPlantMenu menu)
         {
-            if (menu == null || menu.cards == null) return false;
-            AlmanacCardUI? electronion = null;
-            AlmanacCardUI? bounce = null;
-            foreach (var card in menu.cards)
+            if (menu == null || menu.cards == null || menu.basicCardHead == null || !menu.basicCardHead.gameObject.activeInHierarchy) return false;
+            var grid = menu.basicCardHead;
+            var order = new[] { (PlantType)Plants.BorealOrchid.BorealOrchidID,
+                (PlantType)Plants.LobShroom.ID, PlantType.ElectricOnion, Plants.NightRoofNewPlants.Reel,
+                (PlantType)Plants.BounceShroom.ID, Plants.NightRoofNewPlants.Balloon, Plants.NightRoofNewPlants.Shadow, (PlantType)Plants.Stormion.ID, Plants.MoonBloomBootstrap.Kind };
+            AlmanacCardUI? Find(PlantType kind)
             {
-                if (card == null || !card.gameObject.activeInHierarchy) continue;
-                if (card.PlantType == PlantType.ElectricOnion) electronion = card;
-                else if ((int)card.PlantType == Plants.BounceShroom.ID) bounce = card;
-                if (electronion != null && bounce != null &&
-                    electronion.transform.parent == bounce.transform.parent)
+                AlmanacCardUI? fallback = null;
+                foreach(var c in menu.cards)
                 {
-                    var moved = electronion.transform;
-                    var anchor = bounce.transform;
-                    if (moved.GetSiblingIndex() + 1 != anchor.GetSiblingIndex())
-                        moved.SetSiblingIndex(Plants.V14FourPlantRules.BeforeSiblingIndex(
-                            moved.GetSiblingIndex(), anchor.GetSiblingIndex(), true));
-                    return true;
+                    if(c==null || c.PlantType!=kind || !c.gameObject.activeSelf || c.transform.parent!=grid) continue;
+                    return c;
                 }
+                return fallback;
             }
-            return false;
-        }
+            var snow=Find(PlantType.PineFurnace);
 
+            if(snow==null||snow.transform.parent!=grid)return false;
+            Transform anchor=snow.transform;
+            for(int i=order.Length-1;i>=0;i--)
+            {
+                var card=Find(order[i]);
+                if(card==null)continue;
+                if(card.transform.parent!=grid || card.transform.GetSiblingIndex()+1!=anchor.GetSiblingIndex())
+                    PlaceCardBefore(card.transform,anchor);
+                // Do not change visibility: filters own the active state.
+                anchor=card.transform;
+            }
+            return true;
+        }
         internal static void RepairAlmanac(
             AlmanacPlantMenu menu,
             bool resizeScrollableArea = true
@@ -2708,6 +2746,15 @@ namespace PlantsPlus.Core
             }
             if (borealOrchid != null)
                 NormalizeAlmanacCard(borealOrchid, frozenGiftbox);
+            foreach(var kind in new[]{Plants.NightRoofNewPlants.Reel,Plants.NightRoofNewPlants.Balloon,Plants.NightRoofNewPlants.Shadow,Plants.MoonBloomBootstrap.Kind})
+            {
+                AlmanacCardUI? selected=null;
+                foreach(var c in menu.cards)
+                    if(c!=null&&c.PlantType==kind)
+                    {selected??=c;if(c.transform.parent==targetParent){selected=c;break;}}
+                if(selected!=null){selected.transform.SetParent(targetParent,false);NormalizeAlmanacCard(selected,frozenGiftbox);}
+            }
+            PlaceElectronionBeforeBounceInVisibleAlmanac(menu);
 
             // The card was originally created under Grid2. Normalize all
             // RectTransform data to a native unlocked card after moving it
@@ -2813,7 +2860,7 @@ namespace PlantsPlus.Core
 
             Plugin.Logger.LogInfo(
                 "[Night Roof] Almanac placement repaired" +
-                " | Night Roof = Boreal Orchid, Lob-shroom, Electronion, Bounce-shroom, Stormion" +
+                " | Night Roof = Boreal Orchid, Lob-shroom, Electronion, Reelsnare, Bounce-shroom, Balloon-shroom, Shadow-shroom, Stormion, Moon Bloom" +
                 " | Unlock = " +
                 PlantDataManager.CheckIfPlantUnlock(PlantType.ElectricOnion) +
                 " | Active = " +
@@ -3199,9 +3246,59 @@ namespace PlantsPlus.Core
     [HarmonyPatch]
     internal static class NightRoofCardPatches
     {
+        // The adventure catalogue still needs these cards in its normal list.
+        // Only a native Almanac selection should classify them as non-basic,
+        // just like native upgrade/white cards. Restore the list in a finalizer.
+        private sealed record AlmanacSelectionState(PlantType Kind, bool Removed);
+        private static int specialAlmanacSelection;
+        private static bool IsSpecialAlmanacCard(PlantType type) =>
+            (int)type==Plants.Stormion.ID || type==Plants.MoonBloomBootstrap.Kind;
+
+        [HarmonyPrefix]
+        [HarmonyPriority(Priority.First)]
+        [HarmonyPatch(typeof(AlmanacPlantMenu), nameof(AlmanacPlantMenu.SelectCard), new Type[]{typeof(AlmanacCardUI)})]
+        private static void SpecialAlmanacSelectionPrefix(AlmanacCardUI card,out AlmanacSelectionState? __state)
+        {
+            __state=null;
+            if(card==null || !IsSpecialAlmanacCard(card.PlantType))return;
+            var kind=card.PlantType;var list=CoreEnums.baiscPlants;
+            bool removed=list!=null&&list.Remove(kind);
+            __state=new AlmanacSelectionState(kind,removed);
+            specialAlmanacSelection++;
+
+        }
+
+        [HarmonyFinalizer]
+        [HarmonyPatch(typeof(AlmanacPlantMenu), nameof(AlmanacPlantMenu.SelectCard), new Type[]{typeof(AlmanacCardUI)})]
+        private static Exception? SpecialAlmanacSelectionFinalizer(Exception? __exception,AlmanacSelectionState? __state)
+        {
+            if(__state==null)return __exception;
+            specialAlmanacSelection=Math.Max(0,specialAlmanacSelection-1);
+            var list=CoreEnums.baiscPlants;
+            if(__state.Removed&&list!=null&&!list.Contains(__state.Kind))
+                list.Add(__state.Kind);
+            return __exception;
+        }
+        // Left-click on a card can invoke ClassicMix directly before reaching
+        // SelectCard. Scope the classification around the entire native click.
+        [HarmonyPrefix]
+        [HarmonyPriority(Priority.First)]
+        [HarmonyPatch(typeof(AlmanacCardUI), nameof(AlmanacCardUI.OnPointerClick))]
+        private static void SpecialAlmanacClickPrefix(AlmanacCardUI __instance,out AlmanacSelectionState? __state) =>
+            SpecialAlmanacSelectionPrefix(__instance,out __state);
+
+        [HarmonyFinalizer]
+        [HarmonyPatch(typeof(AlmanacCardUI), nameof(AlmanacCardUI.OnPointerClick))]
+        private static Exception? SpecialAlmanacClickFinalizer(Exception? __exception,AlmanacSelectionState? __state) =>
+            SpecialAlmanacSelectionFinalizer(__exception,__state);
+
+        [HarmonyPrefix]
+        [HarmonyPriority(Priority.First)]
+        [HarmonyPatch(typeof(AlmanacPlantMenu), nameof(AlmanacPlantMenu.ClassicMix))]
+        private static bool NoClassicMixForSpecialCards(PlantType thePlantType) => !IsSpecialAlmanacCard(thePlantType);
         [HarmonyPostfix]
         [HarmonyPriority(Priority.Last)]
-        [HarmonyPatch(typeof(SeedLibrary), "_SetNormalCards_b__16_0")]
+        [HarmonyPatch(typeof(SeedLibrary), "_SetNormalCards_b__44_0")]
         private static void NormalCardCreatedPostfix(CardUI card)
         {
             NightRoofCards.ApplyAdventureCardSwap(card);
@@ -3215,10 +3312,12 @@ namespace PlantsPlus.Core
             ref bool __result
         )
         {
+            if(specialAlmanacSelection>0 && IsSpecialAlmanacCard(thePlantType)) {__result=false;return;}
             if (thePlantType == PlantType.ElectricOnion ||
                 (int)thePlantType == Plants.Stormion.ID ||
                 (int)thePlantType == Plants.LobShroom.ID ||
                 (int)thePlantType == Plants.BounceShroom.ID ||
+                Plants.NightRoofNewPlants.IsStarter(thePlantType) ||
                 (int)thePlantType == Plants.BorealOrchid.BorealOrchidID ||
                 thePlantType == PlantType.EndoFlame ||
                 thePlantType == PlantType.Gravebuster)
@@ -3247,6 +3346,7 @@ namespace PlantsPlus.Core
                 (int)thePlantType == Plants.Stormion.ID ||
                 (int)thePlantType == Plants.LobShroom.ID ||
                 (int)thePlantType == Plants.BounceShroom.ID ||
+                Plants.NightRoofNewPlants.IsStarter(thePlantType) ||
                 (int)thePlantType == Plants.BorealOrchid.BorealOrchidID)
                 __result = NightRoofAvailability.ProgressUnlocked;
         }
@@ -3307,6 +3407,66 @@ namespace PlantsPlus.Core
             NightRoofCards.RepairCardsAfterCustomizeLibCreation();
         }
 
+        // 4.3 builds the Main adventure category from the native enum list,
+        // creates native 63-card pages, then registers each card in PVZSearchPages.
+        // Adjust the input only; cloning/reparenting already registered cards
+        // leaves stale search-page memberships and causes duplicated overflow.
+        [HarmonyPrefix]
+        [HarmonyPriority(Priority.First)]
+        [HarmonyPatch(typeof(PlantCardPackageBuilder), "RegisterGroup")]
+        private static void NativeIZMainGroupPrefix(
+            string name,
+            ref Il2CppSystem.Collections.Generic.List<PlantType> plants)
+        {
+            if (!NightRoofNativeSandboxOrder.IsAdventureGroup(name) || plants == null)
+                return;
+            try
+            {
+                var ids = new int[plants.Count];
+                for (int i = 0; i < plants.Count; i++)
+                    ids[i] = (int)plants[i];
+
+                var row = new[]
+                {
+                    (int)Plants.BorealOrchid.BorealOrchidID,
+                    Plants.LobShroom.ID,
+                    (int)PlantType.ElectricOnion,
+                    (int)Plants.NightRoofNewPlants.Reel,
+                    Plants.BounceShroom.ID,
+                    (int)Plants.NightRoofNewPlants.Balloon,
+                    (int)Plants.NightRoofNewPlants.Shadow,
+                    Plants.Stormion.ID,
+                    (int)Plants.MoonBloomBootstrap.Kind
+                };
+                foreach (int id in row)
+                {
+                    if (!GameAPP.resourcesManager.plantPreviews.ContainsKey((PlantType)id))
+                    {
+                        Plugin.Logger.LogWarning("[Sandbox 4.3] Missing registered preview " + id + "; native list preserved.");
+                        return;
+                    }
+                }
+                if (!NightRoofNativeSandboxOrder.TryBuild(ids, (int)PlantType.SnowPresent,
+                    row, id => (int)NightRoofCards.SwapAdventureCardType((PlantType)id),
+                    out int[] ordered))
+                {
+                    Plugin.Logger.LogWarning("[Sandbox 4.3] Unknown native Main layout; native list preserved.");
+                    return;
+                }
+                var replacement = new Il2CppSystem.Collections.Generic.List<PlantType>();
+                foreach (int id in ordered)
+                    replacement.Add((PlantType)id);
+                plants = replacement;
+                Plugin.Logger.LogInfo("[Sandbox 4.3] Adventure group registered through native pagination | input=" +
+                    ids.Length + " | ordered=" + ordered.Length + " | distinct=" +
+                    System.Linq.Enumerable.Count(System.Linq.Enumerable.Distinct(ordered)) + " | page size=63");
+            }
+            catch (Exception exception)
+            {
+                Plugin.Logger.LogWarning("[Sandbox 4.3] Main native registration fallback: " + exception);
+            }
+        }
+
         // The IZ sandbox uses a direct Grid/Main/Page1 hierarchy rather than
         // SeedLibrary. Retry until that hierarchy has finished loading.
         [HarmonyPostfix]
@@ -3322,6 +3482,8 @@ namespace PlantsPlus.Core
                 return;
             }
 
+            if (__instance.plantLibrary.GetComponentInChildren<PlantCardPackageBuilder>(true) != null)
+                return;
             NightRoofCards.EnsureSandboxElectronion(__instance);
             NightRoofCards.RepairSandboxAdventureRoleSwap(
                 __instance.plantLibrary
@@ -3479,7 +3641,8 @@ namespace PlantsPlus.Core
         {
             // The first page is populated natively, without using the
             // Unlocked button or the managed ShowPlants detours.
-            if (lastOpenedAlmanac == __instance || Time.unscaledTime < nextOpeningOrderCheck ||
+            if (lastOpenedAlmanac == __instance) { ClassicFusionSlots.RememberFirstLayout(__instance); return; }
+            if (Time.unscaledTime < nextOpeningOrderCheck ||
                 __instance.basicCardHead == null || !__instance.basicCardHead.gameObject.activeInHierarchy)
                 return;
             nextOpeningOrderCheck = Time.unscaledTime + .2f;
@@ -3506,14 +3669,14 @@ namespace PlantsPlus.Core
             NightRoofCards.PlaceElectronionBeforeBounceInVisibleAlmanac(__instance);
 
         [HarmonyPatch(
-            typeof(SeedLibrary.__c__DisplayClass36_0),
+            typeof(SeedLibrary.__c__DisplayClass66_0),
             "_RegisterGroupButton_b__1"
         )]
         private static class PreviousLoadoutGiftboxPatch
         {
             [HarmonyPostfix]
             private static void Postfix(
-                SeedLibrary.__c__DisplayClass36_0 __instance
+                SeedLibrary.__c__DisplayClass66_0 __instance
             )
             {
                 if (__instance == null || __instance.group == null ||

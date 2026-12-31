@@ -12,6 +12,14 @@ namespace PlantsPlus.Core
     {
         private static bool registered;
         private static Sprite? biuSprite;
+        private static Sprite? classicBiuSprite;
+        private static GameObject? classicSource, classicPrefab, classicPreview;
+        private const string ClassicLabel = "IcytronionClassic";
+        private const string ClassicPrefabName = "IcytronionClassicSkinPrefab";
+        private static bool IsClassic(GameObject? obj) => obj != null &&
+            (obj.name.StartsWith(ClassicPrefabName, StringComparison.Ordinal) || FindChild(obj.transform, "scarf") != null);
+        private static Sprite? ArcSprite(Plant? plant) => plant != null && IsClassic(plant.gameObject)
+            ? classicBiuSprite ?? biuSprite : biuSprite;
         private static bool firstAttackLogged;
         private static bool firstColdLogged;
         private static bool firstFreezeLogged;
@@ -27,6 +35,7 @@ namespace PlantsPlus.Core
             try
             {
                 RegisterPlant();
+                LoadClassicSkin();
                 InstallTypeFlags();
             }
             catch (Exception exception)
@@ -50,6 +59,8 @@ namespace PlantsPlus.Core
 
             AlmanacCompatibility.RefreshLoadedData();
             ConfigureRegisteredPrefab();
+            NormalizeRedesign();
+            PublishClassicSkin();
         }
 
         private static void RegisterPlant()
@@ -146,6 +157,53 @@ namespace PlantsPlus.Core
             );
         }
 
+        private static void LoadClassicSkin()
+        {
+            try
+            {
+                var bundle = CustomCore.GetAssetBundle(typeof(IcytronionBootstrap).Assembly,
+                    "PlantsPlus.Resources.AssetBundles.icytronion_classic");
+                classicSource = bundle?.GetAsset<GameObject>("ElectricOnionPrefab");
+                classicPreview = bundle?.GetAsset<GameObject>("ElectricOnionPreview");
+                var visual = bundle?.GetAsset<GameObject>("ElectricOnion");
+                if (bundle == null || classicSource == null || classicPreview == null || visual == null)
+                    throw new InvalidOperationException("Classic skin bundle assets missing.");
+                classicBiuSprite = FindBiuSprite(visual);
+                V11PlantsBootstrap.IsolateAnimationClips(bundle, classicSource, ClassicLabel, "io_idle", "io_shoot", "io_electric");
+                classicPreview.name = "IcytronionClassicSkinPreview";
+                Plugin.Logger.LogInfo("[Skin] Classic Icytronion artwork and local clips loaded.");
+            }
+            catch(Exception e) { Plugin.Logger.LogError("[Skin] Classic Icytronion: " + e); }
+        }
+        private static void PublishClassicSkin()
+        {
+            if (classicSource == null || classicPreview == null) return;
+            try
+            {
+                var kind = (PlantType)Plants.Icytronion.IcytronionID;
+                var stock = NativeSkinRegistration.Stock(kind);
+                if(stock == null) return;
+                if(classicPrefab == null)
+                {
+                    classicPrefab = NativeSkinRegistration.CreateTemplate(classicSource, ClassicPrefabName, go =>
+                    {
+                        NativePlantRegistration.Attach(go, (int)kind, "Prismflower",
+                            Il2CppInterop.Runtime.Il2CppType.Of<Plants.Icytronion>());
+                        var plant=go.GetComponent<Plant>();var donor=stock.GetComponent<Plant>();
+                        if(plant==null||donor==null)throw new InvalidOperationException("Icytronion skin donor unavailable.");
+                        NativeSkinRegistration.CopyNativeFields(plant,donor);
+                        plant.axis=go.transform.Find("Shadow")??go.transform;
+                        plant.anim=go.GetComponentInChildren<Animator>(true);plant.rb=go.GetComponent<Rigidbody2D>();
+                        ConfigureInstance(go);
+                        Plants.NightRoofNewPlants.PrepareShadow(plant);
+                    });
+                }
+                int index=NativeSkinRegistration.Publish(kind,classicPrefab,classicPreview);
+                if(index>=0)Plugin.Logger.LogInfo("[Skin] Classic Icytronion native index "+index);
+            }
+            catch(Exception e) { Plugin.Logger.LogError("[Skin] Classic Icytronion publication: "+e); }
+        }
+
         private static Sprite? FindBiuSprite(GameObject prefab)
         {
             SpriteRenderer[] renderers =
@@ -211,7 +269,7 @@ namespace PlantsPlus.Core
 
                 V11PlantsBootstrap.ApplyNativeShooterControllerWithLocalClips(
                     instance,
-                    "Icytronion",
+                    IsClassic(instance) ? ClassicLabel : "Icytronion",
                     PlantType.ElectricOnion
                 );
             }
@@ -224,6 +282,40 @@ namespace PlantsPlus.Core
             }
         }
 
+        // Match the native Electronion body footprint, rather than copying the
+        // previous skin's scale (the redesign's sprite uses a different PPU).
+        // Only the default redesign is touched. The old skin stays unchanged.
+        private static void NormalizeRedesign()
+        {
+            var kind = (PlantType)Plants.Icytronion.IcytronionID;
+            var target = NativeSkinRegistration.Stock(kind);
+            var donor = NativeSkinRegistration.Stock(PlantType.ElectricOnion);
+            if (target == null || donor == null || IsClassic(target)) return;
+            var body = target.transform.Find("body")?.GetComponent<SpriteRenderer>();
+            var nativeBody = donor.transform.Find("body")?.GetComponent<SpriteRenderer>();
+            if (body?.sprite == null || nativeBody?.sprite == null) return;
+            float bodyWidth = body.sprite.bounds.size.x * Mathf.Abs(body.transform.localScale.x);
+            float nativeWidth = nativeBody.sprite.bounds.size.x * Mathf.Abs(nativeBody.transform.localScale.x);
+            if (bodyWidth < .001f || nativeWidth < .001f) return;
+            float ratio = nativeWidth / bodyWidth;
+            target.transform.localScale = donor.transform.localScale * ratio;
+            var shadow = target.transform.Find("Shadow")?.GetComponent<SpriteRenderer>();
+            var nativeShadow = donor.transform.Find("Shadow")?.GetComponent<SpriteRenderer>();
+            if (shadow != null && nativeShadow?.sprite != null)
+            {
+                // The authored shadow used the plant's sprite material and a
+                // white tint. The native shadow uses its own material + black.
+                // Equal world footprint now that both body widths match.
+                shadow.sprite = nativeShadow.sprite;
+                shadow.sharedMaterial = nativeShadow.sharedMaterial;
+                shadow.color = nativeShadow.color;
+                shadow.sortingLayerID = nativeShadow.sortingLayerID;
+                shadow.sortingOrder = nativeShadow.sortingOrder;
+                shadow.transform.localScale = nativeShadow.transform.localScale / ratio;
+                shadow.enabled = true;
+            }
+            Plugin.Logger.LogInfo($"[Icytronion redesign] Native body width={nativeWidth * donor.transform.localScale.x:F3}, scale={target.transform.localScale.x:F3} ratio={ratio:F3}; native shadow footprint.");
+        }
         private static void ConfigureRegisteredPrefab()
         {
             try
@@ -376,7 +468,7 @@ namespace PlantsPlus.Core
                 if (!DamageTarget(source, target, chainDamage))
                     continue;
 
-                SpawnBiu(primary, target);
+                SpawnBiu(ZombieAnchor(primary), ZombieAnchor(target), ArcSprite(source));
                 hitCount++;
             }
 
@@ -485,12 +577,16 @@ namespace PlantsPlus.Core
                     continue;
                 }
 
-                if (Math.Abs(
+                if (!ElectronionTargeting.CanSupport(support, source))
+                    continue;
+
+                if (!ElectronionTargeting.IsExplicitSupport(support, source) &&
+                    (Math.Abs(
                         support.thePlantColumn - sourceColumn
                     ) > 2 ||
                     Math.Abs(
                         support.thePlantRow - sourceRow
-                    ) > 2)
+                    ) > 2))
                 {
                     continue;
                 }
@@ -749,12 +845,12 @@ namespace PlantsPlus.Core
 
         private static void SpawnBiu(Plant source, Prismflower target)
         {
-            SpawnBiu(PlantAnchor(source), PlantAnchor(target));
+            SpawnBiu(PlantAnchor(source), PlantAnchor(target), ArcSprite(target));
         }
 
         private static void SpawnBiu(Prismflower source, Zombie target)
         {
-            SpawnBiu(PlantAnchor(source), ZombieAnchor(target));
+            SpawnBiu(PlantAnchor(source), ZombieAnchor(target), ArcSprite(source));
         }
 
         private static void SpawnBiu(Zombie source, Zombie target)
@@ -772,9 +868,9 @@ namespace PlantsPlus.Core
             SpawnBiu(source, target);
         }
 
-        private static void SpawnBiu(Vector3 start, Vector3 end)
+        private static void SpawnBiu(Vector3 start, Vector3 end, Sprite? skinSprite = null)
         {
-            Sprite? sprite = biuSprite;
+            Sprite? sprite = skinSprite ?? biuSprite;
 
             if (sprite == null)
                 return;

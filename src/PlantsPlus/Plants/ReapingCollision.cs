@@ -2,7 +2,6 @@ using CustomizeLib.MelonLoader;
 using HarmonyLib;
 using Il2Cpp;
 using System;
-using System.Reflection;
 using UnityEngine;
 
 namespace PlantsPlus.Core
@@ -11,13 +10,6 @@ namespace PlantsPlus.Core
     {
         private const int TrophyHunterBuffId = 46;
         private static bool registered;
-        private static readonly MethodInfo? GetEnergyMethod =
-            AccessTools.Method(
-                typeof(UltimateJalapeno),
-                "GetEnergy",
-                new[] { typeof(int) }
-            );
-
         internal static int BuffId { get; private set; } = -1;
 
         internal static void OnStart()
@@ -102,27 +94,13 @@ namespace PlantsPlus.Core
         {
             int previousCharges = reaper.count;
 
-            try
+            // In 4.3 CountKill awards a charge by increasing count and
+            // refreshing the native text. Do not call CountKill here: that
+            // also increments kill progress and can select a different plant.
+            if (reaper.count < chargeCap)
             {
-                if (GetEnergyMethod == null)
-                    throw new MissingMethodException(
-                        typeof(UltimateJalapeno).FullName,
-                        "GetEnergy"
-                    );
-
-                GetEnergyMethod.Invoke(reaper, new object[] { chargeCap });
-            }
-            catch (Exception exception)
-            {
-                // Preserve the mechanic even if a future game build renames
-                // the native visual-refresh method.
-                if (reaper.count < chargeCap)
-                    reaper.count++;
-
-                Plugin.Logger.LogWarning(
-                    "[Reaping Collision] Native charge refresh failed; " +
-                    "used field fallback: " + exception.GetBaseException().Message
-                );
+                reaper.count++;
+                reaper.UpdateText();
             }
 
             Plugin.Logger.LogInfo(

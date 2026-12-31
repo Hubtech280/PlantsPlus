@@ -125,7 +125,7 @@ namespace PlantsPlus.Core
             {
                 string seconds = packet.Recharge.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
                 english = english.WithCost("Cost: " + Red(packet.Sun + " Sun") + "\nRecharge: " + Red(seconds + "s"));
-                chinese = chinese.WithCost("阳光消耗：" + Red(packet.Sun + " 阳光") + "\n冷却时间：" + Red(seconds + "秒"));
+                chinese = chinese.WithCost("花费：<color=red>" + packet.Sun + "</color>\n冷却时间：<color=red>" + seconds + "秒</color>");
                 french = french.WithCost("Coût : " + Red(packet.Sun + " soleils") + "\nRecharge : " + Red(seconds.Replace('.', ',') + " s"));
             }
 
@@ -156,27 +156,26 @@ namespace PlantsPlus.Core
         public static readonly AlmanacEntry FlurryShroom = Plant(
             "Flurry-shroom", "Flurry-shroom accelerates like Speedy-shroom and fires Snow Pea projectiles. Entering fear freezes nearby zombies.",
             "Flurry-shroom promised a gentle breeze. The forecast is now buried under the snow, and he would rather not go outside to check it.",
-            "Peashooter + Scaredy-shroom + Ice-shroom", special: new[] {
-                "Retains Speedy-shroom's native acceleration, fear and recovery.",
+            "Peashooter + Scaredy-shroom + Ice-shroom", stats: new[] { "Damage", "20/1.5s" }, special: new[] {
+                "Each shot increases attack speed by 5% up to +150%; each 5% increase adds one damage. Fear resets the boost.",
                 "Fires native Snow Pea projectiles with their usual chilling effect.",
                 "Entering fear freezes hostile zombies in the centered 5 x 5 area for 4s. One pulse per fear episode, rearmed after recovery.",
-                "Card statistics match Speedy-shroom. Fuse Speedy-shroom with Ice-shroom, or Ice Scaredy-shroom with Peashooter." });
+                "Fuse Speedy-shroom with Ice-shroom, or Ice Scaredy-shroom with Peashooter." });
         public static readonly AlmanacEntry SpeediestShroom = Plant(
             "Speediest-shroom", "Speediest-shroom fires two successive shots. The first gains half Speedy-shroom's normal speed boost; the second gains the full boost.",
             "Speediest-shroom arrived early for his own surprise party. Twice. His friends are still deciding which arrival to celebrate.",
-            "Speedy-shroom + Peashooter", special: new[] {
-                "Two shots 0.15s apart. First-shot native speed gain x0.5; second-shot native speed gain x1, retaining the native cap.",
-                "Preserves native fear, recovery and card statistics. Becoming scared cancels a pending second shot." });
+            "Speedy-shroom + Peashooter", stats: new[] { "Damage", "20 x2/1.5s" }, special: new[] {
+                "Two shots 0.15s apart: first adds 2.5% attack speed, second adds 5%, up to +150%.",
+                "Fear resets the speed boost and cancels a pending second shot." });
 
         public static readonly AlmanacEntry RepeatatoMine = Plant(
             "Repeatato Mine",
             "Repeatato Mine inherits Peatato Mine's explosive temper, but fires two successive shots.",
             "Repeatato Mine always checks everything twice. He counts the zombies twice, checks the fuse twice, and signs every letter twice. His pen supplier is delighted.",
             "Peashooter + Peatato Mine",
-            special: new[] {
-                "Fires two shots 0.15s apart per attack. Each shot retains Peatato Mine's damage.",
-                "Retains native arming, faster attacks as zombies approach, and the native death explosion.",
-                "Card statistics match Peatato Mine; only the attack gains a second shot."
+            stats: new[] { "Damage", "30 x2/1.5s" }, special: new[] {
+                "Fires two potato peas 0.15s apart per attack, each dealing 30 damage.",
+                "Can shoot before emerging. Attack interval decreases as zombies approach, down to 0.5s. Death launches 36 potato peas in a ring."
             });
 
         public static readonly AlmanacEntry SprucePot = Plant(
@@ -192,7 +191,7 @@ namespace PlantsPlus.Core
         public static readonly AlmanacEntry BigCrunchweed = Plant(
             "Big Crunchweed", "Big Crunchweed repels nearby zombies with explosive contact attacks and can release a miniature Big Crunch Squash.",
             "Big Crunchweed calls it a small gardening experiment. The garden has requested a second opinion.", "Big Crunch Squash + Spikeweed", usage:"Odyssey Mode | Strong Odyssey",
-            special:new[]{"Contact attacks damage and knock back zombies, with an explosion at impact.","Each attack that hits a zombie has a 35% chance to release a native miniature Big Crunch Squash: six forward hops, explosions on landing and twelve cosmic fragments on the final landing.","Miniature damage is one eighth of Big Crunch Squash's damage. Other card statistics match Squashweed."});
+            stats: new[] { "Damage", "20/1.5s" }, special:new[]{"Contact attacks damage and knock back zombies, with an explosion at impact.","Each attack that hits a zombie has a 35% chance to release a native miniature Big Crunch Squash: six forward hops, explosions on landing and twelve cosmic fragments on the final landing.","Each miniature deals 450 base damage (one eighth of Big Crunch Squash's 3600)."});
         public static readonly AlmanacEntry Lureweed = Plant(
             "Lureweed", "Lureweed hurts zombies that step on it, dealing twice as much contact damage to those carrying metal equipment.",
             "Lureweed insists the sign says FREE PARKING, not FREE PIERCING. The buckets disagree.", "Spikeweed + Magnet-shroom",
@@ -247,7 +246,7 @@ namespace PlantsPlus.Core
         public static readonly AlmanacEntry FlashpointShroom = Plant(
             "Flashpoint-shroom", "Flashpoint-shroom fires Apeacalypse Minigun's projectiles, with a 20% chance per shot of an additional ice spore.",
             "Flashpoint-shroom keeps a fire extinguisher and a blanket nearby. Neither is for him.", "Flurry-shroom + Spicicle",usage:"Odyssey Mode | Strong Odyssey",
-            special:new[]{"On becoming scared, self-destructs, freezes hostile zombies on screen for 4 seconds and burns its lane with a Jalapeno effect.","Flurry-, Speedy- and Speediest-shroom in the surrounding 5 x 5 gain 25% damage and firing speed. Multiple auras do not stack; leaving range removes the bonus.","Unspecified card statistics match Flurry-shroom."});
+            stats: new[] { "Damage", "20/1.5s" }, special:new[]{"On becoming scared, self-destructs, freezes hostile zombies on screen for 4 seconds and burns its lane with a Jalapeno effect.","Flurry-, Speedy- and Speediest-shroom in the surrounding 5 x 5 gain 25% damage and firing speed. Multiple auras do not stack; leaving range removes the bonus."});
         public static readonly AlmanacEntry MoonBloom = Plant(
             "Moon Bloom", "Moon Bloom calls down the Night Roof moon, then disappears.",
             "The neighbors asked her to turn down the moon. Moon Bloom misunderstood and brought it closer.",
@@ -257,22 +256,31 @@ namespace PlantsPlus.Core
                 "An active Blood Moon is not replaced." });
 
         public static readonly AlmanacEntry Stormion = Plant(
-            "Stormion", "Stormion strikes up to three nearby zombies with lightning that can jump to further targets.",
+            "Stormion", "Sends thunderclouds to electrocute zombies.",
             "Stormion checked the forecast. Three chances of lightning, all at once.", "Upgrade card on Electronion",
-            stats: new[] { "Damage", "100/1.5s", "Range", "5 x 5" },
+            stats: new[] { "Damage", "100/1.5s" },
             special: new[] {
                 "Upgrade card: plant on Electronion, never on an empty tile. Available in the Night Roof upgrade column.",
-                "Chooses the three nearest hostile zombies within a centered 5 x 5 square.",
-                "Each branch can jump twice, choosing the nearest unused hostile within 1.6 units of the previous target. Each jump deals half the initial hit's damage: 100, 50, 50 without bonuses.",
-                "A zombie is hit at most once per volley, across all branches: nine targets maximum."
+                "Up to three clouds select three different random hostile zombies anywhere on the lawn.",
+                "Each cloud travels above its target and repeatedly electrocutes it until it dies. It then returns to Stormion before seeking another target."
             });
+        public static readonly AlmanacEntry Blizzarnion = Plant(
+            "Blizzarnion", "Sends icy thunderclouds to electrocute and chill zombies.",
+            "Blizzarnion writes the weather forecast in ice crystals. The other plants still have trouble reading it: by the time they reach the weekend, their leaves are numb.", "Stormion + Ice-shroom",
+            stats: new[] { "Damage", "100/1.5s" },
+            special: new[] { "Up to three clouds target different random hostile zombies anywhere on the lawn.", "Each cloud follows its target, striking and applying Chill until the zombie dies. The cloud then returns to Blizzarnion before seeking another target." });
+        public static readonly AlmanacEntry AuroraCabbage = Plant(
+            "Aurora Cabbage", "Hurls six radiant cabbages and summons an auroral moon.",
+            "Aurora Cabbage used to collect postcards of distant skies. Now the other plants send him their photographs: somehow, no two nights under his aurora ever look quite the same.", "Selene Cabbage + Subzero Star", usage: "Odyssey Mode | Ultimizer",
+            stats: new[] { "Toughness", "300", "Damage", "800 x 6/2s", "Recharge", "60s" },
+            special: new[] { "Costs 1000 Sun. Each of the six cabbages deals 800 base damage and freezes zombies.", "Automatically summons a moon every 30s; the 1000-coin ultimate also summons it. The moon lasts 30s and restores 700 HP per second to plants for each Aurora Cabbage on the lawn.", "The moon deals 4800 damage per second to hostile zombies and freezes them." });
 
         public static readonly AlmanacEntry ShrapnelShroom = Plant(
             "Shrapnel-shroom", "Shrapnel-shroom fires piercing poison shards and stacks up to three on one tile like Puff-shroom. Its special shot can turn a poisoned victim into a toxic cloud or a black hole.",
             "Shrapnel-shroom labels every crate with a skull, then a second skull for clarity. Axion Orbiter asked for a safety manual. He sent a third skull.",
             "SP Gatling Icicle-shroom + Axion Orbiter", usage: "Odyssey Mode | Ultimizer",
-            special: new[] {
-                "Card cost, recharge, Toughness, base damage and attack interval match SP Gatling Icicle-shroom.",
+            stats: new[] { "Damage", "40/1.5s" }, special: new[] {
+                "Base damage is 40 per normal shot; every fourth is a special shot.",
                 "Retains the three normal shots and fourth special shot, native penetration and Odyssey splitting modifier. Poison replaces Chill and Cryo points: each surviving hit applies Toxic Effect for 10s and 5 Poison points.",
                 "Poisoned targets receive the SP damage bonus instead of frozen targets. Special shots retain their native 12x base damage and deal 48x base damage against already poisoned targets.",
                 "Only a direct special-shot kill of an already poisoned zombie triggers a field: 75% a native Poison Cloud, 25% Axion Orbiter's native black hole instead. Never both.",
@@ -714,7 +722,7 @@ namespace PlantsPlus.Core
             "Ice-Lord Cactus insists the frozen crown is not attached to his head. Nobody has been brave enough to verify the claim.",
             "Ice Cactus + Iceberg-shroom",
             "Odyssey Mode",
-            new[] { "Ground Attack", "20×3/2s", "Air Attack", "80/1s" },
+            new[] { "Ground Attack", "40×3/2s", "Air Attack", "160/1s" },
             new[]
             {
                 "Fires three Ice Cactus projectiles against grounded targets and one raised projectile against airborne targets.",
@@ -729,7 +737,7 @@ namespace PlantsPlus.Core
             "Scovilia Pepper unleashes Jalapeno fire across three lanes at once.",
             "Scovilia Pepper stopped measuring heat in Scoville units after the thermometer resigned.",
             "Jalapeno + Jalapeno",
-            stats: new[] { "Damage", "Jalapeno damage", "Range", "3 lanes" },
+            stats: new[] { "Damage", "1800", "Range", "3 lanes" },
             special: new[]
             {
                 "Burns every zombie in its own lane and both adjacent lanes."
@@ -742,7 +750,7 @@ namespace PlantsPlus.Core
             "Atomray-shroom says the blue warning glow is simply a courteous reminder to stand somewhere else.",
             "",
             "Odyssey Mode",
-            new[] { "Damage", "40/1.5s", "Demise Chance", "25% per attack" },
+            new[] { "Damage", "10/1.5s", "Demise Chance", "25% per attack" },
             new[]
             {
                 "The ray slows its target for 3 seconds.",
@@ -839,31 +847,94 @@ namespace PlantsPlus.Core
         public static readonly AlmanacEntry Bamboom = Plant(
             "Bamboom", "Bamboom takes hits like Bamblock, heals from nearby Cherry Bomb blasts and explodes when defeated.",
             "Bamboom has been put in charge of the fireworks. He's sorted the colours, checked the fuses and prepared a little speech. Nobody asked for the speech. He practises it anyway, very quietly, while everyone else counts backwards.",
-            "Bamblock + Cherry Bomb", stats: new[] { "Toughness", "1500" },
+            "Bamblock + Cherry Bomb", stats: new[] { "Toughness", "1500", "Explosion Damage", "1800" },
             special: new[] {
                 "Keeps Bamblock's contact attacks and HP consumption.",
                 "Cherry Bomb explosions in the surrounding 3 x 3 restore 500 HP, up to his maximum.",
                 "Explodes for 1800 damage when defeated. Shovelling or fusing him does not trigger the blast."
             });
 
+        public static readonly AlmanacEntry Reelsnare = Plant("Reelsnare", "Lures nearby zombies into its lane and devours them.", "The berry is not bait, insists Reelsnare. It is an invitation to dinner. He will not elaborate on who is on the menu.", null,
+            stats: new[]{"Toughness","300"}, special: new[]{"Pulls ground zombies within two columns ahead and five lanes centered on its own lane toward its mouth.", "Devours up to three nearby zombies at once, then digests for 20s without attracting or eating more."},seedPacket:(125,15f));
+        public static readonly AlmanacEntry BalloonShroom = Plant("Balloon-shroom", "Inflates, floats toward the nearest zombie, and pops in an explosion.", "He dreams of being a parade balloon. The zombies have decided to cancel the parade.", null,
+            stats: new[]{"Damage","600","Airborne Damage","1200"},special: new[]{"Pops near the nearest zombie, dealing damage to nearby zombies.", "Deals 100% more damage to airborne zombies."},seedPacket:(75,30f));
+        public static readonly AlmanacEntry ShadowShroom = Plant("Shadow-shroom", "Spreads a weakening shadow when zombies enter nearby tiles.", "Shadow-shroom prefers to remain unnoticed. He is quite disappointed when someone brings a lantern to the party.", null,
+            special: new[]{"Expands its shadow over the surrounding 3×3 tiles. Zombies within it take 25% more damage; overlapping shadows do not stack.", "Zombies ignore Shadow-shroom at night unless a Plantern family plant is within the surrounding 3×3 tiles. During the day, zombies attack it normally."},seedPacket:(50,10f));
+        public static readonly AlmanacEntry HydrogenShroom = Plant("Hydrogen-shroom", "Floats toward the nearest zombie and bursts into icy shards.", "She keeps insisting that the weather up there is lovely. Nobody has had the courage to ask her how cold she means.", "Balloon-shroom + Ice-shroom",
+            stats: new[]{"Damage","600","Airborne Damage","1200"},special: new[]{"Pops near the nearest zombie, dealing damage to nearby zombies.", "Deals 100% more damage to airborne zombies.", "Surviving zombies hit by the pop receive Chill for 10s."});
+        public static readonly AlmanacEntry Snowweed = Plant("Snowweed", "Rolls into nearby zombies and chills them on contact.",
+            "Snowweed tried to build a snowman, but the snowman kept rolling away. He has decided to call it a travelling sculpture.", "Tundraweed + Ice-shroom",
+            stats: new[] { "Damage", "50/0.25s", "Toughness", "500" },
+            special: new[] { "Leaves its tile after one second and rolls toward the leftmost zombie in its lane. If there is no target, slowly rolls right.", "Contact attacks apply Chill for 10s." });
+        public static readonly AlmanacEntry Deadweed = Plant("Deadweed", "Rolls into nearby zombies and irradiates them on contact.",
+            "Deadweed tried to enter a rolling contest. The judges left as soon as the first mushroom cloud appeared.", "Tundraweed + Doom-shroom",
+            stats: new[] { "Damage", "50/0.25s", "Toughness", "500" },
+            special: new[] { "Leaves its tile after one second and rolls toward the leftmost zombie in its lane. If there is no target, slowly rolls right.", "Contact attacks apply Irradiation. Each contact has a 15% chance to trigger a Doom-shroom explosion for 1800 damage at the struck zombie, without creating a crater." });
+        public static readonly AlmanacEntry StalagmiteShroom = Plant("Stalagmite-shroom", "Swings a sharp ice crystal to slash and chill nearby zombies.",
+            "He refuses to stand under the dripstone exhibit. It's not fear, he says; it's professional competition.", "Ice-shroom + Sword-shroom",
+            stats: new[] { "Damage", "40/1.5s" },
+            special: new[] { "Slashes enemies up to two tiles ahead, piercing Type 2 armor and 200 damage reduction.", "The fusion slash deals 15 times damage up to three tiles ahead and counters Green Signals. A successful counter returns 100 Sun and 90% of the main seed packet recharge.", "The first successful fusion attack freezes susceptible zombies for 4s. Every attack applies Chill for 10s." });
+        public static readonly AlmanacEntry RimeShroom = Plant("Rime-shroom", "Bashes enemies with a frosted shield and chills them on impact.",
+            "Rime-shroom keeps a little list of everything that has bounced off his shield. He is especially proud of the snowballs.", "Ice-shroom + Shield-shroom",
+            stats: new[] { "Toughness", "500", "Damage", "20/1.5s" },
+            special: new[] { "Bashes the nearest enemy within 1.5 tiles ahead, knocking it back. Reflects enemy projectiles and takes half their damage.", "On fusion, shield charge knocks enemies within reach back by 1.5 tiles, resists crushing and reduces damage taken by 95% for 1.5s. It destroys Red Signals, returning 100 Sun and 90% of the main seed packet recharge upon success.", "The first successful fusion attack freezes susceptible zombies for 4s. Attacks apply Chill for 10s." });
+        public static readonly AlmanacEntry IcyLotus = Plant("Icy Lotus", "Heals nearby plants and freezes zombies with a wave of cold.",
+            "Icy Lotus has a very strict bedside manner: all patients must stay still. The zombies in the waiting room have taken that rule rather literally.", "Ice-shroom + Snow Lotus",
+            special: new[] { "Immune to freezing and glaciation. Gains one charge every 10s and gains one charge when hit by freezing attacks and 60 charges from a blizzard.", "Spends five charges to awaken and heal plants within a 3×3 area for 50 HP each, followed by at least 2s of rest. In Adventure, the healing-range upgrade extends this area to 5×5.", "Whenever a recovery actually restores HP, freezes susceptible hostile zombies in a centered 5×5 area for 4s." });
+        public static readonly AlmanacEntry EndoPea = Plant("Endo-pea", "Shoots burning golden peas and drops fertilizer on hit.",
+            "She accepted the Peashooter position as an internship. The garden manager was impressed by her very short, very productive contract.", "Endoflame + Peashooter",
+            stats: new[] { "Damage", "20/1.5s", "Range", "Single lane" },
+            special: new[] { "Each pea that hits a zombie drops one Fertilizer at the target and burns it without applying the Enflamed status.", "After firing 10 shots, reverts to a Peashooter and produces one additional Fertilizer." });
+        public static readonly AlmanacEntry FrostMeNot = Plant("Frost-me-not", "Saws nearby zombies with a ring of icy blades, slowing those it strikes.",
+            "Frost-me-not takes great pride in keeping her blades polished. Some of the other flowers wish she would demonstrate her technique a little farther away.", "Saw-me-not + Ice-shroom",
+            stats: new[] { "Toughness", "300", "Damage", "8/0.02s" },
+            special: new[] { "Splits the saw damage among zombies in reach, dealing at least 1 damage to each.", "Applies Chill for 10s to susceptible zombies hit by the saw, refreshing it while they remain in contact. Regenerates 5 shield points every 0.5s while below maximum shield." });
+        public static readonly AlmanacEntry Endofrost = Plant("Endofrost", "Absorbs projectiles to produce Sun and unleashes a freezing blast when it disappears.",
+            "Endofrost never joins the others around a campfire. She prefers the company of snowmen, who rarely argue about the temperature.", "Endoflame + Ice-shroom",
+            stats: new[] { "Blast Damage", "20" }, special: new[] { "Absorbs plant and zombie projectiles, producing 25 Sun for each. After six, it disappears and drops one Fertilizer.", "Its natural disappearance triggers a lawn-wide Ice-shroom explosion: 20 damage to affected zombies, freezes susceptible zombies for 4s, and follows native exceptions for airborne or resistant targets." });
+        public static readonly AlmanacEntry Illuctronion = Plant("Illuctronion", "Electrocutes zombies with pink lightning that can turn them against their own side.",
+            "Illuctronion insists the swirling patterns in her eyes are entirely normal. Her neighbors have learned not to stare for too long.", "Hypno-shroom + Electronion",
+            stats: new[] { "Damage", "100/1.5s", "Attack Range", "5×5" },
+            special: new[] { "Each idle Electronion in range adds 150 damage. Lightning can arc to up to three nearby zombies for half damage.", "Each successful hit on a surviving hostile zombie has a 20% chance to hypnotize it. When charged by an Electronion, the chance rises to 35%." });
+        public static readonly AlmanacEntry Obsiflower = Plant("Obsiflower", "Produces Sun and turns chilled zombies into frozen sources of miniature Sun.",
+            "Obsiflower's petals are polished every morning. No one has quite figured out where her reflection ends and the little vortex behind her begins.", "Sunflower + Spicicle", usage:"Odyssey Mode | Weak Odyssey",
+            stats: new[] { "Toughness", "300", "Sun Production", "25/25s", "Recharge", "50s" },
+            special: new[] { "Freezes chilled, unfrozen hostile zombies in a centered 5×5 area for 4s and produces a mini Sun for each successfully frozen zombie.", "Below 20% HP, sacrifices the other plants in its row and burns the row with a Jalapeno blast (1800 damage). Restores 20% of its maximum HP per sacrificed plant and refunds 35% of their Sun costs." });
+        public static readonly AlmanacEntry EndoXplosion = Plant("Endo-xplosion", "Absorbs projectiles to produce Sun, then explodes when it disappears.",
+            "When the gardener asked what she wanted for her birthday, Endo-xplosion requested a cake with a rather alarming number of candles.", "Endoflame + Cherry Bomb",
+            stats: new[] { "Explosion Damage", "1800", "Range", "3×3" },
+            special: new[] { "Absorbs up to six projectiles, producing 25 Sun for each.", "Explodes when it disappears naturally. Produces two Fertilizers if the explosion kills at least one zombie; otherwise produces one." });
+        public static readonly AlmanacEntry Icebuster = Plant("Icebuster", "Devours a grave and unleashes a chilling blast after finishing it.",
+            "He likes his graveyard meals served cold. The other Gravebusters insist he is taking that far too literally.", "Ice-shroom + Gravebuster",
+            stats: new[] { "Blast Damage", "20", "Range", "Entire lawn" },
+            special: new[] { "After successfully destroying a grave, freezes susceptible zombies for 4s, applies Chill for 10s and damages non-flying zombies." });
+        public static readonly AlmanacEntry IcyLithops = Plant("Icy Lithops", "Raises ice spikes beneath nearby zombies to chill them.",
+            "Icy Lithops once entered a rock collection competition. The judges kept trying to put the crystals back in the freezer.", "Lithops + Ice-shroom",
+            stats: new[] { "Damage", "20/1s", "Range", "3×3" },
+            special: new[] { "Short plant. Zombies ignore it.", "Spikes deal damage and apply Chill for 10s on contact." });
+        public static readonly AlmanacEntry Pyroctronion = Plant("Pyroctronion", "Channels fiery lightning through approaching zombies and can set an entire lane ablaze.",
+            "Pyroctronion is no longer allowed near the garden's power strips. He claims the first three were already smoking when he arrived.", "Electronion + Jalapeno",
+            stats: new[] { "Damage", "100/1.5s", "Attack Range", "5×5" },
+            special: new[] { "Idle Electronions in range add 150 damage each. Lightning can arc to up to three nearby zombies for half damage.", "Applies Enflamed to zombies hit by lightning.", "When connected to another Electronion, each lightning kill has a 15% chance to trigger a Jalapeno blast in Pyroctronion's lane." });
+
         public static readonly AlmanacEntry Doombuster = Plant("Doombuster", "Chews through graves and sets off a Doom-shroom blast when it finishes.",
             "Doombuster calls his work a quiet night shift. The neighbors have asked him to define quiet.", "Doom-shroom + Gravebuster",
-            special: new[] { "The blast triggers only when Doombuster destroys a grave." });
+            stats: new[] { "Explosion Damage", "1800" }, special: new[] { "The blast triggers only when Doombuster destroys a grave." });
 
         public static readonly AlmanacEntry AloeWinter = Plant("Aloe Winter", "Lobs ice crystals, using stored ice charges for stronger shots.",
             "Aloe Winter keeps the big crystals for special occasions. On this lawn, there are a surprising number of those.", "Aloe Aqua + Ice-shroom",
-            special: new[] { "Without a charge, throws a small crystal that slows zombies and can build up to a freeze.",
-                "With a charge, throws a large crystal that freezes susceptible zombies on impact. Freeze-immune targets are slowed instead." });
+            stats: new[] { "Damage", "40/3s" }, special: new[] { "Both sizes deal twice the 20 base damage upon impact (40), or eight times the base damage (160) if the target is frozen after adding 40 Cryo points.", "Aloe Winter resists cold-induced disabling. A non-forced freezing hit grants one ice charge, and an Ice-shroom effect grants 15 ice charges without freezing it.", "Without a charge, throws a small crystal that slows zombies and can build up to a freeze.",
+                "With a charge, throws a large crystal that freezes susceptible zombies on impact for 4s. Freeze-immune targets are slowed for 4s instead." });
 
         public static readonly AlmanacEntry PleadShroom = Plant("Plead-shroom", "Fires peas while defending its tile.",
             "Plead-shroom asked for a moment to make his case. He brought a shield in case the jury got impatient.", "Shield-shroom + Peashooter",
-            special: new[] { "Fires five peas during its fusion attack and one on each regular attack.",
-                "Each kill adds 5% of base health and 15% of base pea speed, but lowers damage by 5% of its base value." });
+            stats: new[] { "Toughness", "500", "Melee Damage", "20/1.5s", "Projectile Damage", "20 each" }, special: new[] { "Fires five peas during its fusion attack and one on each regular attack.",
+                "Each kill adds 5% of base health and 15% of base pea speed, but lowers melee and pea damage by 5% of their base values, to a minimum of zero." });
 
         public static readonly AlmanacEntry SpareShroom = Plant("Spare-shroom", "Combines sword strikes with an increasingly large pea volley.",
             "Spare-shroom keeps a spare pea in every pocket. The sword used to be the heavy part of the outfit.", "Sword-shroom + Peashooter",
-            special: new[] { "Fires five peas during its fusion attack. Normal attacks start at one pea.",
-                "Each kill adds 10% of base damage and one pea per normal attack, up to four peas total, but reduces melee attack speed by 5% of its base value." });
+            stats: new[] { "Toughness", "500", "Melee Damage", "40/1.5s", "Projectile Damage", "20 each" }, special: new[] { "Fires five peas during its fusion attack. Normal attacks start at one pea.",
+                "Each kill adds 10% of base damage to both the sword and peas and one pea per normal attack, up to four peas total. Melee attack speed falls by 5% of its base value per kill, to a minimum of 5%." });
 
         public static readonly AlmanacEntry EradictorDrone = Plant("Eradicator Drone", "A flying plant that builds up points with small blasts, then spends them on a Doom-shroom blast.",
             "Eradicator Drone loves sharing its hobbies, and explosions are its favorite art form. The plants get lessons in how explosions work. The zombies get the demonstrations.", "Cherry Bomb + Fallout Blover", usage: "Odyssey Mode",
@@ -874,7 +945,7 @@ namespace PlantsPlus.Core
 
         public static readonly AlmanacEntry MaizePult = Plant("Maize-pult", "Lobs pairs of kernels or butter, with occasional explosive cobs.",
             "Maize-pult insists that two kernels are a reasonable serving. His butter budget suggests otherwise.", "Kernel-pult + Kernel-pult",
-            special: new[] { "60% chance to fire two kernels, 30% chance to fire two lumps of butter in succession, and 10% chance to launch a cob.",
+            stats: new[] { "Damage", "20 x2/3s" }, special: new[] { "60% chance to fire two 20-damage kernels, 30% chance to fire two 40-damage lumps of butter in succession, and 10% chance to launch a cob.",
                 "Cobs deal 100 damage to zombies in a 3x3 area around the impact." });
 
         public static readonly AlmanacEntry SnowyNut = Plant("Snowy-nut", "A sturdy nut that restores health to itself and neighboring plants when bitten.",
@@ -884,8 +955,19 @@ namespace PlantsPlus.Core
                 "At 5 charges, restores 600 HP to itself and each living plant within a 3x3 area, then resets its charges." });
         public static readonly AlmanacEntry DoomLithops = Plant("Doom Lithops", "Summons miniature Doom-shrooms beneath nearby zombies.",
             "He used to collect pebbles. The little purple mushrooms were considerably more interesting.", "Lithops + Doom-shroom",
-            special: new[] { "Each contact creates a small explosion that damages nearby zombies in the same lane.",
+            stats: new[] { "Damage", "20" }, special: new[] { "Each contact creates a small explosion that damages nearby zombies in the same lane.",
                 "Each contact has a 15% chance to trigger a full Doom-shroom blast dealing 1800 damage." });
+        public static readonly AlmanacEntry SubzeroStar = Plant("Subzero Star", "Launches spiraling ice stars that chill and Chronoshift zombies.",
+            "Subzero Star once tried to count the stars in the winter sky. He lost his place at ninety-nine. Now he starts over every night, much to the frustration of the other astronomers.", "Chrono Fruit + Ice Star", usage: "Odyssey Mode (Strong)",
+            stats: new[] { "Damage", "20/1.5s" }, special: new[] { "Its Chronofrost Stars apply cold and Chronoshift on impact.", "After defeating 100 zombies, click Subzero Star to summon a meteor. The meteor splits into 50 Ice Stars and 50 Chronofrost Stars." });
+        public static readonly AlmanacEntry GatlingTricepeater = Plant("Gatling Tricepeater", "Three coordinated icy Gatlings target the nearest zombies in three lanes.",
+            "Once a Threepeater, they were promoted by the military and became one of the most strategic Gatlings in the pea army. They aim at the nearest foes in any lane and rarely waste a bullet. Professional as they are, they sometimes feel jealous of a certain shorty.", "Ice Threepeater + Ice Gatling", usage: "Odyssey Mode (Strong)",
+            stats: new[] { "Damage", "(20 x3) x3/1s" }, special: new[] { "Fires three Snow Peas per head along the selected lane. Heads focus on occupied lanes when fewer than three lanes contain zombies.", "After each volley, the interval decreases by 0.1s, down to 0.5s. At 0.5s, each head fires three volleys of three bullets; the interval then resets to 1.5s." },
+            modifiers: new[] { "Glacial Overdrive: No longer resets the attack interval. Every fifth volley, each head fires three times as many bullets, then the volley counter resets. Unlocks the Frostriwood alternate form.", "Absolute Zero: 50% chance to fire Ice Peas instead of Snow Peas; the triple volley always fires Ice Peas. Ice Peas deal 5x damage to frozen zombies." });
+        public static readonly AlmanacEntry Frostriwood = Plant("Frostriwood", "Empowers projectiles that travel through its icy flames.",
+            "Frostriwood insists on calling the triplets his brothers, even when they are on opposite sides of the lawn. He keeps a spare mug for each of them, but the cocoa never stays warm.", null, usage: "Odyssey Mode (Strong)", conversion: "Gatling Tricepeater + Torchwood (Glacial Overdrive); Frostriwood + Peashooter returns to Gatling Tricepeater",
+            special: new[] { "Peas and Snow Peas passing through are frost-ignited and split across three lanes like Triwood. Odyssey peas, Super Cherries and Commando ultimate projectiles are frost-ignited instead of duplicated." },
+            modifiers: new[] { "Glacial Overdrive: Unlocks this alternate form; every 30th projectile ignited activates triple duplication for 5s.", "Absolute Zero: Frost-ignites other Odyssey projectiles without duplication. Passing Snow Peas have a 10% chance and Ice Peas a 20% chance to become Special Ice Peas, which instantly freeze zombies." });
         public static readonly AlmanacEntry DeluxMortar = Plant("Delux Mortar", "Fires a barrage of golden and diamond melons at a selected target.",
             "He once tried to count his fortune, but his accountant kept mistaking the ammunition for the savings.", "Melon Mortar + Golden Ice-shroom", usage: "Odyssey Mode (Strong)",
             stats: new[] { "Cooldown", "35s", "Gold Melon Damage", "300", "Diamond Melon Damage", "600" },
@@ -897,12 +979,12 @@ namespace PlantsPlus.Core
         public static readonly AlmanacEntry HexMagnet = Plant("Hex-Magnet", "Collects and hurls six pieces of metal equipment, and helps nearby magnets recharge.",
             "Hex-Magnet briefly tried to run a lost-and-found. Customers stopped visiting when it changed the way it returned things.", "Triple Magnet + Triple Magnet", usage: "Odyssey Mode",
             special: new[] { "Holds one item on its head, two on each arm and one on its back. It can hurl the items it collects.",
-                "Reduces the attraction cooldown of nearby Triple Magnets and Magnet-shrooms." });
+                "Throws equipment toward zombies: armor deals its remaining durability as damage, other equipment deals 720 damage.", "Magnet-shrooms and Triple Magnets in the surrounding 3x3 area (excluding its own tile) have their attraction cooldown shortened by 25%." });
 
         public static readonly AlmanacEntry Doomblock = Plant(
             "Doomblock", "Doomblock spends his own health to stop zombies and irradiates those that survive his hits.",
             "Doomblock never skips leg day. He says the lawn needs someone who knows how to stand perfectly still.",
-            "Doom-shroom + Bamblock", special: new[]
+            "Doom-shroom + Bamblock", stats: new[] { "Toughness", "1500", "Explosion Damage", "1800" }, special: new[]
             {
                 "Trades his own health for contact damage. Zombies that survive the contact are Irradiated.",
                 "When defeated, he sets off a Doom-shroom blast on his tile without leaving a crater."
@@ -911,7 +993,7 @@ namespace PlantsPlus.Core
         public static readonly AlmanacEntry BromineShroom = Plant(
             "Bromine-shroom", "Bromine-shroom erupts in a red Doom blast, leaving surviving zombies Irradiated and Cursed.",
             "Bromine-shroom insists the red cloud was deliberate. The paint shop still won't take back the other samples.",
-            "Doom-shroom + Doom-shroom");
+            "Doom-shroom + Doom-shroom", stats: new[] { "Explosion Damage", "1800" });
 
         public static readonly AlmanacEntry CherrytronWood = Plant(
             "Cherrytron-wood", "Cherrytron-wood upgrades compatible shots as they pass through him.",
@@ -935,7 +1017,7 @@ namespace PlantsPlus.Core
         public static readonly AlmanacEntry TectonicNut = Plant(
             "Tectonic-nut", "Attracts and launches nearby plant projectiles like Gravi-nut.",
             "The Zomboni sent Tectonic-nut a bill for four tires. He sent back two and asked for the other two in writing.", "Gravi-nut + Obsidian Spike-nut", usage: "Odyssey Mode | Ultimizer",
-            stats: new[]{"Toughness","20000","Damage","1800"},
+            stats: new[]{"Toughness","20000","Damage","1800 (crush)","Bite Retaliation","100"},
             special: new[]{"Stores up to 40 projectiles. Resists crushing and punctures vehicle tires on contact.",
                 "Deals 100 damage to zombies that bite it. Deals 50% more damage to armored zombies and vehicles."});
         public static readonly AlmanacEntry CrucibleShroom = Plant(
@@ -971,7 +1053,7 @@ namespace PlantsPlus.Core
         public static readonly AlmanacEntry BoomMeNot = Plant(
             "Boom-me-not", "Saws nearby zombies and builds up his shield around cherry explosions.",
             "Every time there's a firework nearby, Boom-me-not is super excited, not because he likes that, it's simply because he can finally explode the insect that annoyed him without having to tell the neighbors.",
-            "Saw-me-not + Cherry Bomb", stats: new[]{"Toughness", "300"},
+            "Saw-me-not + Cherry Bomb", stats: new[]{"Toughness", "300", "Damage", "8/0.02s", "Explosion Damage", "1800"},
             special: new[]{
                 "His saw deals 8 damage every 0.02 seconds, split among zombies in reach.",
                 "The start of a saw attack and each full follow-up spin have a 25% chance to trigger a Cherry Bomb explosion on the closest zombie hit.",
@@ -985,7 +1067,7 @@ namespace PlantsPlus.Core
         public static readonly AlmanacEntry Seablock = Plant(
             "Seablock", "Blocks zombies on land and in water.",
             "The lifeguard asked Seablock to clear the swimming lane. Seablock asked which zombies he should start with.",
-            "Sea-shroom + Bamblock", special: new[]{"Can be planted directly in water, without a Lily Pad.",
+            "Sea-shroom + Bamblock", stats: new[] { "Toughness", "1500" }, special: new[]{"Can be planted directly in water, without a Lily Pad.",
                 "On contact, trades its own health for damage, just like Bamblock."});
         public static readonly AlmanacEntry Pumblock = Plant(
             "Pumblock", "A protective shell that rams zombies like a Bamblock.",
@@ -995,11 +1077,11 @@ namespace PlantsPlus.Core
         public static readonly AlmanacEntry Sunbuster = Plant(
             "Sunbuster", "Produces sun like a Sunflower on clear tiles.",
             "Sunbuster still volunteers at the zombie rehab center. They’ve asked him to bring flowers this time, not to eat the headstones.", "Sunflower + Grave Buster",
-            special: new[]{"When planted on a grave, eats it and drops a big sun worth 50 when finished."});
+            stats: new[] { "Sun Output", "25/25s" }, special: new[]{"When planted on a grave, eats it and drops a big sun worth 50 when finished."});
         public static readonly AlmanacEntry SunnyLithops = Plant(
             "Sunny Lithops", "Raises spikes under zombies and produces sun like a Sunflower.",
             "It looks like a pebble until it starts making sunshine.", "Sunflower + Lithops",
-            stats: new[]{"Damage","20/1s"},
+            stats: new[]{"Damage","20/1s","Sun Output","25/25s"},
             special: new[]{"Each attack drops a small sun worth 15."});
         public static readonly AlmanacEntry HarvesterShroom = Plant(
             "Harvester-shroom", "Collects nearby dropped sun in a 5×5 area.",
@@ -1010,7 +1092,7 @@ namespace PlantsPlus.Core
         public static readonly AlmanacEntry SunnyBlock = Plant(
             "Sunny Block", "Blocks zombies and produces sun like a Sunflower.",
             "Even under pressure, it looks on the bright side.", "Bamblock + Sunflower",
-            special: new[]{"Drops 15 sun whenever it takes damage and 50 sun when destroyed."});
+            stats: new[] { "Toughness", "1500", "Sun Output", "25/25s" }, special: new[]{"Drops 15 sun whenever it takes damage and 50 sun when destroyed."});
         public static readonly AlmanacEntry PayMeNot = Plant(
             "Pay-me-not", "Drops one silver coin every four attacks.",
             "It always gets paid for its work.", "Marigold + Saw-me-not",
@@ -1043,7 +1125,7 @@ namespace PlantsPlus.Core
         public static readonly AlmanacEntry HypnoCannon = Plant(
             "Hypno Cannon", "Fires explosive cobs that turn zombies into allies.",
             "Hypno Cannon insists his invitations are perfectly ordinary. Cob Cannon would like to know why the guests always arrive from the other side of the lawn.",
-            "Hypno-shroom + Cob Cannon", stats: new[] { "Damage", "1800", "Toughness", "300", "Reloading Time", "36s" }, special: new[] {
+            "Hypno-shroom + Cob Cannon", stats: new[] { "Damage", "1800", "Toughness", "300", "Reloading Time", "35s" }, special: new[] { "After loading, chambers the next shell for 1s.",
                 "At impact, hypnotizes 75% of zombies in a 3 x 3 area before the explosion. Converted zombies are spared; the remaining enemies take damage.",
                 "When bitten, hypnotizes the attacker and becomes a normal Cob Cannon."
             });
@@ -1061,8 +1143,8 @@ namespace PlantsPlus.Core
         public static readonly AlmanacEntry ShadowFruit = Plant(
             "Shadow Fruit", "Shadow Fruit is Chrono Fruit's temporary counterpart, firing matching Chronoshifting stars from its own position.",
             "Shadow Fruit likes having his own name, his own portrait and his own place in the Almanac. He only wishes the appointment lasted longer than ten seconds.",
-            "Created by Chrono Fruit", stats: new[] { "Damage", "40", "Toughness", "300" }, special: new[] {
-                "A separate plant that lasts 10 seconds. Can appear on an occupied tile without replacing its plants.",
+            null, stats: new[] { "Damage", "40", "Toughness", "300" }, special: new[] {
+                "Created by Chrono Fruit. A separate plant that lasts 10 seconds. Can appear on an occupied tile without replacing its plants.",
                 "Matches the host's star count and current damage in five directions. Applies Chronoshift; magnetic stars deal double damage to metal.",
                 "Does not create more clones or increase magnetic network counts. Without a host, fires one star per direction."
             });

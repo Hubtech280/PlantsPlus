@@ -1,22 +1,28 @@
-# PvZ Fusion+ 1.6.0
+# PvZ Fusion+ 1.7.0
 
 [Français](README_FR.md)
 
-More plants, new fusions and Night Roof content for **Plants vs. Zombies Fusion 4.2**.
+More plants, new fusions and Night Roof content for **Plants vs. Zombies Fusion 4.3**.
 
-![PvZ Fusion+](src/PlantsPlus/Resources/Branding/logo.png)
+![PvZ Fusion+](docs/logo.png)
 
 ## Installation
 
-Requires PvZ Fusion **4.2**, MelonLoader **0.7.3**, and [CustomizeLib.MelonLoader **4.2.0-ml.1**](https://github.com/Hubtech280/CustomizeLib.Melonloader/releases/tag/v4.2.0-ml.1).
+Requires PvZ Fusion **4.3**, MelonLoader **0.7.3**, and [CustomizeLib.MelonLoader **4.3.0-ml.2**](https://github.com/Hubtech280/CustomizeLib.Melonloader/releases/tag/v4.3.0-ml.2).
 
 1. Close the game. Install MelonLoader and run the game once if you have not already.
 2. Install the CustomizeLib version linked above, keeping only one copy.
 3. Remove old PlantsPlus.dll / PvZFusionPlus.dll copies from Mods.
 4. Download the mod ZIP from [Releases](https://github.com/Hubtech280/PlantsPlus/releases). Extract its Mods folder beside the game executable, or copy Mods/PvZFusionPlus.dll into the game's Mods folder.
-5. Start the game. The log should say **PvZ Fusion+ 1.6.0 loaded!**
+5. Start the game. The log should say **PvZ Fusion+ 1.7.0 loaded!**
 
 The source-code ZIP is not the installable mod. The game, loader and CustomizeLib are not bundled.
+
+## Coldest Year (1.7.0)
+
+- 23 new plants, 3 new skins and 3 plant reworks.
+- Selected skins are retained after restarting the game.
+- [Full release notes in English, French and Chinese](docs/RELEASE_1.7.0.md).
 
 ## The Doom Update (1.6.0)
 

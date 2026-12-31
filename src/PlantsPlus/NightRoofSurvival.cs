@@ -70,7 +70,8 @@ namespace PlantsPlus.Core
                     custom.levelCtrl = __instance.levelCtrl;
                     custom.randomLevel = false;
                     RefreshCaption(custom);
-                    DecoratePortrait(custom, Normal + i);
+                    try { DecoratePortrait(custom, Normal + i); }
+                    catch (Exception error) { Plugin.Logger.LogError("[Night Roof Survival] Portrait " + (Normal + i) + ": " + error); }
                     clone.SetActive(true);
                 }
                 layout.Refresh();
@@ -124,7 +125,8 @@ namespace PlantsPlus.Core
             Sprite? terrain = SuperLevelEditorPlus.GetNightRoofPreview();
             PlantType type = id == Endless ? (PlantType)Plants.PulseShroom.ID :
                 (PlantType)Plants.BorealOrchid.BorealOrchidID;
-            Sprite? plant = NightRoofClassic.GetPlantSprite(type);
+            Sprite? plant = SuperLevelEditorPlus.GetNightRoofSurvivalPortrait(id == Endless) ??
+                NightRoofClassic.GetPlantSprite(type);
             if (terrain == null || plant == null)
                 throw new InvalidOperationException("Missing survival portrait for plant " + type);
             // Root/Image was the template plant (Flower Pot), not the terrain.

@@ -85,7 +85,7 @@ namespace PlantsPlus.Core
             string cost=translated?.cost??native.cost??"";
             cost=RoyalHypnoAlmanac.Cost((int)type,(int)LocalizationBridge.Current,cost);
             if(type==PlantType.TumbleSnow)
-                cost=Regex.Replace(cost,@"(<color=#8B0000>)25(</color>)","${1}50${2}",RegexOptions.IgnoreCase);
+                cost=Regex.Replace(cost,@"(<color=(?:#8B0000|red)>)25(</color>)","${1}50${2}",RegexOptions.IgnoreCase);
             string visible=Regex.Replace(info+"\n\n"+lore+"\n\n"+cost+"\n\n",@"</?size(?:=[^>]*)?>","");
             window.showedPlantIntroduce.text=visible;
             window.showedPlantIntroduce.ForceMeshUpdate(false,false);
@@ -125,11 +125,11 @@ namespace PlantsPlus.Core
             string? replacement=type switch
                 {
                     PlantType.ScaredSun => LocalizationBridge.Select(
-                        "储存阳光，直到释放部分储量或受到惊吓。\n\n<color=black>阳光产量：</color><color=#8B0000>每个普通向日葵周期25</color>\n<color=black>储量上限：</color><color=#8B0000>500</color>",
+                        "储存阳光，直到释放部分储量或受到惊吓。\n\n<color=#3D1400>融合配方：</color><color=red>向日葵+胆小菇</color>\n<color=#3D1400>阳光产量：</color><color=red>25/25秒</color>\n<color=#3D1400>储量上限：</color><color=red>500</color>",
                         "Stores Sun inside until releasing part of its reserve or becoming scared.\n\n<color=black>Sun Output: </color><color=#8B0000>25 per ordinary Sunflower cycle</color>\n<color=black>Storage Capacity: </color><color=#8B0000>500 Sun</color>",
                         "Stocke du soleil en réserve avant d'en libérer une partie ou de prendre peur.\n\n<color=black>Production de soleil : </color><color=#8B0000>25 par cycle de Tournesol classique</color>\n<color=black>Capacité de stockage : </color><color=#8B0000>500 soleils</color>"),
                     PlantType.IcePot => LocalizationBridge.Select(
-                        "强化盆内冰系融合植物，并为芦荟家族补充寒冰攻击。\n\n<color=black>伤害加成：</color><color=#8B0000>盆内冰系融合伤害×2</color>\n<color=black>充能：</color><color=#8B0000>每5秒为盆内芦荟及其融合增加1次寒冰攻击</color>",
+                        "强化盆内冰系融合植物，并为芦荟家族补充寒冰攻击。\n\n<color=#3D1400>融合配方：</color><color=red>花盆<sub>[底座]</sub>+寒冰菇</color>\n<color=#3D1400>特性：</color><color=red>可种裸地，低矮，载体</color>\n<color=#3D1400>伤害加成：</color><color=red>盆内冰系融合伤害×2</color>\n<color=#3D1400>充能：</color><color=red>每5秒为盆内芦荟及其融合增加1次寒冰攻击</color>",
                         "Boosts Ice fusions inside and replenishes the Aloe family's ice ammunition.\n\n<color=black>Damage Boost: </color><color=#8B0000>x2 for Ice fusions inside</color>\n<color=black>Ice Charges: </color><color=#8B0000>1 every 5s for Aloe and its fusions inside</color>",
                         "Renforce les fusions de glace dans le pot et recharge les attaques glacées de la famille de l'Aloe.\n\n<color=black>Bonus de dégâts : </color><color=#8B0000>x2 pour les fusions de glace dans le pot</color>\n<color=black>Charges de glace : </color><color=#8B0000>1 toutes les 5 s pour l'Aloe et ses fusions dans le pot</color>"),
                     _ => null
@@ -149,6 +149,8 @@ namespace PlantsPlus.Core
             if(TypeData.SnowPlants?.Contains(type)??false) notes+=(notes.Length>0?"\n":"")+LocalizationBridge.Select(
                     "免疫暴风雪，其他冻结效果不变。","Immune to blizzards; other freeze sources are unchanged.",
                     "Insensible aux blizzards ; les autres sources de gel restent inchangées.");
+            if (LocalizationBridge.Current == PlantsPlusLanguage.Chinese && !string.IsNullOrEmpty(notes))
+                return (replacement ?? original) + "\n<color=#3D1400>补充特点：</color><color=red>" + notes + "</color>";
             return ReworkCompatibility.ComposeInfo(original,replacement,notes);
         }
         [HarmonyPatch(typeof(CreatePlant),nameof(CreatePlant.SetPlant))]

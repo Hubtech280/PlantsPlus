@@ -5,10 +5,37 @@ namespace PlantsPlus.Plants
     internal static class V14FourPlantRules
     {
         internal static bool DeferUntilRegistered(string source)=>
+            source.StartsWith("PlantsPlus.Core.SubzeroStarBootstrap+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Core.GatlingTricepeaterBootstrap+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Core.FrostriwoodBootstrap+",StringComparison.Ordinal) ||
             source.StartsWith("PlantsPlus.Core.DeluxMortarBootstrap+",StringComparison.Ordinal) ||
             source.StartsWith("PlantsPlus.Core.MaizePultBootstrap+",StringComparison.Ordinal) ||
             source.StartsWith("PlantsPlus.Plants.SnowyNutBootstrap+",StringComparison.Ordinal) ||
             source.StartsWith("PlantsPlus.Plants.DoomLithopsBootstrap+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Core.ElectronionTargeting+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Core.DoctorFirnessence",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.DeadweedBootstrap+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.SnowweedBootstrap+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.SnowweedBootstrap",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.StalagmiteShroomBootstrap+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.StalagmiteShroomBootstrap",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.EndoPeaBootstrap+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Core.EndoPeaBootstrap",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.EndoPeaBootstrap",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.EndoXplosionBootstrap+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.EndofrostBootstrap+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.FrostMeNotBootstrap+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Core.Illuctronion",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.Illuctronion",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Core.Obsiflower",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.Obsiflower",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.EndoXplosionBootstrap",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.IcebusterBootstrap+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.IcebusterBootstrap",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.IcyLithopsBootstrap+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.IcyLithopsBootstrap",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.PyroctronionBootstrap+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Plants.PyroctronionBootstrap",StringComparison.Ordinal) ||
             source.StartsWith("PlantsPlus.Core.EntranceGrave+",StringComparison.Ordinal) ||
             source.StartsWith("PlantsPlus.Core.CharmSunset+",StringComparison.Ordinal) ||
             source.StartsWith("PlantsPlus.Core.PayMeNot+",StringComparison.Ordinal) ||
@@ -22,6 +49,7 @@ namespace PlantsPlus.Plants
             source.StartsWith("PlantsPlus.Core.FlashpointRuntime+",StringComparison.Ordinal) ||
             source.StartsWith("PlantsPlus.Core.FlashpointAura+",StringComparison.Ordinal) ||
             source.StartsWith("PlantsPlus.Core.StormionRuntime+",StringComparison.Ordinal) ||
+            source.StartsWith("PlantsPlus.Core.BlizzarnionBootstrap+",StringComparison.Ordinal) ||
             source.StartsWith("PlantsPlus.Core.TrioPlants+",StringComparison.Ordinal) ||
             source.StartsWith("PlantsPlus.Core.RainShroomBootstrap+",StringComparison.Ordinal) ||
             source.StartsWith("PlantsPlus.Core.FinalPeas+",StringComparison.Ordinal) ||

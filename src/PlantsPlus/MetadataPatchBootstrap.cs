@@ -77,15 +77,50 @@ namespace PlantsPlus.Core
             return result;
         }
 
+        // New Odyssey gameplay hooks must not wrap native template probes
+        // while GameAPP.Awake builds resources. Only the pure metadata hooks
+        // (torch category and alternate filtering) remain active at startup.
+        private static bool IsIceOdysseyGameplay(PatchPlan plan)
+        {
+            var source=plan.Source;
+            if (!(source.StartsWith("PlantsPlus.Core.AuroraCabbageBootstrap+",StringComparison.Ordinal) ||
+                  source.StartsWith("PlantsPlus.Core.SubzeroStarBootstrap+",StringComparison.Ordinal) ||
+                  source.StartsWith("PlantsPlus.Core.GatlingTricepeaterBootstrap+",StringComparison.Ordinal) ||
+                  source.StartsWith("PlantsPlus.Core.FrostriwoodBootstrap+",StringComparison.Ordinal))) return false;
+            return !source.EndsWith("+TorchFamily",StringComparison.Ordinal) &&
+                   !source.EndsWith("+OdysseyAltSelection",StringComparison.Ordinal);
+        }
+        private static List<PatchPlan> iceOdysseyGameplay = new();
+        private static bool iceOdysseyGameplayAttempted;
+        internal static void EnsureIceOdysseyGameplay()
+        {
+            if (iceOdysseyGameplayAttempted || Il2Cpp.GameAPP.theGameStatus!=Il2Cpp.GameStatus.InGame || Il2Cpp.Board.Instance==null) return;
+            iceOdysseyGameplayAttempted=true;
+            var harmony=new HarmonyLib.Harmony("PvZFusionPlus.IceOdysseyGameplay");
+            int installed=0;
+            foreach(var plan in iceOdysseyGameplay)
+            {
+                try
+                {
+                    harmony.Patch(plan.Target,prefix:plan.Prefix,postfix:plan.Postfix,finalizer:plan.Finalizer);
+                    installed++;
+                }
+                catch(Exception e) { Plugin.Logger.LogError("[Ice Odyssey gameplay] Patch failed: "+plan.Source+" | "+e); }
+            }
+            Plugin.Logger.LogInfo("[Ice Odyssey gameplay] Installed "+installed+"/"+iceOdysseyGameplay.Count+" hooks on live board.");
+        }
+
         internal static void Apply(Assembly assembly, bool afterPlantRegistration = false)
         {
             List<PatchPlan> plans = ReadPlan(assembly);
+            if(afterPlantRegistration) iceOdysseyGameplay=plans.Where(IsIceOdysseyGameplay).ToList();
             var harmony = new HarmonyLib.Harmony("PvZFusionPlus.MetadataPatches");
             int applied = 0;
             foreach (PatchPlan plan in plans)
             {
                 // Register native parent components before adding their new
                 // feature hooks. Keep all established patches in their old phase.
+                if (IsIceOdysseyGameplay(plan)) continue;
                 if (Plants.V14FourPlantRules.DeferUntilRegistered(plan.Source) != afterPlantRegistration)
                     continue;
                 Plugin.Logger.LogInfo("[Patch Init] " + plan.Source + " -> " +

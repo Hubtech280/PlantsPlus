@@ -92,7 +92,7 @@ internal static class Program
                 // Official plant names intentionally retained in French are
                 // proper nouns, not untranslated descriptions or labels.
                 string frenchProse = plain.Replace(entry.Name, "", StringComparison.OrdinalIgnoreCase);
-                foreach (string approvedIngredient in new[] { "Shield-shroom", "Sword-shroom" })
+                foreach (string approvedIngredient in new[] { "Shield-shroom", "Sword-shroom", "Balloon-shroom" })
                     frenchProse = frenchProse.Replace(approvedIngredient, "", StringComparison.OrdinalIgnoreCase);
                 if (language == PlantsPlusLanguage.French &&
                     Regex.IsMatch(frenchProse, @"\b(Special|Toughness|Damage|Fusion Recipe|Conversion Recipe|Usage Condition|native|shroom|Sharpshooter|Every|Medium)\b", RegexOptions.IgnoreCase))
@@ -104,7 +104,7 @@ internal static class Program
                 if (opens != closes) throw new Exception(field.Name + ": unbalanced colours");
             }
         }
-        if (count != 92) throw new Exception("Expected 92 entries, got " + count);
+        if (count != 115) throw new Exception("Expected 115 entries, got " + count);
         foreach (string fieldName in approvedNames.Keys)
             if (typeof(AlmanacContent).GetField(fieldName) == null)
                 throw new Exception("Unknown approved-name field: " + fieldName);

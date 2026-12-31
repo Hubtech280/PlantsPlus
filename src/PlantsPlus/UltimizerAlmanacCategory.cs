@@ -10,7 +10,7 @@ namespace PlantsPlus.Core
 {
     internal static class UltimizerTier
     {
-        internal static readonly int[] IDs = {Plants.TachyonCollider.ID,Plants.ShrapnelShroom.ID,TectonicNut.ID};
+        internal static readonly int[] IDs = {Plants.TachyonCollider.ID,Plants.ShrapnelShroom.ID,TectonicNut.ID,6098};
         internal static bool Contains(int id) => Array.IndexOf(IDs,id)>=0;
     }
 

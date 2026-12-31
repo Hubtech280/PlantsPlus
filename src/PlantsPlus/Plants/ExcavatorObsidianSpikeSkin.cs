@@ -116,6 +116,9 @@ namespace PlantsPlus.Core
                     }
                 }
 
+                if (prefabIndex >= 0 && previewIndex == prefabIndex && skinPrefab != null && skinPreview != null)
+                    CustomSkinPersistence.RestorePublished(target, prefabIndex, skinPrefab, skinPreview);
+
                 Plugin.Logger.LogInfo(
                     "[Skin] Excavator Obsidian Spike native registration " +
                     "verified | Prefab index = " + prefabIndex +
@@ -211,3 +214,4 @@ namespace PlantsPlus.Plants
         }
     }
 }
+

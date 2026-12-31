@@ -13,9 +13,9 @@
     <DebugSymbols>false</DebugSymbols>
     <DebugType>None</DebugType>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
-    <Version>1.6.0</Version>
-    <AssemblyVersion>1.6.0.0</AssemblyVersion>
-    <FileVersion>1.6.0.0</FileVersion>
+    <Version>1.7.0</Version>
+    <AssemblyVersion>1.7.0.0</AssemblyVersion>
+    <FileVersion>1.7.0.0</FileVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>../build/</OutputPath>
@@ -31,6 +31,41 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Resources/AssetBundles/rime_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.rime_shroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/icy_lotus" LogicalName="PlantsPlus.Resources.AssetBundles.icy_lotus" />
+    <EmbeddedResource Include="Resources/AssetBundles/frost_me_not" LogicalName="PlantsPlus.Resources.AssetBundles.frost_me_not" />
+    <EmbeddedResource Include="Resources/AssetBundles/endofrost" LogicalName="PlantsPlus.Resources.AssetBundles.endofrost" />
+    <EmbeddedResource Include="Resources/AssetBundles/illuctronion" LogicalName="PlantsPlus.Resources.AssetBundles.illuctronion" />
+    <EmbeddedResource Include="Resources/AssetBundles/obsiflower" LogicalName="PlantsPlus.Resources.AssetBundles.obsiflower" />
+    <EmbeddedResource Include="Resources/Sprites/illuctronion_biu.png" LogicalName="PlantsPlus.Resources.Sprites.illuctronion_biu.png" />
+    <EmbeddedResource Include="Resources/Sprites/illuctronion_biu1.png" LogicalName="PlantsPlus.Resources.Sprites.illuctronion_biu1.png" />
+    <EmbeddedResource Include="Resources/AssetBundles/doctorfirnessence" LogicalName="PlantsPlus.Resources.AssetBundles.doctorfirnessence" />
+    <EmbeddedResource Include="Resources/AssetBundles/belltronion" LogicalName="PlantsPlus.Resources.AssetBundles.belltronion" />
+    <EmbeddedResource Include="Resources/AssetBundles/deadweed" LogicalName="PlantsPlus.Resources.AssetBundles.deadweed" />
+    <EmbeddedResource Include="Resources/AssetBundles/icytronion_classic" LogicalName="PlantsPlus.Resources.AssetBundles.icytronion_classic" />
+    <EmbeddedResource Include="Resources/Sprites/Electro-Target.png" LogicalName="PlantsPlus.Resources.Sprites.electro_target.png" />
+    <EmbeddedResource Include="Resources/Sprites/reelsnare_support.png" LogicalName="PlantsPlus.Resources.Sprites.reelsnare_support.png" />
+    <EmbeddedResource Include="Resources/AssetBundles/subzerostar" LogicalName="PlantsPlus.Resources.AssetBundles.subzerostar" />
+    <EmbeddedResource Include="Resources/AssetBundles/gatlingtricepeater" LogicalName="PlantsPlus.Resources.AssetBundles.gatlingtricepeater" />
+    <EmbeddedResource Include="Resources/AssetBundles/frostriwood" LogicalName="PlantsPlus.Resources.AssetBundles.frostriwood" />
+    <EmbeddedResource Include="Resources/Sprites/OdysseyFrost/*.png" LogicalName="PlantsPlus.Resources.Sprites.OdysseyFrost.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources/AssetBundles/reelsnare" LogicalName="PlantsPlus.Resources.AssetBundles.reelsnare" />
+    <EmbeddedResource Include="Resources/AssetBundles/shadowshroom" LogicalName="PlantsPlus.Resources.AssetBundles.shadowshroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/balloonshroom" LogicalName="PlantsPlus.Resources.AssetBundles.balloonshroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/hydrogenshroom" LogicalName="PlantsPlus.Resources.AssetBundles.hydrogenshroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/snowweed" LogicalName="PlantsPlus.Resources.AssetBundles.snowweed" />
+    <EmbeddedResource Include="Resources/AssetBundles/stalagmite_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.stalagmite_shroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/endo_pea" LogicalName="PlantsPlus.Resources.AssetBundles.endo_pea" />
+    <EmbeddedResource Include="Resources/AssetBundles/endo_xplosion" LogicalName="PlantsPlus.Resources.AssetBundles.endo_xplosion" />
+    <EmbeddedResource Include="Resources/AssetBundles/icebuster" LogicalName="PlantsPlus.Resources.AssetBundles.icebuster" />
+    <EmbeddedResource Include="Resources/AssetBundles/icy_lithops" LogicalName="PlantsPlus.Resources.AssetBundles.icy_lithops" />
+    <EmbeddedResource Include="Resources/AssetBundles/pyroctronion" LogicalName="PlantsPlus.Resources.AssetBundles.pyroctronion" />
+    <EmbeddedResource Include="Resources/Sprites/endo_pea.png" LogicalName="PlantsPlus.Resources.Sprites.endo_pea.png" />
+    <EmbeddedResource Include="Resources/Sprites/pyroctronion_beam_stretch.png" LogicalName="PlantsPlus.Resources.Sprites.pyroctronion_beam_stretch.png" />
+    <EmbeddedResource Include="Resources/Sprites/pyroctronion_beam_repeat.png" LogicalName="PlantsPlus.Resources.Sprites.pyroctronion_beam_repeat.png" />
+    <EmbeddedResource Include="Resources/Sprites/endo_pea_trail1.png" LogicalName="PlantsPlus.Resources.Sprites.endo_pea_trail1.png" />
+    <EmbeddedResource Include="Resources/Sprites/endo_pea_trail2.png" LogicalName="PlantsPlus.Resources.Sprites.endo_pea_trail2.png" />
+    <EmbeddedResource Include="Resources/Sprites/endo_pea_trail3.png" LogicalName="PlantsPlus.Resources.Sprites.endo_pea_trail3.png" />
     <EmbeddedResource Include="Resources/AssetBundles/maize_pult" LogicalName="PlantsPlus.Resources.AssetBundles.maize_pult" />
     <EmbeddedResource Include="Resources/AssetBundles/snowy_nut" LogicalName="PlantsPlus.Resources.AssetBundles.snowy_nut" />
     <EmbeddedResource Include="Resources/AssetBundles/doom_lithops" LogicalName="PlantsPlus.Resources.AssetBundles.doom_lithops" />
@@ -92,6 +127,8 @@
     <EmbeddedResource Include="Resources/AssetBundles/mini_garlic" LogicalName="PlantsPlus.Resources.AssetBundles.mini_garlic" />
     <EmbeddedResource Include="Resources/AssetBundles/bamblocky" LogicalName="PlantsPlus.Resources.AssetBundles.bamblocky" />
     <EmbeddedResource Include="Resources/AssetBundles/flashpoint_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.flashpoint_shroom" />
+    <EmbeddedResource Include="Resources/AssetBundles/blizzarnion" LogicalName="PlantsPlus.Resources.AssetBundles.blizzarnion" />
+    <EmbeddedResource Include="Resources/AssetBundles/auroracabbage" LogicalName="PlantsPlus.Resources.AssetBundles.auroracabbage" />
     <EmbeddedResource Include="Resources/AssetBundles/stormion" LogicalName="PlantsPlus.Resources.AssetBundles.stormion" />
     <EmbeddedResource Include="Resources/AssetBundles/shrapnel_shroom" LogicalName="PlantsPlus.Resources.AssetBundles.shrapnel_shroom" />
     <EmbeddedResource Include="Resources/AssetBundles/shrapnel_shroom_bullet" LogicalName="PlantsPlus.Resources.AssetBundles.shrapnel_shroom_bullet" />
@@ -235,6 +272,7 @@
   </ItemGroup>
 
   <ItemGroup>
+
     <Reference Include="MelonLoader" HintPath="$(MelonLoaderRefs)/MelonLoader.dll" Private="false" />
     <Reference Include="0Harmony" HintPath="$(MelonLoaderRefs)/0Harmony.dll" Private="false" />
     <Reference Include="Il2CppInterop.Runtime" HintPath="$(MelonLoaderRefs)/Il2CppInterop.Runtime.dll" Private="false" />

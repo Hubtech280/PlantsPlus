@@ -1,120 +1,143 @@
 using System;
-using System.Collections.Generic;
 using HarmonyLib;
 using Il2Cpp;
 using UnityEngine;
 using PlantsPlus.Plants;
+using PlantsPlus.Core;
 
 namespace PlantsPlus.Core
 {
     internal static class StormionRuntime
     {
-        private static int damageTraces,reportedFailures;
-        internal static bool Ours(Plant plant)=>plant!=null&&(int)plant.thePlantType==Stormion.ID;
-        internal static List<Zombie> Targets(Plant source)
+        internal static bool Ours(Plant? plant) => plant != null &&
+            ((int)plant.thePlantType == Stormion.ID || (int)plant.thePlantType == Blizzarnion.ID);
+
+        internal static Prismflower? Configure( GameObject obj, bool cold)
         {
-            var candidates=new List<Zombie>();var zombies=Lawnf.GetAllZombies(false);
-            for(int i=0;zombies!=null&&i<zombies.Count;i++)
+            var plant = obj.GetComponent<Prismflower>();
+            if (plant == null) return null;
+            if (!cold)
+                V14FourPlants.Configure(obj);
+            else
             {
-                var z=zombies[i];
-                if(z!=null&&z.Alive&&!z.isMindControlled&&z.theHealth>0&&
-                    V14FourPlantRules.InFlashpointArea(source.thePlantColumn,source.thePlantRow,Lawnf.GetColumnFromX(z.transform.position.x),z.theZombieRow))candidates.Add(z);
+                if (plant.axis == null) plant.axis = obj.transform.Find("Shadow") ?? obj.transform;
+                if (plant.rb == null) plant.rb = obj.GetComponent<Rigidbody2D>();
+                if (plant.board == null && Board.Instance != null) plant.board = Board.Instance;
+                plant.anim = V11PlantsBootstrap.ApplyExactLocalAnimationController(obj, "Blizzarnion") ??
+                    obj.GetComponentInChildren<Animator>(true);
             }
-            candidates.Sort((a,b)=>(a.transform.position-source.transform.position).sqrMagnitude.CompareTo((b.transform.position-source.transform.position).sqrMagnitude));
-            return V14FourPlantRules.ThreeDistinct(candidates,z=>z!=null&&z.Alive&&!z.isMindControlled,z=>z.Pointer);
-        }
-        internal static void Hit(Prismflower source)
-        {
-            if(!V14FourPlants.Live(source))return;
-            var targets=Targets(source);
-            var pool=new List<Zombie>();var all=Lawnf.GetAllZombies(false);
-            for(int i=0;all!=null && i<all.Count;i++)if(Hostile(all[i]))pool.Add(all[i]);
-            var hits=V14FourPlantRules.StormionChains(targets,pool,Hostile,z=>z.Pointer,
-                (a,b)=>((Vector2)a.transform.position-(Vector2)b.transform.position).sqrMagnitude,
-                Icytronion.ChainRadius*Icytronion.ChainRadius);
-            V14FourPlantRules.ResolveStormionHits(hits,hit=>
+            // Native line creation requires Prismflower.prism, but the
+            // authored cloud transforms, sprites and 3-state controller
+            // remain exactly those of the delivered bundle.
+            var prefabs = GameAPP.resourcesManager?.plantPrefabs;
+            if (prefabs != null && prefabs.ContainsKey(PlantType.ElectricOnion))
             {
-                if(!Hostile(hit.To))return;
-                int damage=V14FourPlantRules.StormionDamage(source.attackDamage,hit.Depth);
-                long before=hit.To.theHealth;
-                NativeFourPlantDamage.Apply(hit.To,source,damage);
-                if(damageTraces++<18)Plugin.Logger.LogInfo("[Stormion] Hit | branch="+hit.Branch+" | depth="+hit.Depth+
-                    " | damage="+damage+" | HP="+before+" -> "+hit.To.theHealth);
-            },hit=>StormionLightning.Show(source,hit.To,hit.Branch,hit.Depth==0?null:hit.From),ReportFailure);
-            if(targets.Count>0)
-                try{GameAPP.PlaySound(128,1f,1f);}catch(Exception error){ReportFailure(error);}
+                var native = prefabs[PlantType.ElectricOnion].GetComponent<Prismflower>();
+                if (native != null)
+                {
+                    plant.prism = native.prism;
+                    plant.plantTag = native.plantTag;
+                    plant.bulletLayer = native.bulletLayer;
+                    plant.zombieLayer = SpeedyVariantMath.RuntimeMask(plant.zombieLayer.value,
+                        native.zombieLayer.value, LayerMask.GetMask("Zombie"));
+                    plant.plantLayer = native.plantLayer;
+                    plant.potLayer = native.potLayer;
+                }
+            }
+            return plant;
         }
-        private static bool Hostile(Zombie target)=>target!=null && target.Alive && !target.isMindControlled && target.theHealth>0;
-        private static void ReportFailure(Exception error)
-        {if(reportedFailures++<3)Plugin.Logger.LogWarning("[Stormion] Hit/effect failure isolated; other targets continue: "+error);}
-        [HarmonyPatch(typeof(Prismflower),"SearchZombieUpdate")]
+
+        [HarmonyPatch(typeof(Prismflower), "SearchZombieUpdate")]
         private static class Search
-        { [HarmonyPrefix] private static bool Prefix(Prismflower __instance)=>!Ours(__instance); }
-        [HarmonyPatch(typeof(ParticleManager), nameof(ParticleManager.Spawn), new[]
         {
+            [HarmonyPrefix] private static bool Prefix(Prismflower __instance) => !Ours(__instance);
+        }
+
+        [HarmonyPatch(typeof(ParticleManager), nameof(ParticleManager.Spawn), new[] {
             typeof(ParticleType), typeof(Vector3), typeof(int), typeof(bool),
-            typeof(Il2CppSystem.Nullable<Quaternion>), typeof(Transform)
-        })]
+            typeof(Il2CppSystem.Nullable<Quaternion>), typeof(Transform) })]
         private static class LightningImpact
         {
             [HarmonyPostfix]
             private static void Postfix(ParticleType __0, GameObject __result)
             {
-                if (__0 == ParticleType.ElectricSplat)
-                    StormionLightning.CaptureImpact(__result);
+                if (__0 == ParticleType.ElectricSplat) StormionLightning.CaptureImpact(__result);
             }
         }
-        [HarmonyPatch(typeof(Prismflower),"AnimShoot")]
+
+        [HarmonyPatch(typeof(Prismflower), "AnimShoot")]
         private static class Shoot
         {
-            [HarmonyPrefix] private static bool Prefix(Prismflower __instance)
-            {if(!Ours(__instance))return true;var runtime=__instance.GetComponent<Stormion>();if(runtime!=null)runtime.ResolveShot();return false;}
+            [HarmonyPrefix]
+            private static bool Prefix(Prismflower __instance)
+            {
+                if (!Ours(__instance)) return true;
+                if ((int)__instance.thePlantType == Stormion.ID)
+                    __instance.GetComponent<Stormion>()?.ResolveShot();
+                else __instance.GetComponent<Blizzarnion>()?.ResolveShot();
+                return false;
+            }
         }
-        [HarmonyPatch(typeof(CreatePlant),nameof(CreatePlant.CheckBox))]
+
+        [HarmonyPatch(typeof(Prismflower), "AttackOtherZombie")]
+        private static class NoOldChain
+        {
+            [HarmonyPrefix] private static bool Prefix(Prismflower __instance) => !Ours(__instance);
+        }
+
+        [HarmonyPatch(typeof(CreatePlant), nameof(CreatePlant.CheckBox))]
         private static class UpgradeOnly
         {
-            [HarmonyPostfix,HarmonyPriority(Priority.Last)]
-            private static void Postfix(int theBoxColumn,int theBoxRow,PlantType theSeedType,ref bool __result)
+            // The one secret card-on-Icytronion route is only visible to
+            // game placement, never published as an ordinary fusion pair.
+            [HarmonyPrefix]
+            private static void Prefix(PlantType theSeedType, out int __state)
+            { __state = BlizzarnionBootstrap.EnterPlacement(theSeedType); }
+
+            [HarmonyPostfix, HarmonyPriority(Priority.Last)]
+            private static void Postfix(int theBoxColumn, int theBoxRow,
+                PlantType theSeedType, ref bool __result)
             {
-                if((int)theSeedType!=Stormion.ID || !__result)return;
-                var moving=Mouse.Instance?.thePlantOnGlove;
-                bool relocating=moving!=null && Ours(moving);
-                bool parent=false;var plants=Lawnf.Get1x1Plants(theBoxColumn,theBoxRow);
-                for(int i=0;plants!=null&&i<plants.Count;i++)if(plants[i]!=null&&plants[i].thePlantType==PlantType.ElectricOnion&&V14FourPlants.Live(plants[i]))parent=true;
-                __result=V14FourPlantRules.CanPlaceStormion(relocating,parent);
+                if ((int)theSeedType != Stormion.ID || !__result) return;
+                var moving = Mouse.Instance?.thePlantOnGlove;
+                bool relocating = moving != null && (int)moving.thePlantType == Stormion.ID;
+                bool parent = false;
+                var plants = Lawnf.Get1x1Plants(theBoxColumn, theBoxRow);
+                for (int i = 0; plants != null && i < plants.Count; ++i)
+                {
+                    var p = plants[i];
+                    if (p != null && V14FourPlants.Live(p) &&
+                        (p.thePlantType == PlantType.ElectricOnion ||
+                         (int)p.thePlantType == Icytronion.IcytronionID)) parent = true;
+                }
+                __result = V14FourPlantRules.CanPlaceStormion(relocating, parent);
             }
+
+            [HarmonyFinalizer]
+            private static Exception? Finalizer(Exception? __exception, int __state)
+            { BlizzarnionBootstrap.LeavePlacement(__state); return __exception; }
         }
     }
 }
+
 namespace PlantsPlus.Plants
 {
-    public sealed class Stormion:MonoBehaviour
+    public sealed class Stormion : MonoBehaviour
     {
-        public const int ID=6051;
-        private float remaining=.25f,pendingTime;
-        private bool pending;
-        public Stormion(IntPtr ptr):base(ptr){}
+        public const int ID = 6051;
+        private StormionClouds? clouds;
+
+        public Stormion(IntPtr ptr) : base(ptr) { }
+
         public void Start()
         {
-            Core.V14FourPlants.Configure(gameObject);
-            var plant=GetComponent<Prismflower>();var prefabs=GameAPP.resourcesManager?.plantPrefabs;
-            if(plant!=null&&prefabs!=null&&prefabs.ContainsKey(PlantType.ElectricOnion))
-            {var native=prefabs[PlantType.ElectricOnion].GetComponent<Prismflower>();if(native!=null)plant.prism=native.prism;}
+            var plant = StormionRuntime.Configure(gameObject, false);
+            if (plant != null) clouds = new StormionClouds(plant, false);
         }
-        public void Update()
-        {
-            var plant=GetComponent<Prismflower>();
-            if(!Core.V14FourPlants.Live(plant)||!plant.Active||GameAPP.theGameStatus!=GameStatus.InGame||Time.deltaTime<=0)return;
-            remaining-=Time.deltaTime;
-            if(pending){pendingTime-=Time.deltaTime;if(pendingTime<=0)ResolveShot();return;}
-            if(remaining>0)return;
-            if(Core.StormionRuntime.Targets(plant).Count==0){remaining=.2f;return;}
-            pending=true;pendingTime=.65f;remaining=Math.Max(.1f,plant.thePlantAttackInterval)/Math.Max(.01f,1f+plant.attributeSpeed);
-            if(plant.anim!=null){plant.anim.Play("Base Layer.shoot",0,0f);if(plant.anim.layerCount>1){plant.anim.SetLayerWeight(1,1f);plant.anim.Play("electric.electric",1,0f);}}
-        }
-        public void ResolveShot()
-        {if(!pending)return;pending=false;var plant=GetComponent<Prismflower>();if(plant!=null)Core.StormionRuntime.Hit(plant);}
-        public void OnDestroy()=>Core.StormionLightning.Clear(gameObject.GetInstanceID());
-        public void LateUpdate()=>Core.StormionLightning.Tick(gameObject);
+        public void Update() => clouds?.Tick();
+        public void LateUpdate() => clouds?.LateTick();
+        public void ResolveShot() => clouds?.ResolveShot();
+        public void OnDisable() => clouds?.Clear();
+        public void OnDestroy() => clouds?.Clear();
     }
 }

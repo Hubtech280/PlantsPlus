@@ -41,7 +41,7 @@ namespace PlantsPlus.Core
             var bundle=CustomCore.GetAssetBundle(Assembly.GetExecutingAssembly(),"PlantsPlus.Resources.AssetBundles."+resource);
             var prefab=bundle?.GetAsset<GameObject>(asset+"Prefab");var preview=bundle?.GetAsset<GameObject>(asset+"Preview");
             if(bundle==null || prefab==null || preview==null)throw new InvalidOperationException(Label(id)+" assets missing");
-            V11PlantsBootstrap.IsolateAnimationClips(bundle,prefab,Label(id),id==FlashpointShroom.ID?new[]{"fp_idle","fp_shoot","fp_scared"}:id==Stormion.ID?new[]{"idle","shoot","electric"}:new[]{"idle"});
+            V11PlantsBootstrap.IsolateAnimationClips(bundle,prefab,Label(id),id==FlashpointShroom.ID?new[]{"fp_idle","fp_shoot","fp_scared"}:id==Stormion.ID?new[]{"idle","shoot1","shoot2","shoot3","electric"}:new[]{"idle"});
             NativePlantRegistration.Register(id,prefab,preview,new List<(int,int)>{((int)a,b),(b,(int)a)},1.5f,0f,20,health,7.5f,100,nativeClass,Il2CppType.Of<TBehaviour>());
             AlmanacEntry entry=id switch {MiniGarlic.ID=>AlmanacContent.MiniGarlic,Bamblocky.ID=>AlmanacContent.Bamblocky,FlashpointShroom.ID=>AlmanacContent.FlashpointShroom,_=>AlmanacContent.Stormion};
             CustomCore.AddPlantAlmanacStrings((PlantType)id,entry.Name,entry.Info,entry.Introduce,100);
@@ -100,7 +100,8 @@ namespace PlantsPlus.Core
             if(plant.rb==null)plant.rb=obj.GetComponent<Rigidbody2D>();
             if(plant.board==null && Board.Instance!=null)plant.board=Board.Instance;
             int id=(int)plant.thePlantType;var parent=Parent(id);
-            V11PlantsBootstrap.ApplyNativeShooterControllerWithLocalClips(obj,Label(id),parent,id==FlashpointShroom.ID);
+            if(id==Stormion.ID) plant.anim=V11PlantsBootstrap.ApplyExactLocalAnimationController(obj,Label(id))??plant.anim;
+            else V11PlantsBootstrap.ApplyNativeShooterControllerWithLocalClips(obj,Label(id),parent,id==FlashpointShroom.ID);
             var prefabs=GameAPP.resourcesManager?.plantPrefabs;
             if(prefabs!=null && prefabs.ContainsKey(parent))
             {

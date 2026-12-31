@@ -311,6 +311,13 @@ namespace PlantsPlus.Core
             return GetBackgroundSprite("NightRoof", 310);
         }
 
+        internal static Sprite? GetNightRoofSurvivalPortrait(bool endless)
+        {
+            // Dedicated UI artwork extracted from the corresponding authored preview prefab.
+            // Do not depend on gameplay preview registration or live prefab state.
+            return GetBackgroundSprite(endless ? "NightRoofSurvivalPulse" : "NightRoofSurvivalBoreal", 210);
+        }
+
         internal static Sprite? GetClassicNightPreview()
         {
             return GetBackgroundSprite("Night", 310);

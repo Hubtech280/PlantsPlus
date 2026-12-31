@@ -1,171 +1,174 @@
-# PvZ Fusion+ v1.6.0 — The Doom Update
+# PvZ Fusion+ v1.7.0 — Coldest Year
 
-For **PvZ Fusion 4.2**. The Doom Update introduces 19 new plants and a festive main menu, just in time for Christmas!
+## English
+Celebrate the New Year with **23 new plants, 3 new skins and 3 plant reworks** for PvZ Fusion 4.3.
 
-## New plants and fusions
-
-### White Card
-- **Moon Bloom**
+### New plants
+- Reelsnare
+- Balloon-shroom
+- Shadow-shroom
 
 ### Basic Fusion
-- **Doombuster** = Doom-shroom + Gravebuster
+- Icebuster
+- Endo-pea
+- Endo-xplosion
 
 ### Cross Fusion
-- **Squash-me-not** = Squash + Saw-me-not
-- **Snowy-nut** = Wall-nut + Snow Lotus
-- **Doom Sharpshooter** = Doom-shroom + Spruce Sharpshooter
-- **Boom-me-not** = Cherry Bomb + Saw-me-not
-- **Aloe Winter** = Aloe Aqua + Ice-shroom
-- **Plead-shroom** = Peashooter + Shield-shroom
-- **Crucible-shroom** = Doom-shroom + Sword-shroom
-- **Barricade-shroom** = Doom-shroom + Shield-shroom
-- **Spare-shroom** = Peashooter + Sword-shroom
-- **Doomblock** = Doom-shroom + Bamblock
-- **Doom Lithops** = Doom-shroom + Lithops
-
-### Double Fusion
-- **Bromine-shroom** = Doom-shroom + Doom-shroom
-- **Maize-pult** = Kernel-pult + Kernel-pult
+- Snowweed
+- Pyroctronion
+- Illuctronion
+- Endofrost
+- Icy Lithops
+- Stalagmite-shroom
+- Hydrogen-shroom
+- Deadweed
+- Rime-shroom
+- Blizzarnion
+- Frost-me-not
+- Icy Lotus
 
 ### Odyssey
-- **Delux Mortar** = Melon Mortar + Golden Ice-shroom
-- **Cherrytron-wood** = Jalawood + Cherry Magnet
-- **Hex-Magnet** = Triple Magnet + Triple Magnet
-- **Eradicator Drone** = Cherry Bomb + Doom Blover
+- Subzero Star
+- Obsiflower
+- Gatling Tricepeater
+- Frostriwood
 
-## Other additions
+### Ultimizer
+- Aurora Cabbage
 
-- Electro Pad — Place Electronion on a Lily Pad to create an Electro Pad that generates Electronions.
-- Christmas Main Menu — Celebrate Christmas with a new snowy main menu featuring northern lights and festive decorations!
+### New skins
+- Slime-shroom (Butter-shroom)
+- Doctor Firnessence (Firnessence Panacea)
+- Belltronion (Electronion)
 
-## Changes and fixes
+### Plant reworks
+- Icytronion: redesigned appearance; the classic design is available as a skin.
+- Stormion: new appearance and up to three thunderclouds that follow individual zombies and electrocute them.
+- Electronion: click to choose a fusion plant to energize; click again to cancel.
 
-- Fixed errors that could occur when returning from the Parallel Universe, including missing custom plants in the Sandbox.
-- Improved the Almanac, plant previews, category ordering and Sandbox.
-- Improved Sea Sharpshooter’s growth animations and Sea Ballista’s deployment animation.
-- Portal Hearts are only consumed when a Chrono Fruit fusion succeeds.
-- Purchased fusion recipes are retained when a save profile is renamed.
+### Improvements
+- Rime-shroom freezes with its first successful hit and chills on following hits.
+- Icy Lotus freezes nearby zombies when it heals plants.
+- Frostriwood is a conversion of Gatling Tricepeater using Torchwood with Glacial Overdrive; see the Almanac for the reverse conversion.
+- Selected skins are retained when restarting the game.
+- Improved Almanac presentation, plant previews and animations.
+- Updated for PvZ Fusion 4.3, including the Chinese Almanac layout and corrected damage and attack information.
+- Aloe Winter no longer freezes itself when fused.
+- Sandbox Adventure and Ultimizer categories use native pagination, preventing overwritten or duplicated cards.
 
-## Installation
+## Français
+Célébrez le Nouvel An avec **23 nouvelles plantes, 3 nouvelles apparences et 3 plantes retravaillées** pour PvZ Fusion 4.3.
 
-Requires **PvZ Fusion 4.2**, **MelonLoader 0.7.3**, and **[CustomizeLib.MelonLoader 4.2.0-ml.1](https://github.com/Hubtech280/CustomizeLib.Melonloader/releases/tag/v4.2.0-ml.1)**.
+### Nouvelles plantes
+- Reelsnare
+- Balloon-shroom
+- Shadow-shroom
 
-Close the game, remove older Fusion+ DLLs from the Mods folder, and extract the installable ZIP beside the game executable. Keep your saves and favorites.
+### Fusions basiques
+- Icebuster
+- Endo-pea
+- Endo-xplosion
 
-Merry Christmas! 🎄
-
----
-
-# Français — PvZ Fusion+ v1.6.0
-
-Pour **PvZ Fusion 4.2**. The Doom Update apporte 19 nouvelles plantes et un menu festif, juste à temps pour Noël !
-
-## Nouvelles plantes et fusions
-
-### Carte blanche
-- **Moon Bloom**
-
-### Fusion basique
-- **Doombuster** = Doom-shroom + Gravebuster
-
-### Fusion croisée
-- **Squash-me-not** = Squash + Saw-me-not
-- **Snowy-nut** = Wall-nut + Snow Lotus
-- **Doom Sharpshooter** = Doom-shroom + Spruce Sharpshooter
-- **Boom-me-not** = Cherry Bomb + Saw-me-not
-- **Aloe Winter** = Aloe Aqua + Ice-shroom
-- **Plead-shroom** = Peashooter + Shield-shroom
-- **Crucible-shroom** = Doom-shroom + Sword-shroom
-- **Barricade-shroom** = Doom-shroom + Shield-shroom
-- **Spare-shroom** = Peashooter + Sword-shroom
-- **Doomblock** = Doom-shroom + Bamblock
-- **Doom Lithops** = Doom-shroom + Lithops
-
-### Fusion double
-- **Bromine-shroom** = Doom-shroom + Doom-shroom
-- **Maize-pult** = Kernel-pult + Kernel-pult
+### Fusions croisées
+- Snowweed
+- Pyroctronion
+- Illuctronion
+- Endofrost
+- Icy Lithops
+- Stalagmite-shroom
+- Hydrogen-shroom
+- Deadweed
+- Rime-shroom
+- Blizzarnion
+- Frost-me-not
+- Icy Lotus
 
 ### Odyssée
-- **Delux Mortar** = Melon Mortar + Golden Ice-shroom
-- **Cherrytron-wood** = Jalawood + Cherry Magnet
-- **Hex-Magnet** = Triple Magnet + Triple Magnet
-- **Eradicator Drone** = Cherry Bomb + Doom Blover
+- Subzero Star
+- Obsiflower
+- Gatling Tricepeater
+- Frostriwood
 
-## Autres ajouts
+### Ultimizer
+- Aurora Cabbage
 
-- Electro Pad — Plantez Electronion sur un Nénuphar pour créer un Electro Pad qui produit des Electronion.
-- Menu principal de Noël — Fêtez Noël avec un nouveau menu enneigé, des aurores boréales et des décorations festives !
+### Nouvelles apparences
+- Slime-shroom (Butter-shroom)
+- Doctor Firnessence (Firnessence Panacea)
+- Belltronion (Electronion)
 
-## Corrections et améliorations
+### Plantes retravaillées
+- Icytronion : nouveau design, avec l'apparence classique disponible en skin.
+- Stormion : nouveau design et jusqu'à trois nuages orageux qui pourchassent et électrocutent chacun un zombie.
+- Electronion : cliquez pour choisir une fusion à alimenter, puis recliquez pour annuler.
 
-- Correction d'erreurs au retour de la dimension parallèle, notamment de plantes manquantes dans le Sandbox.
-- Amélioration de l'Almanach, des aperçus des plantes, de l'ordre des catégories et du Sandbox.
-- Amélioration des animations de croissance de Sea Sharpshooter et de déploiement de Sea Ballista.
-- Les cœurs de portail ne sont consommés que si la fusion de Chrono Fruit réussit.
-- Les recettes de fusion achetées sont conservées lorsque le profil de sauvegarde est renommé.
+### Améliorations
+- Rime-shroom gèle à son premier impact réussi et refroidit les zombies lors des suivants.
+- Icy Lotus gèle les zombies à proximité quand elle soigne les plantes.
+- Frostriwood est une conversion de Gatling Tricepeater avec Torchwood et Surcadence glaciaire ; la conversion inverse est décrite dans l'Almanach.
+- Les apparences sélectionnées sont conservées au redémarrage du jeu.
+- Amélioration de la présentation de l'Almanach, des aperçus et des animations.
+- Compatibilité PvZ Fusion 4.3, nouveau format chinois de l'Almanach et correction des informations de dégâts et d'attaques.
+- Aloe Winter ne se gèle plus elle-même lors de sa fusion.
+- Pagination native des catégories Aventure et Ultimizer : correction des cartes écrasées ou dupliquées.
 
-## Installation
+## 简体中文
+新年特别更新：PvZ Fusion 4.3 新增 **23种植物、3款皮肤和3项植物改动**。
 
-PvZ Fusion **4.2**, **MelonLoader 0.7.3** et **[CustomizeLib.MelonLoader 4.2.0-ml.1](https://github.com/Hubtech280/CustomizeLib.Melonloader/releases/tag/v4.2.0-ml.1)** sont nécessaires.
+### 新植物
+- 诱捕草（Reelsnare）
+- 气球菇（Balloon-shroom）
+- 暗影菇（Shadow-shroom）
 
-Fermez le jeu, retirez les anciennes DLL de Fusion+ du dossier Mods, puis extrayez le ZIP installable à côté de l'exécutable. Conservez vos sauvegardes et vos favoris.
+### 基础融合
+- 寒冰墓碑吞噬者（Icebuster）
+- 火红莲豌豆（Endo-pea）
+- 爆破火红莲（Endo-xplosion）
 
-Joyeux Noël ! 🎄
+### 交叉融合
+- 寒冰滚草（Snowweed）
+- 火爆雷葱（Pyroctronion）
+- 幻惑雷葱（Illuctronion）
+- 冰红莲（Endofrost）
+- 寒冰生石花（Icy Lithops）
+- 冰锥刃刃菇（Stalagmite-shroom）
+- 氢气菇（Hydrogen-shroom）
+- 毁灭滚草（Deadweed）
+- 霜盾菇（Rime-shroom）
+- 暴雪葱（Blizzarnion）
+- 寒冰锯花（Frost-me-not）
+- 霜晶莲花（Icy Lotus）
+
+### 旅行植物
+- 极寒星（Subzero Star）
+- 黑曜石向日葵（Obsiflower）
+- 寒冰三线机枪（Gatling Tricepeater）
+- 寒冰三线火炬（Frostriwood）
+
+### 终极融合
+- 极光卷心菜（Aurora Cabbage）
+
+### 新皮肤
+- Slime-shroom（Butter-shroom）
+- Doctor Firnessence（Firnessence Panacea）
+- Belltronion（Electronion）
+
+### 植物改动
+- Icytronion：全新外观，旧外观仍可作为皮肤使用。
+- Stormion：新外观，最多三个雷云分别追踪并电击僵尸。
+- Electronion：点击选择要充能的融合植物，再次点击取消。
+
+### 改进
+- 霜盾菇第一次成功攻击会冻结僵尸，后续攻击施加寒冷效果。
+- 霜晶莲花治疗植物时冻结附近的僵尸。
+- 寒冰三线火炬是寒冰三线机枪在冰焰超频强化下与火炬树桩的转换形态，详见图鉴。
+- 重启游戏后保留所选皮肤。
+- 改进图鉴、植物预览及动画。
+
+- 适配 PvZ Fusion 4.3，更新中文版图鉴格式并修正伤害与攻击信息。
+- 寒冰芦荟融合时不再冻结自身。
+- 冒险植物和终极者分类采用原生分页，修复卡片重复或被替换的问题。
 
 ---
 
-# 中文 — PvZ Fusion+ v1.6.0
-
-适用于 **植物大战僵尸融合版 4.2**。毁灭更新带来了19种新植物和全新的圣诞节主菜单！
-
-## 新植物与融合
-
-### 白卡
-- 月华花
-
-### 基础融合
-- 毁灭墓碑吞噬者 = 毁灭菇 + 墓碑吞噬者
-
-### 交叉融合
-- 锯花窝瓜 = 窝瓜 + 锯花
-- 冰雪坚果 = 寒冰莲花 + 坚果
-- 毁灭云杉弓手 = 毁灭菇 + 云杉弓手
-- 爆破锯花 = 锯花 + 樱桃炸弹
-- 寒冰芦荟 = 水滴芦荟 + 寒冰菇
-- 豌豆盾盾菇 = 盾盾菇 + 豌豆射手
-- 坩埚菇 = 毁灭菇 + 刃刃菇
-- 堡垒菇 = 盾盾菇 + 毁灭菇
-- 豌豆刃刃菇 = 刃刃菇 + 豌豆射手
-- 毁灭冬笋路障 = 毁灭菇 + 冬笋路障
-- 毁灭生石花 = 生石花 + 毁灭菇
-
-### 双重融合
-- 溴菇 = 毁灭菇 + 毁灭菇
-- 双重玉米投手 = 玉米投手 + 玉米投手
-
-### 奥德赛融合
-- 豪华西瓜榴弹炮 = 西瓜榴弹炮 + 金寒冰菇
-- 樱桃磁力树桩 = 火爆树桩 + 樱桃磁力菇
-- 六线磁力菇 = 三线磁力菇 + 三线磁力菇
-- 毁灭无人机 = 樱桃炸弹 + 毁灭三叶草
-
-## 其他新增内容
-
-- 雷葱睡莲：在睡莲上种植雷葱，即可获得能生成雷葱的雷葱睡莲。
-- 圣诞节主菜单：全新的雪景、极光和节日装饰，一起庆祝圣诞节！
-
-## 修复与改进
-
-- 修复从平行时空返回后可能出现的错误，包括沙盒中部分自定义植物消失的问题。
-- 改进图鉴、植物预览、分类顺序和沙盒。
-- 改进海洋神射手的成长动画和海上弩炮的展开动画。
-- 时空果融合成功后才消耗传送门之心。
-- 重命名存档后，已购买的融合配方仍会保留。
-
-## 安装
-
-需要 **融合版 4.2**、**MelonLoader 0.7.3** 和 **[CustomizeLib.MelonLoader 4.2.0-ml.1](https://github.com/Hubtech280/CustomizeLib.Melonloader/releases/tag/v4.2.0-ml.1)**。
-
-关闭游戏，移除 Mods 文件夹中旧版 Fusion+ DLL，将安装用 ZIP 解压到游戏根目录。请保留存档和收藏。
-
-圣诞快乐！🎄
+Requires / Configuration requise / 运行要求: **PvZ Fusion 4.3, MelonLoader 0.7.3, [CustomizeLib.MelonLoader 4.3.0-ml.2](https://github.com/Hubtech280/CustomizeLib.Melonloader/releases/tag/v4.3.0-ml.2)**.

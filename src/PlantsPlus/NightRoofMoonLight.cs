@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using System;
+using System.Collections.Generic;
 using Il2Cpp;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -11,6 +12,8 @@ namespace PlantsPlus.Core
     internal sealed class NightRoofMoonLight : IDisposable
     {
         private readonly Board board;
+        private readonly IntPtr boardID;
+        private static readonly Dictionary<IntPtr, (GameObject Effect, int Users)> SummonedVisuals = new();
         private readonly NightRoofLightState<GameObject> state;
         private float nextRetry;
         private bool warned;
@@ -18,6 +21,7 @@ namespace PlantsPlus.Core
         internal NightRoofMoonLight(Board board)
         {
             this.board = board;
+            boardID = board.Pointer;
             state = new NightRoofLightState<GameObject>(Create, Release);
         }
 
@@ -29,6 +33,15 @@ namespace PlantsPlus.Core
         [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
         private GameObject? Create(MoonLightKind kind)
         {
+            if (kind == MoonLightKind.Summoned && SummonedVisuals.TryGetValue(boardID, out var shared))
+            {
+                if (shared.Effect != null)
+                {
+                    SummonedVisuals[boardID] = (shared.Effect, shared.Users + 1);
+                    return shared.Effect;
+                }
+                SummonedVisuals.Remove(boardID);
+            }
             if (Time.unscaledTime < nextRetry) return null;
             nextRetry = Time.unscaledTime + 2f;
             GameObject? root = null;
@@ -73,9 +86,11 @@ namespace PlantsPlus.Core
                 }
                 CloneVisual(particles, root.transform);
                 CloneVisual(glow, root.transform);
+                if (kind == MoonLightKind.Summoned) Soften(root);
                 root.SetActive(true);
                 foreach (var system in root.GetComponentsInChildren<ParticleSystem>(true))
                     system.Play();
+                if (kind == MoonLightKind.Summoned) SummonedVisuals[boardID] = (root, 1);
                 warned = false;
                 Plugin.Logger.LogInfo("[Night Roof Moon] Native lighting = " + name + " (visual children only)");
                 return root;
@@ -96,6 +111,35 @@ namespace PlantsPlus.Core
             clone.SetActive(true);
         }
 
+        // A summoned Lunar uses the same native cyan gradient and sprite, but its
+        // 500/s additive particles + opaque SolarStar were painfully bright.
+        // Attenuate only the cloned renderers and emission; not the source materials,
+        // the natural/night-roof moon, the red moon, or any gameplay multiplier.
+        internal static void Soften(GameObject root)
+        {
+            foreach (var system in root.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                var main = system.main;
+                var color = main.startColor;
+                if (color.m_Mode == ParticleSystemGradientMode.Color)
+                {
+                    var t = color.m_ColorMax;
+                    main.startColor = new ParticleSystem.MinMaxGradient(
+                        new Color(t.r * 0.46f, t.g * 0.60f, t.b * 0.66f, t.a * 0.32f));
+                }
+                var emission = system.emission;
+                var rate = emission.rateOverTime;
+                if (rate.m_Mode == ParticleSystemCurveMode.Constant)
+                    emission.rateOverTime = new ParticleSystem.MinMaxCurve(rate.constant * 0.20f);
+            }
+            foreach (var renderer in root.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                var t = renderer.color;
+                renderer.color = new Color(t.r * 0.42f, t.g * 0.58f, t.b * 0.64f, t.a * 0.32f);
+                if (renderer.gameObject.name == "SolarStar") renderer.transform.localScale *= 0.80f;
+            }
+        }
+
         private GameObject? Missing(string detail)
         {
             if (!warned)
@@ -104,8 +148,14 @@ namespace PlantsPlus.Core
             return null;
         }
 
-        private static void Release(GameObject effect)
+        private void Release(GameObject effect)
         {
+            if (SummonedVisuals.TryGetValue(boardID, out var shared) && shared.Effect == effect)
+            {
+                if (shared.Users > 1 && effect != null)
+                { SummonedVisuals[boardID] = (effect, shared.Users - 1); return; }
+                SummonedVisuals.Remove(boardID);
+            }
             if (effect == null) return;
             effect.SetActive(false);
             UnityEngine.Object.Destroy(effect);
@@ -113,3 +163,4 @@ namespace PlantsPlus.Core
         public void Dispose() => state.Dispose();
     }
 }
+

@@ -4,6 +4,8 @@ using Il2Cpp;
 using Il2CppAlmanacData;
 using System;
 using System.Text.RegularExpressions;
+using System.Runtime.CompilerServices;
+using UnityEngine;
 
 namespace PlantsPlus.Core
 {
@@ -61,6 +63,17 @@ namespace PlantsPlus.Core
             ((PlantType)Plants.MaizePult.ID, AlmanacContent.MaizePult),
             ((PlantType)Plants.SnowyNut.ID, AlmanacContent.SnowyNut),
             ((PlantType)Plants.DoomLithops.ID, AlmanacContent.DoomLithops),
+            ((PlantType)791, AlmanacContent.Snowweed),
+            ((PlantType)Plants.Deadweed.ID, AlmanacContent.Deadweed),
+            ((PlantType)792, AlmanacContent.StalagmiteShroom),
+            ((PlantType)793, AlmanacContent.EndoPea),
+            ((PlantType)794, AlmanacContent.EndoXplosion),
+            ((PlantType)795, AlmanacContent.Icebuster),
+            ((PlantType)796, AlmanacContent.IcyLithops),
+            ((PlantType)797, AlmanacContent.Pyroctronion),
+            ((PlantType)6094, AlmanacContent.SubzeroStar),
+            ((PlantType)6095, AlmanacContent.GatlingTricepeater),
+            ((PlantType)6096, AlmanacContent.Frostriwood),
             ((PlantType)Plants.DeluxMortarModel.ID, AlmanacContent.DeluxMortar),
             ((PlantType)Plants.Doomblock.ID, AlmanacContent.Doomblock),
             (Plants.BromineShroomBootstrap.Kind, AlmanacContent.BromineShroom),
@@ -83,6 +96,14 @@ namespace PlantsPlus.Core
             ((PlantType)PlantsPlus.Plants.Bamblocky.ID, AlmanacContent.Bamblocky),
             ((PlantType)PlantsPlus.Plants.FlashpointShroom.ID, AlmanacContent.FlashpointShroom),
             ((PlantType)PlantsPlus.Plants.Stormion.ID, AlmanacContent.Stormion),
+            ((PlantType)6099, AlmanacContent.Blizzarnion),
+            ((PlantType)6100, AlmanacContent.Endofrost),
+            ((PlantType)6101, AlmanacContent.Illuctronion),
+            ((PlantType)6102, AlmanacContent.Obsiflower),
+            ((PlantType)6104, AlmanacContent.RimeShroom),
+            ((PlantType)6105, AlmanacContent.IcyLotus),
+            ((PlantType)6103, AlmanacContent.FrostMeNot),
+            ((PlantType)6098, AlmanacContent.AuroraCabbage),
             ((PlantType)PlantsPlus.Plants.ShrapnelShroom.ID, AlmanacContent.ShrapnelShroom),
             ((PlantType)PlantsPlus.Plants.FlurryShroom.ID, AlmanacContent.FlurryShroom),
             ((PlantType)PlantsPlus.Plants.SpeediestShroom.ID, AlmanacContent.SpeediestShroom),
@@ -123,6 +144,10 @@ namespace PlantsPlus.Core
             ((PlantType)PlantsPlus.Plants.LobShroom.ID, AlmanacContent.LobShroom),
             ((PlantType)PlantsPlus.Plants.BorealOrchid.BorealOrchidID, AlmanacContent.BorealOrchid),
             ((PlantType)PlantsPlus.Plants.BounceShroom.ID, AlmanacContent.BounceShroom),
+            (Plants.NightRoofNewPlants.Reel, AlmanacContent.Reelsnare),
+            (Plants.NightRoofNewPlants.Balloon, AlmanacContent.BalloonShroom),
+            (Plants.NightRoofNewPlants.Shadow, AlmanacContent.ShadowShroom),
+            (Plants.NightRoofNewPlants.Hydrogen, AlmanacContent.HydrogenShroom),
             ((PlantType)PlantsPlus.Plants.BumpingShroom.ID, AlmanacContent.BumpingShroom),
             ((PlantType)PlantsPlus.Plants.SparkShroom.ID, AlmanacContent.SparkShroom),
             ((PlantType)PlantsPlus.Plants.SuperaquaShroom.ID, AlmanacContent.SuperaquaShroom),
@@ -135,6 +160,47 @@ namespace PlantsPlus.Core
 #endif
         };
 
+        // A registered prefab is not sufficient for AlmanacCardUI.PlantType:
+        // the native PlantInfo dictionary must also have the entry. A native
+        // resource/data reload can leave registered custom IDs absent.
+        [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
+        private static PlantInfo? EnsurePlantInfo(PlantType type, AlmanacEntry entry)
+        {
+            var data = AlmanacDataLoader.plantDatas;
+            if (data == null || !CustomCore.CustomPlants.ContainsKey(type) ||
+                !CustomCore.PlantsAlmanac.ContainsKey(type)) return null;
+            if (data.ContainsKey(type) && data[type] != null) return data[type];
+            // Same fields as CustomizeLib's own LoadPlantData postfix. Do not
+            // create entries for vanilla or unregistered IDs.
+            var info = new PlantInfo
+            {
+                name = entry.Name + " ", info = entry.Info,
+                introduce = entry.Introduce, cost = entry.Cost,
+                seedType = (int)type
+            };
+            data[type] = info;
+            Plugin.Logger.LogInfo("[Almanac] Restored missing PlantInfo " + (int)type);
+            return info;
+        }
+
+        [HarmonyPatch(typeof(AlmanacPlantMenu), "SetCard", new Type[] { typeof(Transform), typeof(PlantType) })]
+        private static class AlmanacCardDataPatch
+        {
+            [HarmonyPrefix]
+            [HarmonyPriority(Priority.First)]
+            [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
+            private static void Prefix(PlantType thePlantType)
+            {
+                var data = AlmanacDataLoader.plantDatas;
+                if (data == null || (data.ContainsKey(thePlantType) && data[thePlantType] != null)) return;
+                foreach (var (type, entry) in PlantsPlusEntries)
+                {
+                    if (type != thePlantType) continue;
+                    EnsurePlantInfo(type, AlmanacContent.ForCurrentLanguage(entry));
+                    break;
+                }
+            }
+        }
         internal static void RefreshLoadedData()
         {
             try
@@ -142,6 +208,7 @@ namespace PlantsPlus.Core
                 if (AlmanacDataLoader.plantDatas == null)
                     return;
 
+                try { GatlingTricepeaterBootstrap.RefreshModifierTexts(); } catch (Exception e) { Plugin.Logger.LogWarning("[Ice Odyssey modifiers localization] " + e.Message); }
                 int refreshed = 0;
                 RoyalHypno.RefreshAlmanac();
                 foreach(int id in new[]{FinalPeas.Frost,FinalPeas.Magma})
@@ -160,17 +227,9 @@ namespace PlantsPlus.Core
                 {
                     AlmanacEntry entry = AlmanacContent.ForCurrentLanguage(definition);
 
-                    if (!CustomCore.PlantsAlmanac.ContainsKey(type) ||
-                        !AlmanacDataLoader.plantDatas.ContainsKey(type))
-                    {
-                        continue;
-                    }
-
+                    PlantInfo? target = EnsurePlantInfo(type, entry);
+                    if (target == null) continue;
                     PlantAlmanac source = CustomCore.PlantsAlmanac[type];
-                    PlantInfo target = AlmanacDataLoader.plantDatas[type];
-
-                    if (target == null)
-                        continue;
 
                     // The native title concatenates name + "(ID)" directly.
                     // One trailing space reproduces vanilla's "Name (ID)".

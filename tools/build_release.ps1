@@ -9,7 +9,7 @@ $referenceRoot = Join-Path $GameDirectory 'MelonLoader'
 foreach ($relative in @('net6/MelonLoader.dll','Il2CppAssemblies/Assembly-CSharp.dll')) {
     if (!(Test-Path -LiteralPath (Join-Path $referenceRoot $relative))) { throw "Missing game reference: $relative" }
 }
-if (!(Test-Path -LiteralPath (Join-Path $GameDirectory 'Mods/CustomizeLib.MelonLoader.dll'))) { throw 'Install CustomizeLib.MelonLoader 4.2.0-ml.1 first.' }
+if (!(Test-Path -LiteralPath (Join-Path $GameDirectory 'Mods/CustomizeLib.MelonLoader.dll'))) { throw 'Install CustomizeLib.MelonLoader 4.3.0-ml.2 first.' }
 & dotnet build $project -c Release "-p:PVZF_GAME_DIR=$GameDirectory" '-clp:ErrorsOnly'
 if ($LASTEXITCODE -ne 0) { throw 'Mod build failed.' }
 $dll = Join-Path $repoRoot 'src/build/PvZFusionPlus.dll'
@@ -25,11 +25,11 @@ $package = Join-Path $artifactRoot 'package'
 $mods = Join-Path $package 'Mods'
 New-Item -ItemType Directory -Path $mods -Force | Out-Null
 Copy-Item -LiteralPath $dll -Destination $mods
-foreach ($name in @('README.md','README_FR.md','NOTICE.md','CHANGELOG.md','GITHUB_RELEASE_NOTES.md')) {
+foreach ($name in @('README.md','README_FR.md','README_ZH.md','NOTICE.md','CHANGELOG.md','GITHUB_RELEASE_NOTES.md')) {
     Copy-Item -LiteralPath (Join-Path $repoRoot $name) -Destination $package
 }
 $dllHash = (Get-FileHash -LiteralPath $dll -Algorithm SHA256).Hash.ToLowerInvariant()
-$manifest = [ordered]@{ release="PvZ Fusion+ $version"; target_game='PvZ Fusion 4.2'; loader='MelonLoader 0.7.3'; customize_lib='4.2.0-ml.1'; binary='Mods/PvZFusionPlus.dll'; binary_size=(Get-Item -LiteralPath $dll).Length; binary_sha256=$dllHash; known_issue='Zombie damage/armor-loss ArgumentOutOfRangeException reports remain unresolved.' }
+$manifest = [ordered]@{ release="PvZ Fusion+ $version"; target_game='PvZ Fusion 4.3'; loader='MelonLoader 0.7.3'; customize_lib='4.3.0-ml.2'; binary='Mods/PvZFusionPlus.dll'; binary_size=(Get-Item -LiteralPath $dll).Length; binary_sha256=$dllHash; known_issue='Zombie damage/armor-loss ArgumentOutOfRangeException reports remain unresolved.' }
 $manifest | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $package 'RELEASE_MANIFEST.json') -Encoding UTF8
 $zipName = "PvZFusionPlus-$version.zip"
 $zip = Join-Path $artifactRoot $zipName

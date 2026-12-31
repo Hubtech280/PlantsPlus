@@ -80,7 +80,59 @@ namespace PlantsPlus.Core
                 "Fixed errors that could occur when returning from the Parallel Universe, including missing custom plants in the Sandbox.\nImproved the Almanac, plant previews, category ordering and Sandbox.\nImproved Sea Sharpshooter’s growth animations and Sea Ballista’s deployment animation.\nPortal Hearts are only consumed when a Chrono Fruit fusion succeeds.\nPurchased fusion recipes are retained when a save profile is renamed.\n",
                 "Correction d'erreurs au retour de la dimension parallèle, notamment de plantes manquantes dans le Sandbox.\nAmélioration de l'Almanach, des aperçus des plantes, de l'ordre des catégories et du Sandbox.\nAmélioration des animations de croissance de Sea Sharpshooter et de déploiement de Sea Ballista.\nLes cœurs de portail ne sont consommés que si la fusion de Chrono Fruit réussit.\nLes recettes de fusion achetées sont conservées lorsque le profil de sauvegarde est renommé.\n");
 
-        internal static string Text => V16Header + V16Update + "\n\n" + UpdateHeader + LatestUpdate + "\n\n" + Header + (LocalizationBridge.Current switch
+        private static string V17Header => "<align=center><size=135%><b>PvZ Fusion+ · 1.7.0</b></size></align>\n<align=center>Coldest Year · PvZ Fusion 4.2</align>\n\n";
+
+        private static string V17Update =>
+            V16Heading("更新内容", "What's new", "Nouveautés") +
+            LocalizationBridge.Select(
+                "新年特别更新：23种新植物、3款新皮肤和3项植物改动。\n",
+                "Special New Year update: 23 new plants, 3 new skins and 3 plant reworks.\n",
+                "Mise à jour spéciale Nouvel An : 23 nouvelles plantes, 3 apparences et 3 plantes retravaillées.\n") +
+            V16Heading("新植物", "New plants", "Nouvelles plantes") +
+            V16Plant(AlmanacContent.Reelsnare) +
+            V16Plant(AlmanacContent.BalloonShroom) +
+            V16Plant(AlmanacContent.ShadowShroom) +
+            V16Heading("基础融合", "Basic Fusion", "Fusion basique") +
+            V16Plant(AlmanacContent.Icebuster) +
+            V16Plant(AlmanacContent.EndoPea) +
+            V16Plant(AlmanacContent.EndoXplosion) +
+            V16Heading("交叉融合", "Cross Fusion", "Fusion croisée") +
+            V16Plant(AlmanacContent.Snowweed) +
+            V16Plant(AlmanacContent.Pyroctronion) +
+            V16Plant(AlmanacContent.Illuctronion) +
+            V16Plant(AlmanacContent.Endofrost) +
+            V16Plant(AlmanacContent.IcyLithops) +
+            V16Plant(AlmanacContent.StalagmiteShroom) +
+            V16Plant(AlmanacContent.HydrogenShroom) +
+            V16Plant(AlmanacContent.Deadweed) +
+            V16Plant(AlmanacContent.RimeShroom) +
+            V16Plant(AlmanacContent.Blizzarnion) +
+            V16Plant(AlmanacContent.FrostMeNot) +
+            V16Plant(AlmanacContent.IcyLotus) +
+            V16Heading("旅行植物", "Odyssey", "Odyssée") +
+            V16Plant(AlmanacContent.SubzeroStar) +
+            V16Plant(AlmanacContent.Obsiflower) +
+            V16Plant(AlmanacContent.GatlingTricepeater) +
+            AlmanacContent.ForCurrentLanguage(AlmanacContent.Frostriwood).Name + " — " +
+            LocalizationBridge.Select("冰焰超频强化下的转换形式（详见图鉴）\n", "Conversion with Glacial Overdrive (see the Almanac).\n", "Conversion avec Surcadence glaciaire (voir l'Almanach).\n") +
+            V16Heading("终极融合", "Ultimizer", "Ultimizer") +
+            V16Plant(AlmanacContent.AuroraCabbage) +
+            V16Heading("新皮肤", "New skins", "Nouvelles apparences") +
+            LocalizationBridge.Select(
+                "Slime-shroom、Doctor Firnessence、Belltronion。\n",
+                "Slime-shroom (Butter-shroom), Doctor Firnessence (Firnessence Panacea), Belltronion (Electronion).\n",
+                "Slime-shroom (Butter-shroom), Doctor Firnessence (Firnessence Panacea), Belltronion (Electronion).\n") +
+            V16Heading("植物改动", "Plant reworks", "Plantes retravaillées") +
+            LocalizationBridge.Select(
+                "Icytronion：全新外观，旧外观仍可作为皮肤使用。\nStormion：新外观和追踪僵尸的雷云。\nElectronion：点击选择要充能的融合植物，再次点击取消。\n",
+                "Icytronion: redesigned appearance; the classic look remains available as a skin.\nStormion: redesigned appearance and thunderclouds that follow zombies.\nElectronion: click to select a fusion plant to energize; click again to cancel.\n",
+                "Icytronion : nouvelle apparence ; le design classique reste disponible en skin.\nStormion : nouveau design et nuages orageux qui suivent les zombies.\nElectronion : cliquez pour choisir une fusion à alimenter, puis recliquez pour annuler.\n") +
+            V16Heading("修复与改进", "Fixes and improvements", "Corrections et améliorations") +
+            LocalizationBridge.Select(
+                "重启游戏后保留所选皮肤。\n改进图鉴、植物预览及动画。\n",
+                "Selected skins are retained after restarting the game.\nImproved Almanac presentation, plant previews and animations.\n",
+                "Les apparences sélectionnées sont conservées au redémarrage du jeu.\nAmélioration de la présentation de l'Almanach, des aperçus et des animations.\n");
+        internal static string Text => V17Header + V17Update + "\n\n" + V16Header + V16Update + "\n\n" + UpdateHeader + LatestUpdate + "\n\n" + Header + (LocalizationBridge.Current switch
         {
             PlantsPlusLanguage.English => "<b>1. New features</b>\nConnect Chrono Fruits to fire more stars. Click one and pick a tile to summon a Shadow Fruit for 10 seconds, even on a tile that already has a plant.\n\n<b>2. New plants</b>\n\n<b>Cross</b>\n" +
                 Plant(AlmanacContent.TurnaboutShroom, "Hypno-shroom + Bounce-shroom", false) +

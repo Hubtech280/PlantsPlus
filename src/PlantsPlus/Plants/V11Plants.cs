@@ -879,6 +879,14 @@ namespace PlantsPlus.Core
             }
         }
 
+        internal static AnimationClip? GetAuthoredAnimationClip(string plantName, string clipName)
+        {
+            if (localAnimationClips.TryGetValue(plantName, out var clips) &&
+                clips.TryGetValue(NormalizeAnimationName(clipName), out var clip))
+                return clip;
+            return null;
+        }
+
         internal static Animator? ApplyExactLocalAnimationController(
             GameObject instance,
             string plantName

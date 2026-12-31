@@ -1,111 +1,58 @@
-using System;
-using System.Linq;
+using System.Collections.Generic;
 using HarmonyLib;
 using Il2Cpp;
-using Il2CppTMPro;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.UI;
 
 namespace PlantsPlus.Core
 {
-    [HarmonyPatch(typeof(IZBottomMenu), nameof(IZBottomMenu.Update))]
+    // In 4.3 the sandbox builder owns category selection, card ownership,
+    // search indexes and pagination. Never clone a populated category.
+    [HarmonyPatch(typeof(PlantCardPackageBuilder), "Start")]
     internal static class UltimizerSandbox
     {
         [HarmonyPostfix]
-        private static void Postfix(IZBottomMenu __instance)
+        [HarmonyPriority(Priority.Last)]
+        private static void Postfix(PlantCardPackageBuilder __instance)
         {
-            var root = __instance.plantLibrary?.transform;
-            var buttons = root?.Find("Buttons");
-            var template = buttons?.Find("NextPage");
-            if (root == null || buttons == null || template == null || buttons.Find("SelectUltimizer") != null) return;
-            try
-            {
-                var clone = UnityEngine.Object.Instantiate(template, buttons);
-                clone.name = "SelectUltimizer";
-                foreach (var text in clone.GetComponentsInChildren<TextMeshProUGUI>(true))
-                    text.text = LocalizationBridge.Select("终极者", "Ultimizer Plants", "Plantes Ultimizer");
-                var button = clone.GetComponent<UIButton>();
-                button.clickEvent = new UnityEvent();
-                button.clickEvent.AddListener(new Action(() => Open(root)));
-                // Keep the whole seven-button sidebar within its original span.
-                // This sandbox uses manual positions, not an extra panel.
-                var old = buttons.GetComponentsInChildren<UIButton>(true)
-                    .Where(b => b != button && b.gameObject.activeSelf)
-                    .OrderByDescending(b => b.transform.localPosition.y).ToList();
-                if (old.Count > 1)
-                {
-                    float top = old[0].transform.localPosition.y;
-                    float bottom = old[old.Count - 1].transform.localPosition.y;
-                    old.Insert(Math.Min(3, old.Count), button);
-                    for (int i = 0; i < old.Count; i++)
-                    {
-                        var pos = old[i].transform.localPosition;
-                        old[i].transform.localPosition = new Vector3(pos.x, Mathf.Lerp(top, bottom, (float)i / (old.Count - 1)), pos.z);
-                        old[i].originPosition = old[i].transform.localPosition;
-                    }
-                }
-                clone.gameObject.SetActive(true);
-            }
-            catch (Exception e) { Plugin.Logger.LogError("[Ultimizer Sandbox] Button: " + e); }
-        }
+            if (__instance == null || __instance.groups == null || __instance.searchPages == null)
+                return;
 
-        private static void Open(Transform root)
-        {
+            var group = LocalizationBridge.Select("\u7ec8\u6781\u8005", "Ultimizer Plants", "Plantes Ultimizer");
+            if (__instance.groups.ContainsKey(group)) return;
+
             try
             {
-                var grid = root.Find("Grid");
-                if (grid == null) return;
-                var page = grid.Find("UltimizerCards");
-                if (page == null)
+                var plants = new Il2CppSystem.Collections.Generic.List<PlantType>();
+                var seen = new HashSet<int>();
+                foreach (int id in UltimizerTier.IDs)
                 {
-                    var template = grid.Find("全部植物") ?? grid.Find("Main");
-                    if (template == null) throw new InvalidOperationException("Native sandbox card shell missing.");
-                    var obj = UnityEngine.Object.Instantiate(template.gameObject, grid);
-                    obj.SetActive(false);
-                    obj.name = "UltimizerCards";
-                    page = obj.transform;
-                    // Retain one native card container; remove all other cards
-                    // from this clone only. Original adventure pages are untouched.
-                    var cards = page.GetComponentsInChildren<CardUI>(true);
-                    if (cards.Length == 0) throw new InvalidOperationException("Native sandbox card template missing.");
-                    var keep = cards[0];
-                    for (int i = 1; i < cards.Length; i++)
+                    var type = (PlantType)id;
+                    if (!seen.Add(id)) continue;
+                    if (!GameAPP.resourcesManager.plantPreviews.ContainsKey(type))
                     {
-                        cards[i].transform.parent.gameObject.SetActive(false);
-                        UnityEngine.Object.Destroy(cards[i].transform.parent.gameObject);
+                        Plugin.Logger.LogWarning("[Ultimizer Sandbox 4.3] Missing registered preview: " + id);
+                        return;
                     }
-                    var retainedPage = keep.transform;
-                    while (retainedPage.parent != page && retainedPage.parent != null) retainedPage = retainedPage.parent;
-                    for (int i = page.childCount - 1; i >= 0; i--)
-                    {
-                        var child = page.GetChild(i);
-                        if (child == retainedPage) continue;
-                        child.gameObject.SetActive(false);
-                        UnityEngine.Object.Destroy(child.gameObject);
-                    }
-                    for(int index=0;index<UltimizerTier.IDs.Length;index++)
-                    {
-                        var card=index==0 ? keep : UnityEngine.Object.Instantiate(keep.transform.parent.gameObject,keep.transform.parent.parent).GetComponentInChildren<CardUI>(true);
-                        if(index>0 && card.transform.parent.parent.GetComponent<LayoutGroup>()==null)
-                            card.transform.parent.localPosition=keep.transform.parent.localPosition+new Vector3(85f*index,0,0);
-                        var type=(PlantType)UltimizerTier.IDs[index];
-                        Mouse.Instance.ChangeCardSprite(type,card);
-                        card.thePlantType=type;card.theSeedType=(int)type;card.theSeedCost=0;card.fullCD=0f;
-                        var preview=card.transform.GetChild(0).GetComponent<Image>();
-                        preview.sprite=GameAPP.resourcesManager.plantPreviews[type].GetComponent<SpriteRenderer>().sprite;
-                        preview.SetNativeSize();
-                        foreach(var text in card.GetComponentsInChildren<TextMeshProUGUI>(true)) text.text="0";
-                        var collider=card.GetComponent<BoxCollider2D>();
-                        if(collider!=null) collider.enabled=true;
-                        card.gameObject.SetActive(true);
-                        for(var parent=card.transform.parent;parent!=page && parent!=null;parent=parent.parent) parent.gameObject.SetActive(true);
-                    }
-                    Plugin.Logger.LogInfo("[Ultimizer Sandbox] Dedicated card section created.");
+                    plants.Add(type);
                 }
-                for (int i = 0; i < grid.childCount; i++) grid.GetChild(i).gameObject.SetActive(grid.GetChild(i) == page);
+                if (plants.Count == 0) return;
+
+                __instance.RegisterGroup(group, plants);
+                if (__instance.groups.ContainsKey(group) && __instance.currentGroup != group)
+                    __instance.groups[group].gameObject.SetActive(false);
+
+                if (__instance.searchPages.ContainsKey(group))
+                {
+                    var search = __instance.searchPages[group];
+                    Plugin.Logger.LogInfo("[Ultimizer Sandbox 4.3] Native category registered | cards=" + plants.Count +
+                        " | pages=" + search.pages.Count + " | registered=" + search.registered.Count);
+                }
+                else
+                    Plugin.Logger.LogWarning("[Ultimizer Sandbox 4.3] Native search registration absent.");
             }
-            catch (Exception e) { Plugin.Logger.LogError("[Ultimizer Sandbox] Page: " + e); }
+            catch (System.Exception exception)
+            {
+                Plugin.Logger.LogWarning("[Ultimizer Sandbox 4.3] Native registration: " + exception);
+            }
         }
     }
 }

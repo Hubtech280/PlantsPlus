@@ -1544,12 +1544,16 @@ namespace PlantsPlus.Core
                     continue;
                 }
 
-                if (Math.Abs(
+                if (!ElectronionTargeting.CanSupport(support, source))
+                    continue;
+
+                if (!ElectronionTargeting.IsExplicitSupport(support, source) &&
+                    (Math.Abs(
                         support.thePlantColumn - sourceColumn
                     ) > 2 ||
                     Math.Abs(
                         support.thePlantRow - sourceRow
-                    ) > 2)
+                    ) > 2))
                 {
                     continue;
                 }

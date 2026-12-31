@@ -8,7 +8,7 @@ namespace PlantsPlus.Core
         internal static bool IsStarter(PlantType type) => type == PlantType.ElectricOnion ||
             (int)type == Plants.Stormion.ID || type == Plants.MoonBloomBootstrap.Kind ||
             (int)type == Plants.BorealOrchid.BorealOrchidID ||
-            (int)type == Plants.LobShroom.ID || (int)type == Plants.BounceShroom.ID;
+            (int)type == Plants.LobShroom.ID || (int)type == Plants.BounceShroom.ID || Plants.NightRoofNewPlants.IsStarter(type);
 
         internal static bool ProgressUnlocked
         {

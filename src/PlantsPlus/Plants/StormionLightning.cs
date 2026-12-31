@@ -13,7 +13,7 @@ namespace PlantsPlus.Core
             internal GameObject Root = null!;
             internal Transform Origin = null!;
             internal Zombie Target = null!;
-            internal Zombie? Previous;
+            internal bool Cold;
             internal LineRenderer[] Lines = null!;
             internal ParticleLease? NativeImpact, SourceImpact;
             internal float Remaining = .9f;
@@ -22,6 +22,7 @@ namespace PlantsPlus.Core
         [ThreadStatic] private static Beam? creating;
         private static readonly Dictionary<int, List<Beam>> beams = new();
         private static readonly Color Tint = new(.72f, .89f, .86f, 1f);
+        private static readonly Color IceTint = new(.55f, .82f, 1f, 1f);
         private static int impactTraces, impactErrors;
 
         // Only capture the checkout made by Prismflower.CreateLine for OUR
@@ -46,11 +47,10 @@ namespace PlantsPlus.Core
             return lease?.IsValid == true ? lease : null;
         }
 
-        internal static void Show(Prismflower source, Zombie target, int index, Zombie? previousTarget = null)
+        internal static void ShowCloud(Prismflower source, Zombie target, Transform origin, bool cold)
         {
-            if (source.prism == null) return;
-            var origin = source.transform.Find("body/cloud" + (index + 1)) ?? source.shoot ?? source.transform;
-            var beam = new Beam { Origin = origin, Target = target, Previous = previousTarget };
+            if (source.prism == null || origin == null || target == null) return;
+            var beam = new Beam { Origin = origin, Target = target, Cold = cold };
             var previous = creating;
             creating = beam;
             try
@@ -64,14 +64,14 @@ namespace PlantsPlus.Core
             if (beam.Root == null) return;
             try
             {
-                beam.Root.name = "StormionLightning";
+                beam.Root.name = cold ? "BlizzarnionLightning" : "StormionLightning";
                 beam.Lines = beam.Root.GetComponentsInChildren<LineRenderer>(true);
                 foreach (var group in beam.Root.GetComponentsInChildren<SortingGroup>(true))
-                    group.sortingLayerName = "particle" + Math.Max(source.thePlantRow, target.theZombieRow);
+                    group.sortingLayerName = "particle" + target.theZombieRow;
                 // Keep native shader, texture, width and glow. Only this
                 // private beam is tinted, never a borrowed particle's material.
                 foreach (var line in beam.Lines) { line.useWorldSpace = true; line.positionCount = 2; }
-                TrySpawnSourceImpact(beam, source.thePlantRow);
+                TrySpawnSourceImpact(beam, target.theZombieRow);
                 Paint(beam);
                 int key = source.gameObject.GetInstanceID();
                 if (!beams.TryGetValue(key, out var owned)) beams[key] = owned = new List<Beam>();
@@ -91,7 +91,7 @@ namespace PlantsPlus.Core
             {
                 var spawned = ParticleManager.Instance?.Spawn(
                     ParticleType.ElectricSplat, StartAnchor(beam),
-                    beam.Previous != null ? beam.Previous.theZombieRow : sourceRow,
+                    sourceRow,
                     true, new Il2CppSystem.Nullable<Quaternion>(), null);
                 if (spawned == null) return;
                 beam.SourceImpact = ValidLease(spawned);
@@ -108,7 +108,7 @@ namespace PlantsPlus.Core
                 Plugin.Logger.LogWarning("[Stormion] ElectricSplat binding failed; retained native effect lifetime: " + error);
         }
 
-        private static Vector3 StartAnchor(Beam beam) => beam.Previous != null ? ZombieAnchor(beam.Previous) : beam.Origin.position;
+        private static Vector3 StartAnchor(Beam beam) => beam.Origin.position;
         private static Vector3 ZombieAnchor(Zombie target) => target.col != null && target.col.enabled
             ? target.col.bounds.center : target.transform.position + new Vector3(0, .75f, 0);
 
@@ -118,7 +118,7 @@ namespace PlantsPlus.Core
             var end = ZombieAnchor(beam.Target);
             foreach (var line in beam.Lines)
             {
-                line.startColor = Tint; line.endColor = Tint;
+                line.startColor = beam.Cold ? IceTint : Tint; line.endColor = line.startColor;
                 line.SetPosition(0, start); line.SetPosition(1, end);
             }
             Follow(beam.NativeImpact, end);
@@ -142,7 +142,7 @@ namespace PlantsPlus.Core
             {
                 var beam = owned[i];
                 beam.Remaining -= Time.deltaTime;
-                if (beam.Root == null || beam.Origin == null || beam.Target == null || !beam.Target.Alive || beam.Remaining <= 0f)
+                if (beam.Root == null || beam.Origin == null || beam.Target == null || !beam.Target.Alive || beam.Target.isMindControlled || beam.Remaining <= 0f)
                 { Release(beam); owned.RemoveAt(i); continue; }
                 Paint(beam);
             }

@@ -66,6 +66,20 @@ namespace PlantsPlus.Core
                     "If Jalapeno is the card placed last to complete the fusion, it recovers 85% of its recharge; 15% of the full cooldown remains. Placing Blaze Pea last does not refund Jalapeno's card."
                 };
             }
+            if (zh)
+            {
+                var native = new StringBuilder(summary).Append("\n\n")
+                    .Append("<color=#3D1400>融合配方：</color><color=red>").Append(recipe.Replace(" + ", "+")).Append("</color>\n")
+                    .Append("<color=#3D1400>使用条件：</color><color=red>在疯狂戴夫商店购买融合配方，价格")
+                    .Append(frost ? "8000" : "7000").Append("金币。</color>\n")
+                    .Append("<color=#3D1400>伤害：</color><color=red>").Append(frost ? "50/2秒" : "40/1秒").Append("</color>\n")
+                    .Append("<color=#3D1400>范围：</color><color=red>本行</color>");
+                const string numbers = "①②③④⑤";
+                for (int i = 0; i < special.Length; i++)
+                    native.Append("\n<color=#3D1400>").Append(i == 0 ? "特点：" : "").Append(numbers[i])
+                        .Append("</color><color=red>").Append(special[i]).Append("</color>");
+                return new AlmanacEntry(frost ? "Frost Pea" : "Magma Pea", native.ToString(), "<color=#3D1400>" + lore + "</color>", "");
+            }
             var info=new StringBuilder(summary).Append("\n\n")
                 .Append(Label(zh?"伤害":fr?"Dégâts":"Damage")).Append(Red(frost?"50/2s":"40/1s")).Append('\n')
                 .Append(Label(zh?"范围":fr?"Portée":"Range")).Append(Red(zh?"本行":fr?"Une ligne":"Single lane")).Append('\n')

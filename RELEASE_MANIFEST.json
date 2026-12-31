@@ -1,10 +1,9 @@
 {
-  "release": "PvZ Fusion+ 1.6.0",
-  "target_game": "PvZ Fusion 4.2",
+  "release": "PvZ Fusion+ 1.7.0 - Coldest Year",
+  "target_game": "PvZ Fusion 4.3",
   "loader": "MelonLoader 0.7.3",
-  "customize_lib": "4.2.0-ml.1",
+  "customize_lib": "4.3.0-ml.2",
   "binary": "Mods/PvZFusionPlus.dll",
-  "binary_size": 224999936,
-  "binary_sha256": "d4bed5140ce5d586e8f243fda3c2557bec87e4a8aea8b18cdc911f5824c0310e",
-  "revision": "changelog-only"
+  "binary_size": 247224832,
+  "binary_sha256": "4e8204bab121c1b58214f54793eebb305b0d9e14e7e4941a10c1e28d2a83ac65"
 }

@@ -31,19 +31,27 @@ namespace PlantsPlus.Core
             NativePlantRegistration.Register(Plants.AloeWinter.ID, model, preview,
                 new() { (aloe, ice), (ice, aloe) }, 1.5f, 0f, 20, 300, 7.5f, 0,
                 "WaterAloes", Il2CppType.Of<Plants.AloeWinter>());
+            // The native WaterAloes Ice-shroom event grants 14 + 1 snow charges, then
+            // calls TryBeDisable; icePlant prevents that self-disable, without
+            // blocking the charge or the freeze applied to other plants.
+            if (!CustomCore.TypeMgrExtra.IsIcePlant.Contains((PlantType)Plants.AloeWinter.ID))
+                CustomCore.TypeMgrExtra.IsIcePlant.Add((PlantType)Plants.AloeWinter.ID);
             registered = true;
         }
 
         internal static void OnGameInit()
         {
             if (!registered) return;
+            var type = (PlantType)Plants.AloeWinter.ID;
+            if (!CustomCore.TypeMgrExtra.IsIcePlant.Contains(type)) CustomCore.TypeMgrExtra.IsIcePlant.Add(type);
+            if (TypeData.IcePlants != null && !TypeData.IcePlants.Contains(type)) TypeData.IcePlants.Add(type);
+            if (TypeData.SnowPlants != null && !TypeData.SnowPlants.Contains(type)) TypeData.SnowPlants.Add(type);
             var prefabs = GameAPP.resourcesManager?.plantPrefabs;
             var winter = (PlantType)Plants.AloeWinter.ID;
             if (prefabs != null && prefabs.ContainsKey(winter))
                 ConfigureController(prefabs[winter]);
             var donor = PlantDataManager.GetPlantData(PlantType.WaterAloes);
             if (donor == null) return;
-            var type = (PlantType)Plants.AloeWinter.ID;
             if (CustomCore.CustomPlants.TryGetValue(type, out var custom))
             {
                 CopyStats(donor, custom.PlantData);
@@ -51,6 +59,24 @@ namespace PlantsPlus.Core
             }
             var live = PlantDataManager.PlantData_Modified;
             if (live != null && live.ContainsKey(type)) CopyStats(donor, live[type]);
+        }
+
+        // 4.3's WaterAloes is a SnowSources plant. CustomizeLib's custom-tag
+        // builder sets icePlant but omits snowPlant; preserve both donor tags
+        // when SetPlant initializes this exact fusion. TryBeDisable then awards
+        // the additional native charge before declining the cold disable.
+        [HarmonyPatch(typeof(TypeMgr), nameof(TypeMgr.GetPlantTag))]
+        private static class PreserveSnowSourceTag
+        {
+            [HarmonyPostfix, HarmonyPriority(Priority.Last)]
+            private static void Postfix(Plant __0)
+            {
+                if (__0 == null || __0.thePlantType != (PlantType)Plants.AloeWinter.ID) return;
+                var tag = __0.plantTag;
+                tag.snowPlant = true;
+                tag.icePlant = true;
+                __0.plantTag = tag;
+            }
         }
 
         internal static void ConfigureController(GameObject obj)

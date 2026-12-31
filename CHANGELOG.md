@@ -1,3 +1,7 @@
+# PvZ Fusion+ 1.7.0 — Coldest Year
+
+23 new plants, 3 new skins, 3 plant reworks and skin persistence improvements. Updated for PvZ Fusion 4.3 with native Sandbox pagination, corrected Almanac information and Aloe Winter fusion fixes. [Complete release notes (EN/FR/ZH)](docs/RELEASE_1.7.0.md).
+
 # PvZ Fusion+ 1.6.0 — The Doom Update
 
 19 new plants, a Christmas main menu, Electro Pad, and fixes for errors when returning from the Parallel Universe. See the [complete release notes](docs/RELEASE_1.6.0.md).

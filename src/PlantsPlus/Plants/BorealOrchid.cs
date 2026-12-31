@@ -253,6 +253,7 @@ namespace PlantsPlus.Core
             (PlantType)Plants.LobShroom.ID,
             PlantType.ElectricOnion,
             (PlantType)Plants.BounceShroom.ID,
+            (PlantType)Plants.ShadowShroomRules.Id,
             (PlantType)Plants.PulseShroom.ID,
             (PlantType)Plants.SuperaquaShroom.ID
         };
